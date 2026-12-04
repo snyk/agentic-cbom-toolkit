@@ -1,0 +1,22 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "Cryptographically relevant quantum computer",
+  "kind": "quantum",
+  "summary": "A quantum computer large enough to run Shor's algorithm breaks integer factoring and discrete logarithms, i.e. RSA, finite-field DH/DSA and all elliptic-curve schemes.",
+  "impact": "Classical key exchange (X25519, ECDH, FFDHE/DHE) falls, so recorded TLS traffic can be decrypted (harvest now, decrypt later), and RSA/ECDSA/EdDSA signatures can be forged. Hybrid post-quantum key exchange such as X25519MLKEM768 is not matched. Symmetric ciphers and hashes keep adequate strength.",
+  "references": [
+    {
+      "title": "NIST IR 8547: Transition to post-quantum cryptography standards",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+    }
+  ],
+  "where": [
+    {
+      "family": [
+        "factoring",
+        "ecdlp",
+        "ffdlp"
+      ]
+    }
+  ]
+}

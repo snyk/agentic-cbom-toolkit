@@ -1,0 +1,12 @@
+# System Python (apk) on Wolfi (Chainguard, glibc, rolling). `ssl`/`hashlib` use the
+# system OpenSSL; pip wheels in a venv (cryptography, PyNaCl, bcrypt) bring their own crypto.
+# Wolfi has no release tags and drops old package versions, so only the base digest is pinned:
+# rebuilding later against the same digest installs whatever apk then has (series are matched).
+FROM cgr.dev/chainguard/wolfi-base@sha256:2e22ccbdda930c47e6b315a6a41a7480c595fc0a0ddfadda0fad58b1edb86e54
+USER root
+RUN apk add --no-cache python-3.13 py3.13-pip openssl
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir cryptography==45.0.7 PyNaCl==1.6.0 bcrypt==4.3.0
+COPY probes/py_probe.py probes/policy_probe.py probes/test_cert.pem probes/test_key.pem probes/openssl-tls13-chacha.cnf /gt/
+USER nobody
+CMD ["/opt/venv/bin/python", "/gt/py_probe.py", "ssl,hashlib,cryptography,nacl,bcrypt"]

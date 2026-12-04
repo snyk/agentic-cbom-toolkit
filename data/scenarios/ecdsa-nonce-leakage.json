@@ -1,0 +1,28 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "ECDSA nonce leakage via side channels",
+  "kind": "math",
+  "date": "2026-02-02",
+  "summary": "Leaking a few bits of ECDSA nonces lets lattice attacks recover the private key. OpenSSL CVE-2024-13176 is a timing leak (mainly P-521), and a Feb 2026 preprint recovers nonce bits through a power side channel even against constant-time implementations.",
+  "impact": "Only private keys the image signs with are at risk; verifying others' ECDSA signatures is unaffected. Exploitation needs an attacker who can observe timing or power while the pod signs.",
+  "where": [
+    {
+      "primitive": [
+        "ECDSA"
+      ],
+      "roles": [
+        "sign"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "arXiv 2602.01491: nonce leakage through power side channels",
+      "url": "https://arxiv.org/abs/2602.01491"
+    },
+    {
+      "title": "CVE-2024-13176 (Amazon Linux security center)",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2024-13176.html"
+    }
+  ]
+}

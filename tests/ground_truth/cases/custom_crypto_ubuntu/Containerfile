@@ -1,0 +1,7 @@
+# Hand-rolled ChaCha20 and SHA-256 in pure Python (RFC 8439 / FIPS 180-4 vectors checked at runtime).
+# The system OpenSSL is installed but the app never imports hashlib or ssl.
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends python3 openssl && rm -rf /var/lib/apt/lists/*
+COPY probes/custom_probe.py /gt/
+USER nobody
+CMD ["/usr/bin/python3", "/gt/custom_probe.py"]

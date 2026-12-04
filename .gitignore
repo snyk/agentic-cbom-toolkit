@@ -1,0 +1,15 @@
+# Local credentials and generated scan artifacts.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/data/images/
+/workspaces/
+/reports/
+__pycache__/
+/tools/.cache/
+
+# Added by ggshield
+.cache_ggshield

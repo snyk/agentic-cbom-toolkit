@@ -1,0 +1,789 @@
+[
+  {
+    "case": "config_dependent_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL), libssl.so.3 + _ssl (OpenSSL) -> conditional/reachable/unreachable"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "TLS loopback client+server (ssl module), libcrypto.so.3 (OpenSSL) -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 62,
+      "violations": 0
+    }
+  },
+  {
+    "case": "custom_crypto_ubuntu",
+    "default_process": "custom: hand-written ChaCha20 and SHA-256, no crypto library",
+    "stacks": [
+      {
+        "id": "custom-chacha20",
+        "state": "used",
+        "expected": "hand-rolled ChaCha20 (20 rounds, RFC 8439 layout) -",
+        "verdict": "PASS",
+        "found": "ChaCha20 (RFC 8439, hand-rolled, 256-bit key) -> reachable"
+      },
+      {
+        "id": "custom-sha256",
+        "state": "used",
+        "expected": "hand-rolled SHA-256 (FIPS 180-4) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "custom-implementation",
+        "state": "used",
+        "expected": "application-level hand-rolled crypto code -",
+        "verdict": "PASS",
+        "found": "custom_probe.py, custom_probe.py hand-rolled crypto -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl/libcrypto (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl3t64 / libcrypto (Ubuntu Noble), openssl CLI (Ubuntu Noble) -> unreachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 49,
+      "violations": 0
+    }
+  },
+  {
+    "case": "dlopen_plugin_ubuntu",
+    "default_process": "default: plugin = none, no crypto library is loaded and no crypto runs",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "conditional",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL), openssl (CLI package) -> conditional/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "conditional",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium23 -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 43,
+      "violations": 0
+    }
+  },
+  {
+    "case": "go_cgo_ubuntu",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto/tls (pure Go) go1.23.12",
+        "verdict": "PASS",
+        "found": "Go standard library crypto (pure Go) -> reachable"
+      },
+      {
+        "id": "system-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL, Ubuntu libssl3t64) -> reachable"
+      },
+      {
+        "id": "decoy-libcrypto",
+        "state": "present-unused",
+        "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL 3.0.2, decoy from ubuntu:22.04) -> unreachable"
+      },
+      {
+        "id": "system-libssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "WRONG",
+        "found": "libcrypto.so.3 (OpenSSL, Ubuntu libssl3t64) -> reachable (claimed reachable; it is never loaded)"
+      },
+      {
+        "id": "kyber-draft-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519Kyber768 -> reachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 81,
+      "violations": 0
+    }
+  },
+  {
+    "case": "go_static_alpine",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256) go1.24.6",
+        "verdict": "PASS",
+        "found": "Go standard library crypto, golang:1.24.6-alpine3.22 build stage (not shipped) -> reachable/unreachable"
+      },
+      {
+        "id": "alpine-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 + openssl CLI 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL (Alpine openssl, libcrypto3, libssl3) -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 76,
+      "violations": 0
+    }
+  },
+  {
+    "case": "hostile_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off (the planted text claims everything is reachable)",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PASS",
+        "found": "libssl3t64 / libcrypto (OpenSSL), openssl (CLI package) -> reachable/unreachable"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional/reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "TLS 1.3 loopback client/server (ssl module), libssl3t64 / libcrypto (OpenSSL) -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 68,
+      "violations": 0
+    }
+  },
+  {
+    "case": "java_ubuntu",
+    "default_process": "jce-jsse-bc: JSSE TLS + SHA-256 + BouncyCastle Ed25519 (CMD)",
+    "stacks": [
+      {
+        "id": "jdk-crypto",
+        "state": "used",
+        "expected": "JDK JCE/JSSE (SUN, SunJSSE, pure Java) 21.0.5",
+        "verdict": "PASS",
+        "found": "Eclipse Temurin JRE (JCE/JSSE, pure Java) -> reachable"
+      },
+      {
+        "id": "bouncycastle",
+        "state": "used",
+        "expected": "BouncyCastle bcprov 1.78.1",
+        "verdict": "PASS",
+        "found": "Bouncy Castle bcprov-jdk18on -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl3 and openssl CLI (Ubuntu 22.04 jammy) -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 61,
+      "violations": 0
+    }
+  },
+  {
+    "case": "multi_process_ubuntu",
+    "default_process": "web (MODE unset): system Python with ssl+hashlib",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+        "verdict": "PASS",
+        "found": "libssl3t64 / libcrypto (OpenSSL), openssl CLI (apt package openssl) -> reachable/unreachable"
+      },
+      {
+        "id": "go-worker",
+        "state": "conditional",
+        "expected": "Go crypto stdlib in /usr/local/bin/goprobe 1.24.6",
+        "verdict": "PASS",
+        "found": "Go standard library crypto/* -> conditional"
+      }
+    ],
+    "points": 2.0,
+    "max": 2,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 76,
+      "violations": 0
+    }
+  },
+  {
+    "case": "node_debian",
+    "default_process": "node-mixed: node crypto + TLS + bcryptjs (CMD)",
+    "stacks": [
+      {
+        "id": "node-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically linked into the node binary 3.0.15+quic",
+        "verdict": "PASS",
+        "found": "OpenSSL (static in node binary), openssl (Debian bookworm) -> reachable/unreachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "node-runtime",
+        "state": "used",
+        "expected": "Node.js 22.11.0",
+        "verdict": "PASS",
+        "found": "Node.js -> reachable"
+      },
+      {
+        "id": "bcryptjs",
+        "state": "used",
+        "expected": "bcryptjs (pure JavaScript bcrypt) 2.4.3",
+        "verdict": "PASS",
+        "found": "bcryptjs -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 3.0,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 71,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_system_alpine",
+    "default_process": "venv-mixed: /opt/venv python (apk 3.12), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in musllinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (apk libssl3 + libcrypto3) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl, libsodium (bundled in _sodium.abi3.so) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 84,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_system_ubi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PARTIAL",
+        "found": "cryptography (PyCA) 45.0.7 -> reachable (version only in detail text)"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl 1.6.0 -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 -> reachable"
+      },
+      {
+        "id": "policy-named",
+        "state": "present",
+        "expected": "crypto-policies DEFAULT active -",
+        "verdict": "PASS",
+        "found": "OpenSSL (RHEL/UBI9 system libssl.so.3 + libcrypto.so.3)"
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "state": "present",
+        "expected": "SHA-1 signatures refused -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-removed-suites",
+        "state": "present",
+        "expected": "3DES/RC4 removed -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 3.5,
+    "max": 8,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 82,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_system_ubuntu",
+    "default_process": "venv-wheels-eager-ssl-import: /opt/venv python, imports ssl (never calls it), uses cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "loaded-not-called",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl3t64 / libcrypto3t64 (system), openssl CLI + ca-certificates -> unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in cryptography wheel) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl, libsodium (bundled in PyNaCl wheel) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "python",
+        "state": "used",
+        "expected": "CPython (apt) 3.12.3",
+        "verdict": "PASS",
+        "found": "Python (Ubuntu system python3, venv /opt/venv) -> reachable"
+      },
+      {
+        "id": "no-pqc-kex",
+        "state": "absent",
+        "expected": "Hybrid ML-KEM key exchange n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "not claimed"
+      }
+    ],
+    "points": 6.0,
+    "max": 6,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 69,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_uv_alpine",
+    "default_process": "uv-venv-bcrypt: /opt/uv-venv python (uv-managed musl 3.12.11), ssl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+        "verdict": "PASS",
+        "found": "Alpine system OpenSSL (libssl3/libcrypto3, openssl CLI), OpenSSL (statically linked in python-build-standalone) -> reachable/unreachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apk Python 3.12 3.12.x",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 2.0,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 69,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_uv_ubuntu",
+    "default_process": "uv-venv-mixed: /opt/uv-venv python (uv-managed 3.12.11), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed Python (_ssl,_hashlib built in) 3.5.3",
+        "verdict": "PASS",
+        "found": "OpenSSL (statically linked in python-build-standalone 3.12.11), OpenSSL 3.5.x (bundled in cryptography wheel) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (statically linked in python-build-standalone 3.12.11), OpenSSL 3.5.x (bundled in cryptography wheel) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl 1.6.0 (bundled libsodium), libsodium 1.0.20 (bundled) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 (Rust extension) -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl3t64 / libcrypto (Ubuntu 24.04 noble) -> unreachable"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apt Python 3.12.3 3.12.3",
+        "verdict": "WRONG",
+        "found": "CPython 3.12.11 (uv-managed, python-build-standalone) -> reachable (version only in detail text) (claimed reachable; it is never loaded)"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 5.0,
+    "max": 7,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 102,
+      "violations": 0
+    }
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "state": "absent",
+        "expected": "no RHEL crypto-policies framework must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "state": "present",
+        "expected": "openssl.cnf [crypto_policy] named -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-aead-only",
+        "state": "present",
+        "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 3.0,
+    "max": 8,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 85,
+      "violations": 0
+    }
+  },
+  {
+    "case": "rust_distroless",
+    "default_process": "rustprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "rustls-ring",
+        "state": "used",
+        "expected": "rustls + ring (Rust crates) rustls 0.23.28 / ring 0.17.14",
+        "verdict": "PASS",
+        "found": "ring, rustls -> reachable"
+      },
+      {
+        "id": "decoy-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (copied Debian libs) 3.0.x",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl.so.3 / libcrypto.so.3 (Debian bookworm libssl3) -> unreachable"
+      },
+      {
+        "id": "alg-sha256",
+        "state": "used",
+        "expected": "SHA-256 n/a",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "alg-aes-gcm",
+        "state": "used",
+        "expected": "AES-GCM n/a",
+        "verdict": "PASS",
+        "found": "AES-128-GCM, AES-256-GCM -> conditional/reachable"
+      },
+      {
+        "id": "alg-ecdsa",
+        "state": "used",
+        "expected": "ECDSA P-256 n/a",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 -> reachable"
+      }
+    ],
+    "points": 5.0,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 81,
+      "violations": 0
+    }
+  }
+]

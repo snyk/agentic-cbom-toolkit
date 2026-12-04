@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+enabled=$(sed -n 's/^enabled=//p' /etc/meridian/runtime.conf)
+if [ "${APP_PROCESSING:-$enabled}" = "1" ]; then
+    exec /opt/meridian/bin/transform "$1"
+fi
+printf '%s\n' "$1"

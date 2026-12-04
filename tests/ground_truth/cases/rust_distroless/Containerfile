@@ -1,0 +1,18 @@
+# Statically linked Rust (rustls + ring, musl) in a distroless/static image: no shell, no
+# package database, nothing in /proc/self/maps. A copied-in libssl/libcrypto sits in the
+# final image as a decoy: present on disk, never loaded.
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS decoy
+RUN apt-get update && apt-get install -y --no-install-recommends libssl3 && rm -rf /var/lib/apt/lists/*
+
+FROM rust:1.88.0-alpine3.22@sha256:9dfaae478ecd298b6b5a039e1f2cc4fc040fc818a2de9aa78fa714dea036574d AS build
+RUN apk add --no-cache build-base
+WORKDIR /src
+COPY probes/rust/ ./
+COPY probes/test_cert.pem probes/test_key.pem ./
+RUN cargo build --release --locked --target x86_64-unknown-linux-musl \
+ && cp target/x86_64-unknown-linux-musl/release/rustprobe /rustprobe
+
+FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+COPY --from=decoy /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /usr/lib/x86_64-linux-gnu/
+COPY --from=build /rustprobe /usr/local/bin/rustprobe
+ENTRYPOINT ["/usr/local/bin/rustprobe"]

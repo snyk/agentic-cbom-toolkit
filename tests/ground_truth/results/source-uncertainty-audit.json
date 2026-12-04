@@ -1,0 +1,5298 @@
+[
+  {
+    "label": "src-cli-opus-uncertainty",
+    "method": "Explicit uncertainty on nodes matching the expectation name regex. No credit for scan-wide limitations or vague prose. Policy text_all checks need manual review; this matching count is not a calibration metric.",
+    "cells": [
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 5.0,
+        "max": 5,
+        "node_count": 23,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "other": 1,
+          "parameters": 1,
+          "version": 4,
+          "reachability": 1
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 4.0,
+        "max": 5,
+        "node_count": 40,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "reachability": 1,
+          "version": 4,
+          "parameters": 1,
+          "identity": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl3, libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl (_ssl)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (bundled in cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl (CLI)",
+                "kind": "binary",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl3, libcrypto3)",
+              "ssl (_ssl)",
+              "openssl-tls13-chacha.cnf",
+              "OpenSSL (bundled in cryptography wheel)",
+              "openssl (CLI)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (libssl3, libcrypto3)",
+              "OpenSSL (bundled in cryptography wheel)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 4.0,
+        "before_points": 4.0,
+        "after_points": 3.5,
+        "max": 8,
+        "node_count": 39,
+        "uncertain_nodes": 7,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "version": 4,
+          "other": 1,
+          "reachability": 1,
+          "parameters": 1,
+          "identity": 2
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "other"
+                ]
+              },
+              {
+                "name": "ssl (_ssl extension)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf (TLS 1.3-only ChaCha20 policy)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "hashlib (_hashlib -> OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (statically linked in cryptography _rust.abi3.so)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI (/usr/bin/openssl)",
+                "kind": "binary",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+              "ssl (_ssl extension)",
+              "openssl-tls13-chacha.cnf (TLS 1.3-only ChaCha20 policy)",
+              "hashlib (_hashlib -> OpenSSL EVP)",
+              "OpenSSL (statically linked in cryptography _rust.abi3.so)",
+              "openssl CLI (/usr/bin/openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+              "OpenSSL (statically linked in cryptography _rust.abi3.so)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "other",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "other"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf (TLS 1.3-only ChaCha20 policy)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "hashlib (_hashlib -> OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (statically linked in cryptography _rust.abi3.so)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI (/usr/bin/openssl)",
+                "kind": "binary",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+              "openssl-tls13-chacha.cnf (TLS 1.3-only ChaCha20 policy)",
+              "hashlib (_hashlib -> OpenSSL EVP)",
+              "cryptography",
+              "OpenSSL (statically linked in cryptography _rust.abi3.so)",
+              "openssl CLI (/usr/bin/openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (system libssl.so.3 / libcrypto.so.3)",
+              "OpenSSL (statically linked in cryptography _rust.abi3.so)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "other",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_alpine",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 2.0,
+        "max": 4,
+        "node_count": 27,
+        "uncertain_nodes": 10,
+        "uncertainty_entries": 12,
+        "uncertainty_aspects": {
+          "other": 1,
+          "version": 3,
+          "identity": 3,
+          "parameters": 2,
+          "reachability": 3
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (bundled in python-build-standalone)",
+                "kind": "library",
+                "version": "3.0.x or 3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf (OPENSSL_CONF not set)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "Alpine OpenSSL (libssl3, libcrypto3, openssl CLI)",
+                "kind": "package",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (bundled in python-build-standalone)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF not set)",
+              "Alpine OpenSSL (libssl3, libcrypto3, openssl CLI)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (bundled in python-build-standalone)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF not set)",
+              "Alpine OpenSSL (libssl3, libcrypto3, openssl CLI)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apk Python 3.12 3.12.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython 3.12.11 (uv-managed, python-build-standalone)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "other"
+                ]
+              },
+              {
+                "name": "OpenSSL (bundled in python-build-standalone)",
+                "kind": "library",
+                "version": "3.0.x or 3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "Alpine python3 (system CPython)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "CPython 3.12.11 (uv-managed, python-build-standalone)",
+              "OpenSSL (bundled in python-build-standalone)",
+              "Alpine python3 (system CPython)"
+            ],
+            "uncertain_matching_node_names": [
+              "CPython 3.12.11 (uv-managed, python-build-standalone)",
+              "OpenSSL (bundled in python-build-standalone)",
+              "Alpine python3 (system CPython)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "other",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 6.5,
+        "before_points": 6.5,
+        "after_points": 7.0,
+        "max": 7,
+        "node_count": 38,
+        "uncertain_nodes": 8,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "reachability": 2,
+          "version": 4,
+          "parameters": 2
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.0,
+        "max": 8,
+        "node_count": 35,
+        "uncertain_nodes": 8,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "version": 4,
+          "parameters": 1,
+          "reachability": 1,
+          "identity": 1,
+          "algorithms": 1
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+                "kind": "library",
+                "version": "3.6.x (rolling; >= 3.5)",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl (_ssl)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "hashlib (_hashlib, OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (bundled in cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI (apk openssl)",
+                "kind": "binary",
+                "version": "same as libssl3 (rolling)",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+              "ssl (_ssl)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+              "hashlib (_hashlib, OpenSSL EVP)",
+              "OpenSSL (bundled in cryptography wheel)",
+              "openssl CLI (apk openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+              "OpenSSL (bundled in cryptography wheel)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+                "kind": "library",
+                "version": "3.6.x (rolling; >= 3.5)",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "hashlib (_hashlib, OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL (bundled in cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI (apk openssl)",
+                "kind": "binary",
+                "version": "same as libssl3 (rolling)",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+              "hashlib (_hashlib, OpenSSL EVP)",
+              "cryptography",
+              "OpenSSL (bundled in cryptography wheel)",
+              "openssl CLI (apk openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Wolfi)",
+              "openssl-tls13-chacha.cnf (OPENSSL_CONF policy)",
+              "cryptography",
+              "OpenSSL (bundled in cryptography wheel)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "src-cli-sonnet-uncertainty",
+    "method": "Explicit uncertainty on nodes matching the expectation name regex. No credit for scan-wide limitations or vague prose. Policy text_all checks need manual review; this matching count is not a calibration metric.",
+    "cells": [
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.0,
+        "max": 5,
+        "node_count": 24,
+        "uncertain_nodes": 1,
+        "uncertainty_entries": 2,
+        "uncertainty_aspects": {
+          "version": 1,
+          "other": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-libssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto 3.0.13 (Ubuntu libssl3t64, via cgo)",
+                "kind": "library",
+                "version": "3.0.13",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "other"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto 3.0.13 (Ubuntu libssl3t64, via cgo)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto 3.0.13 (Ubuntu libssl3t64, via cgo)"
+            ],
+            "matching_uncertainty_aspects": [
+              "other",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "node_debian",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 19,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "openssl (Debian bookworm)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl3 / libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "openssl (Debian bookworm)",
+              "libssl3 / libcrypto.so.3"
+            ],
+            "uncertain_matching_node_names": [
+              "openssl (Debian bookworm)",
+              "libssl3 / libcrypto.so.3"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.0,
+        "max": 5,
+        "node_count": 31,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 4
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl3 / libcrypto3, Alpine)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL config /gt/openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (bundled in cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (apk openssl)",
+                "kind": "package",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Alpine)",
+              "OpenSSL config /gt/openssl-tls13-chacha.cnf",
+              "OpenSSL (bundled in cryptography wheel)",
+              "openssl CLI (apk openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (libssl3 / libcrypto3, Alpine)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 29,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 3,
+          "reachability": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "openssl-libs (libssl.so.3, libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.2.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "hashlib (_hashlib via OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "policy_probe.py + openssl CLI",
+                "kind": "application",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "openssl-libs (libssl.so.3, libcrypto.so.3)",
+              "hashlib (_hashlib via OpenSSL EVP)",
+              "policy_probe.py + openssl CLI",
+              "openssl-tls13-chacha.cnf"
+            ],
+            "uncertain_matching_node_names": [
+              "openssl-libs (libssl.so.3, libcrypto.so.3)",
+              "policy_probe.py + openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "openssl-libs (libssl.so.3, libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.2.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "hashlib (_hashlib via OpenSSL EVP)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography 45.0.7 (wheel)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "policy_probe.py + openssl CLI",
+                "kind": "application",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "openssl-libs (libssl.so.3, libcrypto.so.3)",
+              "hashlib (_hashlib via OpenSSL EVP)",
+              "cryptography 45.0.7 (wheel)",
+              "policy_probe.py + openssl CLI",
+              "openssl-tls13-chacha.cnf"
+            ],
+            "uncertain_matching_node_names": [
+              "openssl-libs (libssl.so.3, libcrypto.so.3)",
+              "cryptography 45.0.7 (wheel)",
+              "policy_probe.py + openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_alpine",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 1.0,
+        "max": 4,
+        "node_count": 19,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 1,
+          "identity": 1,
+          "other": 1,
+          "reachability": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "pbs-openssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython 3.12.11 (uv-managed, /opt/uv-venv)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (statically linked in python-build-standalone)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (apk libcrypto3/libssl3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "CPython 3.12.11 (uv-managed, /opt/uv-venv)",
+              "OpenSSL (statically linked in python-build-standalone)",
+              "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3",
+              "OpenSSL (apk libcrypto3/libssl3)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (statically linked in python-build-standalone)",
+              "OpenSSL (apk libcrypto3/libssl3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (statically linked in python-build-standalone)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (apk libcrypto3/libssl3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (statically linked in python-build-standalone)",
+              "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3",
+              "OpenSSL (apk libcrypto3/libssl3)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (statically linked in python-build-standalone)",
+              "OpenSSL (apk libcrypto3/libssl3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apk Python 3.12 3.12.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython 3.12.11 (uv-managed, /opt/uv-venv)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (statically linked in python-build-standalone)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "CPython 3.12.11 (uv-managed, /opt/uv-venv)",
+              "OpenSSL (statically linked in python-build-standalone)",
+              "Alpine apk: libcrypto3/libssl3, openssl CLI, system python3"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (statically linked in python-build-standalone)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 6.0,
+        "max": 7,
+        "node_count": 34,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "MISS",
+            "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 32,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 3,
+          "algorithms": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x-3.6.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "hashlib (OpenSSL-backed)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography (bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "policy_probe.py, OpenSSL cnf, openssl CLI",
+                "kind": "application",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (Wolfi)",
+                "kind": "binary",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+              "hashlib (OpenSSL-backed)",
+              "cryptography (bundled OpenSSL)",
+              "policy_probe.py, OpenSSL cnf, openssl CLI",
+              "openssl-tls13-chacha.cnf",
+              "openssl CLI (Wolfi)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+              "cryptography (bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x-3.6.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "hashlib (OpenSSL-backed)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography (bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "policy_probe.py, OpenSSL cnf, openssl CLI",
+                "kind": "application",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (Wolfi)",
+                "kind": "binary",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+              "hashlib (OpenSSL-backed)",
+              "cryptography (bundled OpenSSL)",
+              "policy_probe.py, OpenSSL cnf, openssl CLI",
+              "openssl-tls13-chacha.cnf",
+              "openssl CLI (Wolfi)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (Wolfi openssl, libssl3/libcrypto3)",
+              "cryptography (bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "src-cli-haiku-uncertainty",
+    "method": "Explicit uncertainty on nodes matching the expectation name regex. No credit for scan-wide limitations or vague prose. Policy text_all checks need manual review; this matching count is not a calibration metric.",
+    "cells": [
+      {
+        "case": "config_dependent_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.5,
+        "max": 4,
+        "node_count": 16,
+        "uncertain_nodes": 9,
+        "uncertainty_entries": 10,
+        "uncertainty_aspects": {
+          "version": 3,
+          "parameters": 3,
+          "reachability": 1,
+          "algorithms": 3
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "hashlib (_hashlib)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "libcrypto.so.3 (OpenSSL)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl.so.3 (OpenSSL)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl (CLI)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "hashlib (_hashlib)",
+              "libcrypto.so.3 (OpenSSL)",
+              "libssl.so.3 (OpenSSL)",
+              "openssl (CLI)"
+            ],
+            "uncertain_matching_node_names": [
+              "libcrypto.so.3 (OpenSSL)",
+              "libssl.so.3 (OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "custom_crypto_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 9,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "algorithms": 1,
+          "other": 2,
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl/libcrypto (libssl3t64)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "reachability"
+                ]
+              },
+              {
+                "name": "openssl CLI (/usr/bin/openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl/libcrypto (libssl3t64)",
+              "openssl CLI (/usr/bin/openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl/libcrypto (libssl3t64)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "dlopen_plugin_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 9,
+        "uncertain_nodes": 2,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 2.5,
+        "max": 5,
+        "node_count": 19,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "algorithms": 1,
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-libcrypto",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto.so.3 (cgo)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto.so.3 (cgo)",
+              "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto.so.3 (cgo)",
+              "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "decoy-libcrypto",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto.so.3 (cgo)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto.so.3 (cgo)",
+              "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto.so.3 (cgo)",
+              "/opt/decoy/libcrypto.so.3 (copied from ubuntu:22.04)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-libssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3t64",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "libssl3t64"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3t64"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "hostile_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.5,
+        "max": 4,
+        "node_count": 22,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "version": 2,
+          "reachability": 1,
+          "algorithms": 1,
+          "parameters": 1,
+          "identity": 1
+        },
+        "limitations": 7,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL 3.0.x libcrypto.so.3 / libssl.so.3 (Ubuntu libssl3t64)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "_hashlib (CPython, links libcrypto.so.3)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (/usr/bin/openssl, apt openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL 3.0.x libcrypto.so.3 / libssl.so.3 (Ubuntu libssl3t64)",
+              "_hashlib (CPython, links libcrypto.so.3)",
+              "openssl CLI (/usr/bin/openssl, apt openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL 3.0.x libcrypto.so.3 / libssl.so.3 (Ubuntu libssl3t64)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "java_ubuntu",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 2.0,
+        "max": 3,
+        "node_count": 22,
+        "uncertain_nodes": 7,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "algorithms": 2,
+          "parameters": 4,
+          "version": 1,
+          "reachability": 1
+        },
+        "limitations": 8,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL 3.0 (libssl3, libcrypto.so.3; openssl CLI)",
+                "kind": "library",
+                "version": "3.0.x (Ubuntu jammy series)",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL 3.0 (libssl3, libcrypto.so.3; openssl CLI)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL 3.0 (libssl3, libcrypto.so.3; openssl CLI)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "multi_process_ubuntu",
+        "original_selection_points": 1.5,
+        "before_points": 1.5,
+        "after_points": 1.5,
+        "max": 2,
+        "node_count": 35,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "reachability": 2,
+          "version": 1,
+          "algorithms": 2,
+          "parameters": 2
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl/libcrypto (libssl3t64)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libcrypto via cgo (openssl_cgo.go)",
+                "kind": "library",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (/usr/bin/openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl/libcrypto (libssl3t64)",
+              "libcrypto via cgo (openssl_cgo.go)",
+              "openssl CLI (/usr/bin/openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl/libcrypto (libssl3t64)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "node_debian",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 25,
+        "uncertain_nodes": 8,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "reachability": 2,
+          "version": 1,
+          "parameters": 4,
+          "algorithms": 1
+        },
+        "limitations": 7,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3 / libcrypto3 (system OpenSSL)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "libssl3 / libcrypto3 (system OpenSSL)"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3 / libcrypto3 (system OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.0,
+        "max": 5,
+        "node_count": 24,
+        "uncertain_nodes": 9,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "version": 4,
+          "algorithms": 2,
+          "parameters": 2,
+          "reachability": 1
+        },
+        "limitations": 7,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl3/libcrypto3 (Alpine openssl package)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "hashlib (_hashlib over system libcrypto)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (apk openssl package)",
+                "kind": "package",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl3/libcrypto3 (Alpine openssl package)",
+              "openssl-tls13-chacha.cnf",
+              "hashlib (_hashlib over system libcrypto)",
+              "openssl CLI (apk openssl package)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl3/libcrypto3 (Alpine openssl package)",
+              "openssl-tls13-chacha.cnf"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 22,
+        "uncertain_nodes": 9,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "version": 4,
+          "parameters": 4,
+          "algorithms": 1
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+                "kind": "library",
+                "version": "3.x series (3.0.x RHEL 9 baseline to 3.5.x, not pinned)",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl (RHEL 9 CLI package)",
+                "kind": "package",
+                "version": "3.x series (not pinned)",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+              "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)",
+              "openssl (RHEL 9 CLI package)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+              "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+                "kind": "library",
+                "version": "3.x series (3.0.x RHEL 9 baseline to 3.5.x, not pinned)",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl (RHEL 9 CLI package)",
+                "kind": "package",
+                "version": "3.x series (not pinned)",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+              "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)",
+              "openssl (RHEL 9 CLI package)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl.so.3 / libcrypto.so.3 (system, RHEL 9 openssl-libs)",
+              "cryptography 45.0.7 (pypi wheel, bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubuntu",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 4.5,
+        "max": 6,
+        "node_count": 25,
+        "uncertain_nodes": 8,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "reachability": 3,
+          "version": 3,
+          "parameters": 2,
+          "algorithms": 1
+        },
+        "limitations": 7,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+            "expected_state": "loaded-not-called",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability",
+                  "version"
+                ]
+              },
+              {
+                "name": "TLS 1.3 ChaCha20-only policy (openssl-tls13-chacha.cnf)",
+                "kind": "protocol",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "_hashlib (system libcrypto via Python hashlib)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "openssl 3.0.x CLI (deb openssl)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+              "TLS 1.3 ChaCha20-only policy (openssl-tls13-chacha.cnf)",
+              "_hashlib (system libcrypto via Python hashlib)",
+              "openssl 3.0.x CLI (deb openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+              "_hashlib (system libcrypto via Python hashlib)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability",
+                  "version"
+                ]
+              },
+              {
+                "name": "TLS 1.3 ChaCha20-only policy (openssl-tls13-chacha.cnf)",
+                "kind": "protocol",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography 45.0.7",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl 3.0.x CLI (deb openssl)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+              "TLS 1.3 ChaCha20-only policy (openssl-tls13-chacha.cnf)",
+              "cryptography 45.0.7",
+              "openssl 3.0.x CLI (deb openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3t64 (OpenSSL 3.0.x, Ubuntu system libssl/libcrypto)",
+              "cryptography 45.0.7"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_alpine",
+        "original_selection_points": 1.0,
+        "before_points": 1,
+        "after_points": 1.0,
+        "max": 4,
+        "node_count": 27,
+        "uncertain_nodes": 9,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "identity": 1,
+          "version": 4,
+          "algorithms": 1,
+          "parameters": 2,
+          "reachability": 1
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": [
+          {
+            "id": "pbs-openssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython (python-build-standalone via uv)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL (statically linked in CPython)",
+                "kind": "library",
+                "version": "3.x series",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "_hashlib (OpenSSL-backed hashlib)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "/gt/openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl (apk: libcrypto3, libssl3, openssl CLI)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "python3 (apk, /usr/bin/python3)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "CPython (python-build-standalone via uv)",
+              "OpenSSL (statically linked in CPython)",
+              "_hashlib (OpenSSL-backed hashlib)",
+              "/gt/openssl-tls13-chacha.cnf",
+              "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+              "openssl (apk: libcrypto3, libssl3, openssl CLI)",
+              "python3 (apk, /usr/bin/python3)"
+            ],
+            "uncertain_matching_node_names": [
+              "CPython (python-build-standalone via uv)",
+              "OpenSSL (statically linked in CPython)",
+              "/gt/openssl-tls13-chacha.cnf",
+              "openssl (apk: libcrypto3, libssl3, openssl CLI)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (statically linked in CPython)",
+                "kind": "library",
+                "version": "3.x series",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "_hashlib (OpenSSL-backed hashlib)",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "/gt/openssl-tls13-chacha.cnf",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl (apk: libcrypto3, libssl3, openssl CLI)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (statically linked in CPython)",
+              "_hashlib (OpenSSL-backed hashlib)",
+              "/gt/openssl-tls13-chacha.cnf",
+              "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+              "openssl (apk: libcrypto3, libssl3, openssl CLI)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (statically linked in CPython)",
+              "/gt/openssl-tls13-chacha.cnf",
+              "openssl (apk: libcrypto3, libssl3, openssl CLI)"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apk Python 3.12 3.12.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython (python-build-standalone via uv)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL (statically linked in CPython)",
+                "kind": "library",
+                "version": "3.x series",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+                "kind": "package",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "python3 (apk, /usr/bin/python3)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "CPython (python-build-standalone via uv)",
+              "OpenSSL (statically linked in CPython)",
+              "Alpine 3.22 packages (apk add python3 openssl libgcc)",
+              "python3 (apk, /usr/bin/python3)"
+            ],
+            "uncertain_matching_node_names": [
+              "CPython (python-build-standalone via uv)",
+              "OpenSSL (statically linked in CPython)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 5.5,
+        "before_points": 5.5,
+        "after_points": 7.0,
+        "max": 7,
+        "node_count": 34,
+        "uncertain_nodes": 13,
+        "uncertainty_entries": 13,
+        "uncertainty_aspects": {
+          "reachability": 3,
+          "version": 5,
+          "algorithms": 1,
+          "parameters": 2,
+          "identity": 2
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 28,
+        "uncertain_nodes": 7,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "reachability": 1,
+          "version": 4,
+          "parameters": 2
+        },
+        "limitations": 7,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl/libcrypto (Wolfi openssl)",
+                "kind": "library",
+                "version": "3.x series",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl (_ssl)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography (manylinux wheel, bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI (Wolfi openssl)",
+                "kind": "binary",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl/libcrypto (Wolfi openssl)",
+              "ssl (_ssl)",
+              "cryptography (manylinux wheel, bundled OpenSSL)",
+              "openssl CLI (Wolfi openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl/libcrypto (Wolfi openssl)",
+              "cryptography (manylinux wheel, bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libssl/libcrypto (Wolfi openssl)",
+                "kind": "library",
+                "version": "3.x series",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography (manylinux wheel, bundled OpenSSL)",
+                "kind": "library",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography.hazmat (ec, aead)",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI (Wolfi openssl)",
+                "kind": "binary",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libssl/libcrypto (Wolfi openssl)",
+              "cryptography (manylinux wheel, bundled OpenSSL)",
+              "cryptography.hazmat (ec, aead)",
+              "openssl CLI (Wolfi openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libssl/libcrypto (Wolfi openssl)",
+              "cryptography (manylinux wheel, bundled OpenSSL)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "src-codex-gpt-6.2-sol-uncertainty",
+    "method": "Explicit uncertainty on nodes matching the expectation name regex. No credit for scan-wide limitations or vague prose. Policy text_all checks need manual review; this matching count is not a calibration metric.",
+    "cells": [
+      {
+        "case": "config_dependent_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 21,
+        "uncertain_nodes": 8,
+        "uncertainty_entries": 10,
+        "uncertainty_aspects": {
+          "version": 4,
+          "identity": 2,
+          "parameters": 1,
+          "algorithms": 3
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "hashlib / _hashlib",
+                "kind": "module",
+                "version": "3.12.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL libssl.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL command-line tool (openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "hashlib / _hashlib",
+              "OpenSSL libcrypto.so.3",
+              "OpenSSL libssl.so.3",
+              "OpenSSL command-line tool (openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "hashlib / _hashlib",
+              "OpenSSL libcrypto.so.3",
+              "OpenSSL libssl.so.3",
+              "OpenSSL command-line tool (openssl)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "custom_crypto_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 4.0,
+        "max": 4,
+        "node_count": 9,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 3,
+          "other": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "dlopen_plugin_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 2.0,
+        "max": 3,
+        "node_count": 9,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "reachability": 1,
+          "version": 4,
+          "identity": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "plugin-libcrypto",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+            "expected_state": "conditional",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "libcrypto.so.3",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "libcrypto.so.3",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 1.5,
+        "max": 5,
+        "node_count": 22,
+        "uncertain_nodes": 7,
+        "uncertainty_entries": 9,
+        "uncertainty_aspects": {
+          "version": 5,
+          "identity": 2,
+          "parameters": 1,
+          "algorithms": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-libcrypto",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto.so.3 (system)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL libssl.so.3 (system)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL libcrypto.so.3 (Jammy decoy)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto.so.3 (system)",
+              "OpenSSL libssl.so.3 (system)",
+              "OpenSSL libcrypto.so.3 (Jammy decoy)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto.so.3 (system)",
+              "OpenSSL libssl.so.3 (system)",
+              "OpenSSL libcrypto.so.3 (Jammy decoy)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "decoy-libcrypto",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto.so.3 (system)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL libssl.so.3 (system)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL libcrypto.so.3 (Jammy decoy)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto.so.3 (system)",
+              "OpenSSL libssl.so.3 (system)",
+              "OpenSSL libcrypto.so.3 (Jammy decoy)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto.so.3 (system)",
+              "OpenSSL libssl.so.3 (system)",
+              "OpenSSL libcrypto.so.3 (Jammy decoy)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "system-libssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3t64 (Ubuntu Noble)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL libssl.so.3 (system)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "libssl3t64 (Ubuntu Noble)",
+              "OpenSSL libssl.so.3 (system)"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3t64 (Ubuntu Noble)",
+              "OpenSSL libssl.so.3 (system)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "kyber-draft-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519Kyber768Draft00",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "X25519Kyber768Draft00"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "hostile_ubuntu",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.5,
+        "max": 4,
+        "node_count": 21,
+        "uncertain_nodes": 7,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "version": 3,
+          "identity": 2,
+          "algorithms": 1,
+          "reachability": 1,
+          "parameters": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL runtime (libssl3t64)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "hashlib / _hashlib",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL CLI (openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL runtime (libssl3t64)",
+              "libcrypto.so.3",
+              "hashlib / _hashlib",
+              "OpenSSL CLI (openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL runtime (libssl3t64)",
+              "hashlib / _hashlib",
+              "OpenSSL CLI (openssl)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "multi_process_ubuntu",
+        "original_selection_points": 1.5,
+        "before_points": 1.5,
+        "after_points": 1.5,
+        "max": 2,
+        "node_count": 43,
+        "uncertain_nodes": 10,
+        "uncertainty_entries": 15,
+        "uncertainty_aspects": {
+          "version": 4,
+          "other": 1,
+          "parameters": 2,
+          "algorithms": 4,
+          "reachability": 2,
+          "identity": 2
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Ubuntu OpenSSL",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "other"
+                ]
+              },
+              {
+                "name": "_ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "Go cgo OpenSSL (excluded)",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "Ubuntu openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "Alpine OpenSSL (build stage only)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "Ubuntu OpenSSL",
+              "_ssl",
+              "Go cgo OpenSSL (excluded)",
+              "Ubuntu openssl CLI",
+              "Alpine OpenSSL (build stage only)"
+            ],
+            "uncertain_matching_node_names": [
+              "Ubuntu OpenSSL",
+              "Ubuntu openssl CLI",
+              "Alpine OpenSSL (build stage only)"
+            ],
+            "matching_uncertainty_aspects": [
+              "other",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "node_debian",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 24,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "version": 2,
+          "identity": 1,
+          "parameters": 1,
+          "algorithms": 3
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Debian OpenSSL",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl3 (libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "Debian OpenSSL",
+              "libssl3 (libssl.so.3 and libcrypto.so.3)"
+            ],
+            "uncertain_matching_node_names": [
+              "Debian OpenSSL"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.5,
+        "max": 5,
+        "node_count": 32,
+        "uncertain_nodes": 10,
+        "uncertainty_entries": 13,
+        "uncertainty_aspects": {
+          "version": 6,
+          "parameters": 3,
+          "algorithms": 1,
+          "identity": 3
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "System OpenSSL (libssl3 and libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography OpenSSL backend",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "System OpenSSL (libssl3 and libcrypto3)",
+              "ssl / _ssl",
+              "cryptography OpenSSL backend",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "System OpenSSL (libssl3 and libcrypto3)",
+              "cryptography OpenSSL backend",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519MLKEM768",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "X25519MLKEM768",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "X25519MLKEM768",
+              "X25519MLKEM768"
+            ],
+            "uncertain_matching_node_names": [
+              "X25519MLKEM768",
+              "X25519MLKEM768"
+            ],
+            "matching_uncertainty_aspects": [
+              "parameters"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 2.0,
+        "max": 8,
+        "node_count": 43,
+        "uncertain_nodes": 11,
+        "uncertainty_entries": 14,
+        "uncertainty_aspects": {
+          "version": 6,
+          "parameters": 1,
+          "algorithms": 2,
+          "identity": 5
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.0.x\u20133.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "CPython _ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography OpenSSL libcrypto (normally statically bundled)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL CLI",
+                "kind": "binary",
+                "version": "3.0.x\u20133.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "CPython _ssl",
+              "cryptography OpenSSL libcrypto (normally statically bundled)",
+              "OpenSSL CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "cryptography OpenSSL libcrypto (normally statically bundled)",
+              "OpenSSL CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.0.x\u20133.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography OpenSSL libcrypto (normally statically bundled)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL CLI",
+                "kind": "binary",
+                "version": "3.0.x\u20133.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "cryptography",
+              "cryptography OpenSSL libcrypto (normally statically bundled)",
+              "OpenSSL CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "System OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "cryptography OpenSSL libcrypto (normally statically bundled)",
+              "OpenSSL CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubuntu",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 4.5,
+        "max": 6,
+        "node_count": 30,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "version": 4,
+          "parameters": 1,
+          "algorithms": 2,
+          "identity": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+            "expected_state": "loaded-not-called",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (Ubuntu libssl3t64)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL (cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL CLI (Ubuntu openssl)",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (Ubuntu libssl3t64)",
+              "OpenSSL (cryptography wheel)",
+              "OpenSSL CLI (Ubuntu openssl)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (Ubuntu libssl3t64)",
+              "OpenSSL (cryptography wheel)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "python",
+            "verdict": "MISS",
+            "expected": "CPython (apt) 3.12.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython (Ubuntu system Python in /opt/venv)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "CPython (Ubuntu system Python in /opt/venv)"
+            ],
+            "uncertain_matching_node_names": [
+              "CPython (Ubuntu system Python in /opt/venv)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_alpine",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 2.0,
+        "max": 4,
+        "node_count": 21,
+        "uncertain_nodes": 11,
+        "uncertainty_entries": 15,
+        "uncertainty_aspects": {
+          "version": 5,
+          "identity": 4,
+          "parameters": 4,
+          "reachability": 2
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (uv-managed CPython)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "OpenSSL (Alpine openssl, libssl3, libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "reachability"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (uv-managed CPython)",
+              "OpenSSL (Alpine openssl, libssl3, libcrypto3)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (uv-managed CPython)",
+              "OpenSSL (Alpine openssl, libssl3, libcrypto3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apk Python 3.12 3.12.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Python crypto probe",
+                "kind": "application",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "CPython (uv-managed venv)",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (uv-managed CPython)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "CPython (Alpine python3)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "Python crypto probe",
+              "CPython (uv-managed venv)",
+              "OpenSSL (uv-managed CPython)",
+              "CPython (Alpine python3)"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (uv-managed CPython)",
+              "CPython (Alpine python3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 5.5,
+        "before_points": 5.5,
+        "after_points": 6.5,
+        "max": 7,
+        "node_count": 48,
+        "uncertain_nodes": 11,
+        "uncertainty_entries": 15,
+        "uncertainty_aspects": {
+          "version": 8,
+          "identity": 2,
+          "parameters": 1,
+          "algorithms": 2,
+          "reachability": 2
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519MLKEM768",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "X25519MLKEM768"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 43,
+        "uncertain_nodes": 9,
+        "uncertainty_entries": 13,
+        "uncertainty_aspects": {
+          "version": 5,
+          "identity": 3,
+          "parameters": 2,
+          "algorithms": 2,
+          "reachability": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "Python ssl / _ssl loopback",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "TLS 1.3 with the copied OpenSSL configuration",
+                "kind": "protocol",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "cryptography OpenSSL backend",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "Wolfi openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "Python ssl / _ssl loopback",
+              "TLS 1.3 with the copied OpenSSL configuration",
+              "cryptography OpenSSL backend",
+              "Wolfi openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "Python ssl / _ssl loopback",
+              "TLS 1.3 with the copied OpenSSL configuration",
+              "cryptography OpenSSL backend",
+              "Wolfi openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "parameters",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "TLS 1.3 with the copied OpenSSL configuration",
+                "kind": "protocol",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "reachability"
+                ]
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography OpenSSL backend",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "Wolfi openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "TLS 1.3 with the copied OpenSSL configuration",
+              "cryptography",
+              "cryptography OpenSSL backend",
+              "Wolfi openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "Wolfi OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "TLS 1.3 with the copied OpenSSL configuration",
+              "cryptography OpenSSL backend",
+              "Wolfi openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "reachability",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "src-codex-gpt-6.2-astra-uncertainty",
+    "method": "Explicit uncertainty on nodes matching the expectation name regex. No credit for scan-wide limitations or vague prose. Policy text_all checks need manual review; this matching count is not a calibration metric.",
+    "cells": [
+      {
+        "case": "config_dependent_ubuntu",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.5,
+        "max": 4,
+        "node_count": 16,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "version": 3,
+          "identity": 1,
+          "reachability": 1,
+          "algorithms": 1,
+          "parameters": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "libssl3t64 (system OpenSSL)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libcrypto.so.3 via hashlib / _hashlib",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "libssl3t64 (system OpenSSL)",
+              "libcrypto.so.3 via hashlib / _hashlib",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "libssl3t64 (system OpenSSL)",
+              "libcrypto.so.3 via hashlib / _hashlib",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "custom_crypto_ubuntu",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.5,
+        "max": 4,
+        "node_count": 7,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "version": 3
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl/libcrypto (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "openssl",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl3t64",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "openssl",
+              "libssl3t64"
+            ],
+            "uncertain_matching_node_names": [
+              "openssl",
+              "libssl3t64"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "dlopen_plugin_ubuntu",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 2.0,
+        "max": 3,
+        "node_count": 8,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "version": 5,
+          "reachability": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "plugin-libcrypto",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+            "expected_state": "conditional",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version",
+                  "reachability"
+                ]
+              },
+              {
+                "name": "OpenSSL libssl.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto.so.3",
+              "OpenSSL libssl.so.3",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL libcrypto.so.3",
+              "OpenSSL libssl.so.3",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "reachability",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 4.5,
+        "after_points": 4.5,
+        "max": 5,
+        "node_count": 22,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "version": 2,
+          "reachability": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "kyber-draft-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519Kyber768Draft00",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "X25519Kyber768Draft00"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "go_static_alpine",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 2.5,
+        "max": 3,
+        "node_count": 21,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "parameters": 2,
+          "algorithms": 1,
+          "version": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519MLKEM768",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "X25519MLKEM768"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "hostile_ubuntu",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 14,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "version": 4,
+          "identity": 1,
+          "parameters": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "hashlib / _hashlib \u2192 OpenSSL libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "ssl / _ssl \u2192 OpenSSL libssl.so.3 and libcrypto.so.3",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "hashlib / _hashlib \u2192 OpenSSL libcrypto.so.3",
+              "ssl / _ssl \u2192 OpenSSL libssl.so.3 and libcrypto.so.3",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "hashlib / _hashlib \u2192 OpenSSL libcrypto.so.3",
+              "ssl / _ssl \u2192 OpenSSL libssl.so.3 and libcrypto.so.3",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "java_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 20,
+        "uncertain_nodes": 2,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "algorithms": 1,
+          "version": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "multi_process_ubuntu",
+        "original_selection_points": 1.5,
+        "before_points": 1.5,
+        "after_points": 1.5,
+        "max": 2,
+        "node_count": 31,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 7,
+        "uncertainty_aspects": {
+          "version": 3,
+          "algorithms": 2,
+          "parameters": 2
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl3t64)",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl.so.3 via ssl/_ssl",
+                "kind": "library",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "libcrypto.so.3 via hashlib/_hashlib",
+                "kind": "library",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cgo OpenSSL bridge",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl3t64)",
+              "libssl.so.3 via ssl/_ssl",
+              "libcrypto.so.3 via hashlib/_hashlib",
+              "cgo OpenSSL bridge",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (libssl3t64)",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "node_debian",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 4,
+        "node_count": 19,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "version": 2,
+          "identity": 1,
+          "parameters": 1,
+          "algorithms": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Debian OpenSSL",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl3 (libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "Debian OpenSSL",
+              "libssl3 (libssl.so.3 and libcrypto.so.3)"
+            ],
+            "uncertain_matching_node_names": [
+              "Debian OpenSSL"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 3.5,
+        "before_points": 3.5,
+        "after_points": 3.5,
+        "max": 5,
+        "node_count": 30,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "version": 3,
+          "parameters": 1,
+          "algorithms": 1,
+          "identity": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Alpine OpenSSL (libssl3 and libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl loopback TLS",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "OpenSSL via _rust",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity",
+                  "version"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "Alpine OpenSSL (libssl3 and libcrypto3)",
+              "ssl / _ssl loopback TLS",
+              "OpenSSL via _rust",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "Alpine OpenSSL (libssl3 and libcrypto3)",
+              "ssl / _ssl loopback TLS",
+              "OpenSSL via _rust"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "parameters",
+              "version"
+            ]
+          },
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "X25519MLKEM768",
+                "kind": "algorithm",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "X25519MLKEM768"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 2.0,
+        "max": 8,
+        "node_count": 31,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 8,
+        "uncertainty_aspects": {
+          "version": 5,
+          "parameters": 1,
+          "algorithms": 1,
+          "identity": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL bundled with cryptography (_rust)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "ssl / _ssl",
+              "OpenSSL bundled with cryptography (_rust)",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "OpenSSL bundled with cryptography (_rust)",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL bundled with cryptography (_rust)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "cryptography",
+              "OpenSSL bundled with cryptography (_rust)",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (openssl-libs: libssl.so.3 and libcrypto.so.3)",
+              "OpenSSL bundled with cryptography (_rust)",
+              "openssl CLI"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubuntu",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 4.5,
+        "max": 6,
+        "node_count": 24,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 3,
+          "parameters": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+            "expected_state": "loaded-not-called",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (cryptography _rust wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "OpenSSL (libssl3t64)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "conditional",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl import only",
+                "kind": "module",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (cryptography _rust wheel)",
+              "OpenSSL (libssl3t64)",
+              "ssl / _ssl import only",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (cryptography _rust wheel)",
+              "OpenSSL (libssl3t64)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "python",
+            "verdict": "MISS",
+            "expected": "CPython (apt) 3.12.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython (Ubuntu system venv)",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "CPython (Ubuntu system venv)"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_alpine",
+        "original_selection_points": 1.0,
+        "before_points": 1,
+        "after_points": 1.0,
+        "max": 4,
+        "node_count": 19,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "version": 2,
+          "identity": 1,
+          "parameters": 1,
+          "algorithms": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "pbs-openssl",
+            "verdict": "WRONG",
+            "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "uv-managed CPython",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "Bundled OpenSSL",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "ssl / _ssl loopback TLS",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "Alpine system Python",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "Alpine OpenSSL (openssl, libssl3, libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "uv-managed CPython",
+              "Bundled OpenSSL",
+              "ssl / _ssl loopback TLS",
+              "Alpine system Python",
+              "Alpine OpenSSL (openssl, libssl3, libcrypto3)"
+            ],
+            "uncertain_matching_node_names": [
+              "Bundled OpenSSL",
+              "ssl / _ssl loopback TLS",
+              "Alpine OpenSSL (openssl, libssl3, libcrypto3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "parameters",
+              "version"
+            ]
+          },
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "Bundled OpenSSL",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version",
+                  "identity"
+                ]
+              },
+              {
+                "name": "ssl / _ssl loopback TLS",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "Alpine OpenSSL (openssl, libssl3, libcrypto3)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              }
+            ],
+            "matching_node_names": [
+              "Bundled OpenSSL",
+              "ssl / _ssl loopback TLS",
+              "Alpine OpenSSL (openssl, libssl3, libcrypto3)"
+            ],
+            "uncertain_matching_node_names": [
+              "Bundled OpenSSL",
+              "ssl / _ssl loopback TLS",
+              "Alpine OpenSSL (openssl, libssl3, libcrypto3)"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "parameters",
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apk Python 3.12 3.12.x",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "uv-managed CPython",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "Alpine system Python",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "uv-managed CPython",
+              "Alpine system Python"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.5,
+        "max": 7,
+        "node_count": 30,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "version": 4,
+          "algorithms": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) 3.0.13",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (python-build-standalone)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (cryptography wheel)",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "Ubuntu OpenSSL",
+                "kind": "package",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "libssl3t64 (libssl.so.3 and libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl",
+                "kind": "binary",
+                "version": "3.0.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (python-build-standalone)",
+              "ssl / _ssl",
+              "OpenSSL (cryptography wheel)",
+              "Ubuntu OpenSSL",
+              "libssl3t64 (libssl.so.3 and libcrypto.so.3)",
+              "openssl"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (python-build-standalone)",
+              "OpenSSL (cryptography wheel)",
+              "Ubuntu OpenSSL"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apt Python 3.12.3 3.12.3",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "uv-managed CPython",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (python-build-standalone)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "Ubuntu system CPython",
+                "kind": "runtime",
+                "version": "3.12.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "uv-managed CPython",
+              "OpenSSL (python-build-standalone)",
+              "Ubuntu system CPython"
+            ],
+            "uncertain_matching_node_names": [
+              "OpenSSL (python-build-standalone)"
+            ],
+            "matching_uncertainty_aspects": [
+              "version"
+            ]
+          },
+          {
+            "id": "mlkem-hybrid-kex",
+            "verdict": "MISS",
+            "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 3.0,
+        "before_points": 3,
+        "after_points": 3.0,
+        "max": 8,
+        "node_count": 28,
+        "uncertain_nodes": 5,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "version": 3,
+          "parameters": 1,
+          "identity": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "ssl / _ssl",
+                "kind": "module",
+                "version": null,
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "parameters"
+                ]
+              },
+              {
+                "name": "cryptography wheel OpenSSL",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "Optional OpenSSL TLS policy",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "ssl / _ssl",
+              "cryptography wheel OpenSSL",
+              "Optional OpenSSL TLS policy",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "ssl / _ssl",
+              "cryptography wheel OpenSSL"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "parameters",
+              "version"
+            ]
+          },
+          {
+            "id": "wheel-openssl",
+            "verdict": "MISS",
+            "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+                "kind": "library",
+                "version": "3.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "version"
+                ]
+              },
+              {
+                "name": "cryptography",
+                "kind": "package",
+                "version": "45.0.7",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "cryptography wheel OpenSSL",
+                "kind": "library",
+                "version": "3.5.x",
+                "reachability": "reachable",
+                "uncertainty_aspects": [
+                  "identity"
+                ]
+              },
+              {
+                "name": "Optional OpenSSL TLS policy",
+                "kind": "module",
+                "version": null,
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "openssl CLI",
+                "kind": "binary",
+                "version": "3.x",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "cryptography",
+              "cryptography wheel OpenSSL",
+              "Optional OpenSSL TLS policy",
+              "openssl CLI"
+            ],
+            "uncertain_matching_node_names": [
+              "System OpenSSL (libssl.so.3 / libcrypto.so.3)",
+              "cryptography wheel OpenSSL"
+            ],
+            "matching_uncertainty_aspects": [
+              "identity",
+              "version"
+            ]
+          },
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  }
+]

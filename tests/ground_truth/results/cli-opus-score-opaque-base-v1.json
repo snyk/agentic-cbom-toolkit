@@ -1,0 +1,95 @@
+[
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config selects openssl-hash; OpenSSL libcrypto is loaded and SHA-256 runs. APP_PLUGIN=none disables it.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL engines and legacy provider, libcrypto (OpenSSL) -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 3,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3-1.1ubuntu3.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle / Hogweed",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt",
+          "kind": "library",
+          "version": "1.10.3-2ubuntu0.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libcrypt (libxcrypt)",
+          "kind": "library",
+          "version": "1:4.4.36-4build1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.429,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 22,
+      "pseudo": 10,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 29,
+      "turns": 31,
+      "cost_usd": 0.9258642,
+      "tokens": {
+        "input": 46,
+        "output": 13611,
+        "cache_read": 1108461,
+        "cache_write": 53971
+      },
+      "duration_api_s": 145,
+      "seconds": 151,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null
+  }
+]

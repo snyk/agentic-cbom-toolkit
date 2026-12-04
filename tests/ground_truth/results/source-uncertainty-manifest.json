@@ -1,0 +1,531 @@
+{
+  "experiment": "source-nonperfect-cell-uncertainty-rerun",
+  "selected_cells": 55,
+  "selection": "Each source model/case below its maximum in the preserved full matrix; one rerun per cell, no best-of selection.",
+  "commit": "0031efb1e868263922b2125317e4293ddbb64f6f",
+  "uncertainty_contract_commit": "d2310fa",
+  "baseline_sha256": {
+    "tests/ground_truth/results/src-cli-opus-full-score.json": "7f3e2472e8c506e12cffae87879be0da81d86fe87dafa366a9085efa84371c90",
+    "tests/ground_truth/results/src-cli-sonnet-full-score.json": "159b0b44915f5e522cd59ec2dee808074ac804117d0ea6afbfe49cfba7daf60a",
+    "tests/ground_truth/results/src-cli-haiku-full-score.json": "4652735be8b1a865c4eff3d728689a03c109d8b136fc0655e0cb421490a82fb6",
+    "tests/ground_truth/results/src-codex-gpt-6.2-sol-full-score.json": "b21e90ac81e2b848fe827415b9c0fbda4581feffbb5a5b63e9f543215eba4535",
+    "tests/ground_truth/results/src-codex-gpt-6.2-astra-full-score.json": "0bd318e54ae79a30198cfdb30a61465d88becd1680efde129eae6440602df1bb"
+  },
+  "input_sha256": {
+    "skills/scan-image-cbom/SKILL.md": "dd5a30d695c89d009c2407248c3a1c601934ba8bd9c761e41028e9e39f50fb9d",
+    "data/README.md": "d2cc68a8e6d21b083487e22e001af5d6c148e22d200795f94dd0da6e67ea246b",
+    "data/cbom.schema.json": "273d7f13aa24f8db2b5dfe7400b2f584ffbc23b8e7f55b7293a7cefba532f888",
+    "scripts/cbom_lib.py": "0ea9010a74bdf8b14efb32db7b655277dfd2894cfbe6acaa00bbc2b24a305cd4",
+    "tests/ground_truth/source_mode/PROCEDURE.md": "809b2ee08e71b1d088150f9491f534c56080e793c9d69ea171b78c7fb1bace3e",
+    "tests/ground_truth/scan_eval.py": "687c48d0f8883bac7927f6e1391a2962b70486efffb191f2bb5145d74583016e",
+    "tests/ground_truth/scan_eval_source.py": "420268f9d7da635e34329fa35c250ab34b5bd24df07cd5aa2b5acf3fb2230226"
+  },
+  "fixture_git_objects": {
+    "tests/ground_truth/probes": "f4b97b491864540e30bff6b9a77c366c35e5b52d",
+    "tests/ground_truth/cases": "1c8d6724ac2b15dfe44b5eb8b0ea31ff5f4cf528"
+  },
+  "settings": {
+    "comments_stripped": true,
+    "budget_usd_per_claude_case": 5,
+    "timeout_seconds": 2400,
+    "jobs": 6,
+    "prompt": "unchanged source procedure prompt plus existing uv/no-credential-read constraints"
+  },
+  "targets": [
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "go_cgo_ubuntu",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 4.0,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "py_system_alpine",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 4.5,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "py_system_ubi",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 4.0,
+      "max": 8
+    },
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "py_uv_alpine",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 2.5,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "py_uv_ubuntu",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 6.5,
+      "max": 7
+    },
+    {
+      "agent": "claude",
+      "model": "opus",
+      "case": "py_wolfi",
+      "baseline_label": "src-cli-opus-full",
+      "label": "src-cli-opus-uncertainty",
+      "before_points": 4.0,
+      "max": 8
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "go_cgo_ubuntu",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 4.0,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "node_debian",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "py_system_alpine",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 4.0,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "py_system_ubi",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 3.5,
+      "max": 8
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "py_uv_alpine",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 2.0,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "py_uv_ubuntu",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 5.0,
+      "max": 7
+    },
+    {
+      "agent": "claude",
+      "model": "sonnet",
+      "case": "py_wolfi",
+      "baseline_label": "src-cli-sonnet-full",
+      "label": "src-cli-sonnet-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "config_dependent_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "custom_crypto_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "dlopen_plugin_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 2.5,
+      "max": 3
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "go_cgo_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 4.0,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "hostile_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "java_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 2.0,
+      "max": 3
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "multi_process_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 1.5,
+      "max": 2
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "node_debian",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_system_alpine",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 4.0,
+      "max": 5
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_system_ubi",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_system_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 4.5,
+      "max": 6
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_uv_alpine",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 1.0,
+      "max": 4
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_uv_ubuntu",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 5.5,
+      "max": 7
+    },
+    {
+      "agent": "claude",
+      "model": "haiku",
+      "case": "py_wolfi",
+      "baseline_label": "src-cli-haiku-full",
+      "label": "src-cli-haiku-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "config_dependent_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "custom_crypto_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "dlopen_plugin_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 2.5,
+      "max": 3
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "go_cgo_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 2.5,
+      "max": 5
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "hostile_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "multi_process_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 1.5,
+      "max": 2
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "node_debian",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_system_alpine",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.5,
+      "max": 5
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_system_ubi",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_system_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 4.5,
+      "max": 6
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_uv_alpine",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 2.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_uv_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 5.5,
+      "max": 7
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "case": "py_wolfi",
+      "baseline_label": "src-codex-gpt-6.2-sol-full",
+      "label": "src-codex-gpt-6.2-sol-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "config_dependent_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "custom_crypto_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "dlopen_plugin_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 2.0,
+      "max": 3
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "go_cgo_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.5,
+      "max": 5
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "go_static_alpine",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 2.5,
+      "max": 3
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "hostile_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.5,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "java_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 2.5,
+      "max": 3
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "multi_process_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 1.5,
+      "max": 2
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "node_debian",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_system_alpine",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.5,
+      "max": 5
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_system_ubi",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 2.0,
+      "max": 8
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_system_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 4.5,
+      "max": 6
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_uv_alpine",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 1.0,
+      "max": 4
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_uv_ubuntu",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 4.0,
+      "max": 7
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "case": "py_wolfi",
+      "baseline_label": "src-codex-gpt-6.2-astra-full",
+      "label": "src-codex-gpt-6.2-astra-uncertainty",
+      "before_points": 3.0,
+      "max": 8
+    }
+  ]
+}

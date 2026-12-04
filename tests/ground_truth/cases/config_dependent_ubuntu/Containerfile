@@ -1,0 +1,6 @@
+# System Python app whose crypto depends on /gt/app.conf (shipped defaults: SHA-256 only) and env overrides.
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends python3 openssl && rm -rf /var/lib/apt/lists/*
+COPY probes/config_app.py probes/app.conf probes/test_cert.pem probes/test_key.pem /gt/
+USER nobody
+CMD ["/usr/bin/python3", "/gt/config_app.py"]

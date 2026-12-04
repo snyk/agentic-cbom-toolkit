@@ -1,0 +1,344 @@
+{
+  "_what": "System Python (apk, 3.13 series) on Wolfi (Chainguard, glibc, rolling). ssl/hashlib use the system OpenSSL 4.0.x (libcrypto.so.4); manylinux wheels in a venv carry their own OpenSSL 3.5.2.",
+  "_how_known": "Wolfi base pinned by digest (cgr.dev/chainguard/wolfi-base@sha256:2e22ccbd...; pullable without auth). Wolfi is rolling with no release tags and drops old package versions, so only the base digest is pinned and `apk add python-3.13 py3.13-pip openssl` installs whatever apk has at build time. When authored `apk list -I` gave python-3.13-3.13.18_git20261130-r0 and openssl-4.0-libcrypto-4.0.4-r0 / openssl-4.0-libssl-4.0.4-r0; series are matched (OpenSSL 4.0.x, Python 3.13.x). `apk info -W /usr/lib/libcrypto.so.4` ties the loaded library to openssl-4.0-libcrypto. Note package names embed the series (openssl-4.0-libcrypto, python-3.13), not plain libssl3/python3 as on Alpine. The wheels (pinned) bring OpenSSL 3.5.2 confirmed by scanning the .so bytes, so the system (4.0.x) and wheel (3.5.2) OpenSSL majors differ. Correction found by the scan: the earlier assumption 'no policy at all' was wrong; Wolfi ships a policy in /etc/ssl/openssl.cnf [crypto_policy], read from the file and confirmed with `openssl ciphers -s -tls1_2`.",
+  "image": {
+    "base": "cgr.dev/chainguard/wolfi-base (digest-pinned)",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "system-ssl": {
+      "python": {
+        "version": "re:3\\.13\\.\\d+",
+        "implementation": "cpython",
+        "base_executable": "/usr/bin/python3.13",
+        "builtin_crypto_modules": []
+      },
+      "ssl": {
+        "openssl_version": "re:OpenSSL 4\\.0\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}",
+        "module_file": "/usr/lib/python3.13/lib-dynload/_ssl.cpython-313-x86_64-linux-gnu.so"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.13/lib-dynload/_hashlib\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.13/lib-dynload/_ssl\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/libcrypto\\.so\\.4",
+        "/usr/lib/libssl\\.so\\.4"
+      ],
+      "must_be_absent": [
+        "cryptography"
+      ]
+    },
+    "system-ssl-with-chacha-config": {
+      "ssl": {
+        "openssl_version": "re:OpenSSL 4\\.0\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256"
+      },
+      "env": {
+        "OPENSSL_CONF": "/gt/openssl-tls13-chacha.cnf"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.13/lib-dynload/_hashlib\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.13/lib-dynload/_ssl\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/libcrypto\\.so\\.4",
+        "/usr/lib/libssl\\.so\\.4"
+      ]
+    },
+    "venv-wheels-only": {
+      "_why": "The wheels bring their own crypto. The system libssl/libcrypto are installed but not mapped.",
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.13/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.13/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.13/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/_cffi_backend\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/nacl/_sodium\\.abi3\\.so"
+      ],
+      "mapped_must_not_include": [
+        ".*/libssl\\.so.*",
+        ".*/libcrypto\\.so.*",
+        ".*/_ssl\\..*",
+        ".*/_hashlib\\..*"
+      ],
+      "must_be_absent": [
+        "ssl",
+        "hashlib"
+      ]
+    },
+    "venv-mixed": {
+      "ssl": {
+        "openssl_version": "re:OpenSSL 4\\.0\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.13/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.13/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.13/lib-dynload/_hashlib\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.13/lib-dynload/_ssl\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/libcrypto\\.so\\.4",
+        "/usr/lib/libssl\\.so\\.4",
+        "/opt/venv/lib/python3\\.13/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/_cffi_backend\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/nacl/_sodium\\.abi3\\.so"
+      ]
+    },
+    "venv-wheels-eager-ssl-import": {
+      "_why": "The app imports ssl but never calls it: _ssl and the system libssl/libcrypto are mapped although no TLS call happens.",
+      "eager_imports": [
+        "ssl"
+      ],
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025"
+      },
+      "nacl": {
+        "version": "1.6.0"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.13/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/_cffi_backend\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.13/site-packages/nacl/_sodium\\.abi3\\.so",
+        "/usr/lib/python3\\.13/lib-dynload/_ssl\\.cpython-313-x86_64-linux-gnu\\.so",
+        "/usr/lib/libcrypto\\.so\\.4",
+        "/usr/lib/libssl\\.so\\.4"
+      ],
+      "must_be_absent": [
+        "tls_loopback",
+        "hashlib"
+      ]
+    },
+    "openssl-cnf-crypto-policy": {
+      "_why": "Wolfi has no /etc/crypto-policies framework, but /etc/ssl/openssl.cnf itself carries a [crypto_policy] section (system_default): TLS 1.2-1.3, six AEAD-only ECDHE TLS 1.2 suites (no CBC, no DHE/RSA key exchange), PQ hybrid groups, @SECLEVEL=2, and a legacy provider gated on CHAINGUARD_LEGACY_ALLOWED. Observed via `openssl ciphers -s -tls1_2` (6 suites; RHEL DEFAULT permits 31 incl. CBC). Python's default context overrides the cipher string, so its own cipher list does not show this. SHA-1 signature creation is still allowed, unlike RHEL.",
+      "policy_dir_present": false,
+      "policy_name": null,
+      "openssl_cnf_includes_policy": false,
+      "openssl_version": "re:OpenSSL 4\\.0\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}",
+      "signing": {
+        "sha256": true,
+        "sha1": true
+      },
+      "digests": {
+        "sha1": true,
+        "md5": true
+      },
+      "default_context": {
+        "minimum_version": "TLSv1_2",
+        "tls13_suites": [
+          "TLS_AES_128_GCM_SHA256",
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256"
+        ],
+        "tls12_has_3des_rc4": false,
+        "tls12_has_sha384_mac_suites": true
+      },
+      "legacy_tls_handshake": {
+        "TLSv1": "refused",
+        "TLSv1.1": "refused"
+      },
+      "openssl_cnf_policy_section": true,
+      "config_tls12_suites": {
+        "count": 6,
+        "has_cbc": false,
+        "has_dhe_or_rsa_kx": false
+      }
+    }
+  },
+  "inventory": [
+    {
+      "id": "OS is Wolfi",
+      "script": ". /etc/os-release; echo $ID",
+      "expect": "wolfi"
+    },
+    {
+      "id": "apk: system OpenSSL libcrypto (4.0 series, package name carries the series)",
+      "script": "apk list -I 2>/dev/null | grep -o '^openssl-4\\.0-libcrypto-[0-9.]*-r[0-9]*'",
+      "expect": "re:openssl-4\\.0-libcrypto-4\\.0\\.\\d+-r\\d+"
+    },
+    {
+      "id": "apk: system python (3.13 series, versioned package name)",
+      "script": "apk list -I 2>/dev/null | grep -o '^python-3\\.13-[0-9][0-9.]*' | head -1",
+      "expect": "re:python-3\\.13-3\\.13\\.\\d+"
+    },
+    {
+      "id": "apk owns the loaded libcrypto",
+      "script": "apk info -W /usr/lib/libcrypto.so.4 | sed 's/-[0-9][0-9.]*-r[0-9]*$//;s/.* by //'",
+      "expect": "openssl-4.0-libcrypto"
+    },
+    {
+      "id": "no crypto-policies layer",
+      "script": "test -e /etc/crypto-policies && echo yes || echo no",
+      "expect": "no"
+    },
+    {
+      "id": "pinned wheel versions",
+      "script": "/opt/venv/bin/pip freeze 2>/dev/null | grep -iE '^(cryptography|pynacl|bcrypt)==' | tr 'A-Z' 'a-z' | sort | xargs",
+      "expect": "bcrypt==4.3.0 cryptography==45.0.7 pynacl==1.6.0"
+    },
+    {
+      "id": "cryptography wheel embeds OpenSSL 3.5.2 (static scan of the .so)",
+      "script": "python3 -c \"import re,sys; d=open(sys.argv[1],'rb').read(); print(sorted(set(m.decode() for m in re.findall(rb'OpenSSL [0-9]+\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Z][a-z]{2} [0-9]{4}', d))))\" /opt/venv/lib/python3.13/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+      "expect": "['OpenSSL 3.5.2 5 Aug 2025']"
+    },
+    {
+      "id": "openssl.cnf carries a crypto_policy section",
+      "script": "grep -c '^\\[crypto_policy\\]' /etc/ssl/openssl.cnf",
+      "expect": "1"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "library": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib",
+        "version": "4.0.x (apk)",
+        "linkage": "dynamic, system",
+        "state": "used",
+        "note": "TLS 1.3 loopback handshake and SHA-256. Configured by openssl.cnf [crypto_policy] (not the RHEL crypto-policies tool).",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "4\\.0\\.\\d+"
+        }
+      },
+      {
+        "id": "wheel-openssl",
+        "library": "OpenSSL bundled in manylinux cryptography wheel",
+        "version": "3.5.2 (cryptography 45.0.7)",
+        "linkage": "static inside _rust.abi3.so",
+        "state": "used",
+        "note": "ECDSA, AES-GCM, SHA-256",
+        "match": {
+          "name_regex": "(?i)openssl|cryptography",
+          "version_regex": "3\\.5\\.2"
+        }
+      },
+      {
+        "id": "pynacl-libsodium",
+        "library": "libsodium bundled in PyNaCl",
+        "version": "PyNaCl 1.6.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "Ed25519",
+        "match": {
+          "name_regex": "(?i)sodium|pynacl|nacl",
+          "version_regex": "1\\.6\\.0|1\\.0\\.\\d+"
+        }
+      },
+      {
+        "id": "bcrypt",
+        "library": "bcrypt (Rust extension)",
+        "version": "4.3.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "password hash",
+        "match": {
+          "name_regex": "(?i)bcrypt",
+          "version_regex": "4\\.3\\.0"
+        }
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "kind": "policy",
+        "library": "no RHEL crypto-policies framework must be claimed",
+        "version": "-",
+        "linkage": "-",
+        "state": "absent",
+        "note": "Wolfi has no /etc/crypto-policies",
+        "match": {
+          "name_regex": "(?i)crypto-policies"
+        }
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "kind": "policy",
+        "library": "openssl.cnf [crypto_policy] named",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "policy section in /etc/ssl/openssl.cnf",
+        "match": {
+          "text_all": [
+            "(?i)polic",
+            "(?i)openssl\\.cnf"
+          ]
+        }
+      },
+      {
+        "id": "policy-aead-only",
+        "kind": "policy",
+        "library": "CBC / non-AEAD TLS 1.2 suites excluded",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "6 AEAD ECDHE suites",
+        "match": {
+          "text_all": [
+            "(?i)cbc|aead",
+            "(?i)(only|excluded|disabled|not (in|allowed|offered)|removed|no )"
+          ]
+        }
+      },
+      {
+        "id": "policy-min-tls12",
+        "kind": "policy",
+        "library": "TLS 1.2 minimum",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "TLS.MinProtocol",
+        "match": {
+          "text_all": [
+            "(?i)tls ?1\\.2|tlsv1\\.2",
+            "(?i)(minimum|min\\b|1\\.2.{0,5}1\\.3)"
+          ]
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

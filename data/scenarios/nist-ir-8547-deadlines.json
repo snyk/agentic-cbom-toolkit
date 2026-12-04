@@ -1,0 +1,31 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "NIST IR 8547: quantum-vulnerable algorithms deprecated 2030, disallowed 2035",
+  "kind": "other",
+  "date": "2026-10-27",
+  "summary": "The final NIST IR 8547 (Oct 27, 2026) deprecates RSA, ECDSA, EdDSA, DH and ECDH after 2030 and disallows them after 2035, reportedly regardless of key size (the 2024 draft only deprecated 112-bit parameters in 2030). Hybrid modes with an approved PQC algorithm were said to be exempt in 2024; confirm against the final text on csrc.nist.gov.",
+  "impact": "No cryptographic break: every matched algorithm is a migration item. Key exchange needs a hybrid or ML-KEM replacement, signatures need ML-DSA/SLH-DSA, and verify-only uses depend on peers and CAs migrating.",
+  "where": [
+    {
+      "family": [
+        "factoring",
+        "ecdlp",
+        "ffdlp"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "NIST IR 8547 (CSRC)",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+    },
+    {
+      "title": "postquantum.com: NIST IR 8547 final",
+      "url": "https://postquantum.com/security-pqc/nist-ir-8547-final/"
+    },
+    {
+      "title": "Quantum Computing Report: NIST releases final IR 8547",
+      "url": "https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/"
+    }
+  ]
+}

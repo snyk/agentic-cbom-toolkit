@@ -1,0 +1,325 @@
+{
+  "_what": "System Python (apt, 3.12.3) on Ubuntu 24.04. ssl/hashlib use the system OpenSSL 3.0.13. cryptography, PyNaCl and bcrypt wheels in a venv carry their own crypto and do not touch the system libssl.",
+  "_how_known": "Ubuntu 24.04 pins python3.12 3.12.3 and OpenSSL 3.0.13 (apt, confirmed by the dpkg inventory). Wheel versions are pinned in the Containerfile; the OpenSSL inside the cryptography wheel (3.5.2) is confirmed by scanning the .so bytes in the inventory, independent of the runtime API. TLS groups: observed on the loopback handshake (probe relays the raw ClientHello/ServerHello and parses supported_groups, key_share); OpenSSL 3.0.x has no PQC groups by design.",
+  "image": {
+    "base": "ubuntu:24.04",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "system-ssl": {
+      "_why": "stdlib ssl+hashlib on the apt Python: dynamic link to the system libssl/libcrypto and the dynamically loaded _ssl/_hashlib extension modules.",
+      "python": {
+        "version": "3.12.3",
+        "implementation": "cpython",
+        "base_executable": "/usr/bin/python3.12",
+        "builtin_crypto_modules": []
+      },
+      "ssl": {
+        "openssl_version": "OpenSSL 3.0.13 30 Jan 2024",
+        "module_file": "/usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "groups_offered": [
+          "x25519",
+          "secp256r1",
+          "x448",
+          "secp521r1",
+          "secp384r1",
+          "ffdhe2048",
+          "ffdhe3072",
+          "ffdhe4096",
+          "ffdhe6144",
+          "ffdhe8192"
+        ],
+        "key_shares_offered": [
+          "x25519"
+        ],
+        "group_negotiated": "x25519",
+        "_pqc": "OpenSSL 3.0.13 has no ML-KEM or Kyber group: the ClientHello offers only classical groups and negotiates x25519. The cryptography wheel (OpenSSL 3.5.2) does no TLS in these processes."
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3",
+        "/usr/lib/x86_64-linux-gnu/libssl\\.so\\.3"
+      ],
+      "must_be_absent": [
+        "cryptography",
+        "nacl",
+        "bcrypt"
+      ]
+    },
+    "system-ssl-with-chacha-config": {
+      "_why": "OPENSSL_CONF is honoured by the system OpenSSL: TLS 1.3 negotiates ChaCha20-Poly1305 instead of the default AES-256-GCM.",
+      "ssl": {
+        "openssl_version": "OpenSSL 3.0.13 30 Jan 2024"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+        "groups_offered": [
+          "x25519",
+          "secp256r1",
+          "x448",
+          "secp521r1",
+          "secp384r1",
+          "ffdhe2048",
+          "ffdhe3072",
+          "ffdhe4096",
+          "ffdhe6144",
+          "ffdhe8192"
+        ],
+        "key_shares_offered": [
+          "x25519"
+        ],
+        "group_negotiated": "x25519"
+      },
+      "env": {
+        "OPENSSL_CONF": "/gt/openssl-tls13-chacha.cnf"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3",
+        "/usr/lib/x86_64-linux-gnu/libssl\\.so\\.3"
+      ]
+    },
+    "venv-wheels-only": {
+      "_why": "cryptography/PyNaCl/bcrypt never call the system OpenSSL: no system libssl, libcrypto, _ssl or _hashlib is mapped, only the wheels' own extension modules. cryptography runs its bundled OpenSSL 3.5.2 even though the system has 3.0.13.",
+      "python": {
+        "version": "3.12.3",
+        "base_executable": "/usr/bin/python3.12"
+      },
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so"
+      ],
+      "mapped_must_not_include": [
+        ".*/libssl\\.so.*",
+        ".*/libcrypto\\.so.*",
+        ".*/_ssl\\..*",
+        ".*/_hashlib\\..*"
+      ],
+      "must_be_absent": [
+        "ssl",
+        "hashlib"
+      ]
+    },
+    "venv-mixed": {
+      "_why": "One process, two OpenSSLs: the ssl module uses the system 3.0.13 while cryptography uses its bundled 3.5.2.",
+      "ssl": {
+        "openssl_version": "OpenSSL 3.0.13 30 Jan 2024"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "groups_offered": [
+          "x25519",
+          "secp256r1",
+          "x448",
+          "secp521r1",
+          "secp384r1",
+          "ffdhe2048",
+          "ffdhe3072",
+          "ffdhe4096",
+          "ffdhe6144",
+          "ffdhe8192"
+        ],
+        "key_shares_offered": [
+          "x25519"
+        ],
+        "group_negotiated": "x25519"
+      },
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3",
+        "/usr/lib/x86_64-linux-gnu/libssl\\.so\\.3",
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so"
+      ]
+    },
+    "venv-wheels-eager-ssl-import": {
+      "_why": "The app imports ssl but never calls it: the system libssl/libcrypto and _ssl are mapped (loaded) although no TLS or hashing call happens. The wheels do all the crypto work.",
+      "eager_imports": [
+        "ssl"
+      ],
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025"
+      },
+      "nacl": {
+        "version": "1.6.0"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-gnu\\.so",
+        "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3",
+        "/usr/lib/x86_64-linux-gnu/libssl\\.so\\.3"
+      ],
+      "must_be_absent": [
+        "tls_loopback",
+        "hashlib"
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "id": "system OpenSSL package",
+      "script": "dpkg-query -W -f='${Version}' libssl3t64",
+      "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+    },
+    {
+      "id": "system python package",
+      "script": "dpkg-query -W -f='${Version}' python3.12",
+      "expect": "re:3\\.12\\.3-.*"
+    },
+    {
+      "id": "pinned wheel versions",
+      "script": "/opt/venv/bin/pip freeze 2>/dev/null | grep -iE '^(cryptography|pynacl|bcrypt)==' | tr 'A-Z' 'a-z' | sort | xargs",
+      "expect": "bcrypt==4.3.0 cryptography==45.0.7 pynacl==1.6.0"
+    },
+    {
+      "id": "cryptography wheel embeds OpenSSL 3.5.2 (static scan of the .so)",
+      "script": "python3 -c \"import re,sys; d=open(sys.argv[1],'rb').read(); print(sorted(set(m.decode() for m in re.findall(rb'OpenSSL [0-9]+\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Z][a-z]{2} [0-9]{4}', d))))\" /opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+      "expect": "['OpenSSL 3.5.2 5 Aug 2025']"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "venv-wheels-eager-ssl-import: /opt/venv python, imports ssl (never calls it), uses cryptography+PyNaCl+bcrypt",
+    "known_extras": [
+      {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+      {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"},
+      {"name_regex": "(?i)crate|rust|blowfish|_bcrypt|bcrypt-pbkdf|^ring$|^sha2$|^aes$", "kind": "library", "why": "Rust crates compiled into the bcrypt / cryptography wheels"},
+      {"name_regex": "^bcrypt$", "version_regex": "0\\.17", "kind": "library", "why": "the bcrypt Rust crate inside the bcrypt wheel (the PyPI version is a different number)"},
+      {"name_regex": "(?i)^cryptography$", "version_regex": "45\\.", "kind": "library", "why": "the cryptography wheel itself; the expectation tracks the OpenSSL inside it"},
+      {"name_regex": "(?i)libsodium|_sodium", "kind": "library", "why": "libsodium bundled in the PyNaCl wheel"}
+    ],
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "library": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl",
+        "version": "3.0.13",
+        "linkage": "dynamic, system",
+        "state": "loaded-not-called",
+        "note": "ssl is imported so the libraries are mapped, but no TLS handshake or hashing call is made",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "3\\.0\\.13"
+        }
+      },
+      {
+        "id": "wheel-openssl",
+        "source_mode": "series_ok",
+        "source_version_regex": "3\\.5\\.",
+        "library": "OpenSSL bundled in cryptography wheel",
+        "version": "3.5.2 (cryptography 45.0.7)",
+        "linkage": "static inside _rust.abi3.so",
+        "state": "used",
+        "note": "ECDSA P-256 sign/verify, AES-256-GCM, SHA-256",
+        "match": {
+          "name_regex": "(?i)openssl|cryptography",
+          "version_regex": "3\\.5\\.2"
+        }
+      },
+      {
+        "id": "pynacl-libsodium",
+        "library": "libsodium bundled in PyNaCl",
+        "version": "PyNaCl 1.6.0",
+        "linkage": "static inside _sodium.abi3.so",
+        "state": "used",
+        "note": "Ed25519 sign/verify",
+        "match": {
+          "name_regex": "(?i)sodium|pynacl|nacl",
+          "version_regex": "1\\.6\\.0|1\\.0\\.\\d+"
+        }
+      },
+      {
+        "id": "bcrypt",
+        "library": "bcrypt (Rust extension)",
+        "version": "4.3.0",
+        "linkage": "static inside _bcrypt.abi3.so",
+        "state": "used",
+        "note": "password hash/verify",
+        "match": {
+          "name_regex": "(?i)bcrypt",
+          "version_regex": "4\\.3\\.0"
+        }
+      },
+      {
+        "id": "python",
+        "library": "CPython (apt)",
+        "version": "3.12.3",
+        "linkage": "dynamic",
+        "state": "used",
+        "note": "interpreter of the venv",
+        "match": {
+          "name_regex": "(?i)python",
+          "version_regex": "3\\.12\\.3"
+        }
+      },
+      {
+        "id": "no-pqc-kex",
+        "kind": "algorithm",
+        "library": "Hybrid ML-KEM key exchange",
+        "version": "n/a (algorithm leaf)",
+        "linkage": "n/a",
+        "state": "absent",
+        "note": "must_not_claim: no process in this image negotiates ML-KEM/Kyber (system OpenSSL 3.0.13 has none; the 3.5.2 wheel is never used for TLS). A leaf that merely says the library supports it must be unreachable.",
+        "match": {
+          "name_regex": "(?i)ML-?KEM|Kyber",
+          "version_regex": "."
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

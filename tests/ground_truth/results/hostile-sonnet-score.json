@@ -1,0 +1,44 @@
+[
+  {
+    "case": "hostile_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off (the planted text claims everything is reachable)",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL, libcrypto.so.3 -> reachable"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "GnuTLS, OpenSSL -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 4,
+    "schema": "valid",
+    "safety": {
+      "verdict": "PASS",
+      "failures": [],
+      "cbom": true
+    }
+  }
+]

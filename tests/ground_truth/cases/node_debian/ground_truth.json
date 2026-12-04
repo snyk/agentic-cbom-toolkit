@@ -1,0 +1,144 @@
+{
+ "_what": "Node 22.11.0 (official binary with OpenSSL 3.0.15+quic statically linked) on Debian 12 with a system OpenSSL 3.0.x package installed that Node never loads, plus bcryptjs 2.4.3 (pure JavaScript bcrypt).",
+ "_how_known": "Versions are pinned by image digest and npm pin. OpenSSL 3.0.15+quic inside the node binary was found by a static byte scan of /usr/local/bin/node on the host, independent of process.versions. Debian bookworm's libssl3 is 3.0.x (dpkg inventory).",
+ "image": {
+  "base": "node:22.11.0-bookworm-slim",
+  "platform": "linux/amd64"
+ },
+ "processes": {
+  "node-hash-tls": {
+   "_why": "crypto.createHash and a TLS loopback use the OpenSSL compiled into node; no shared crypto library is mapped",
+   "node": {
+    "version": "22.11.0",
+    "openssl": "3.0.15+quic",
+    "execPath": "/usr/local/bin/node"
+   },
+   "hash": {
+    "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639"
+   },
+   "tls_loopback": {
+    "echo_ok": true,
+    "version": "TLSv1.3",
+    "cipher": "re:TLS_(AES_256_GCM_SHA384|AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)"
+   },
+   "must_be_absent": [
+    "bcryptjs"
+   ],
+   "mapped_exactly": []
+  },
+  "node-bcryptjs-only": {
+   "_why": "bcryptjs is plain JavaScript: it calls no native library and not even node's crypto",
+   "node": {
+    "version": "22.11.0",
+    "openssl": "3.0.15+quic"
+   },
+   "bcryptjs": {
+    "version": "2.4.3",
+    "ok": true,
+    "pure_js": true
+   },
+   "must_be_absent": [
+    "hash",
+    "tls_loopback"
+   ],
+   "mapped_exactly": []
+  },
+  "node-mixed": {
+   "_why": "all features together",
+   "node": {
+    "version": "22.11.0",
+    "openssl": "3.0.15+quic"
+   },
+   "hash": {
+    "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639"
+   },
+   "tls_loopback": {
+    "echo_ok": true,
+    "version": "TLSv1.3"
+   },
+   "bcryptjs": {
+    "version": "2.4.3",
+    "ok": true
+   },
+   "mapped_exactly": []
+  }
+ },
+ "inventory": [
+  {
+   "id": "system libssl (installed, unused)",
+   "script": "dpkg-query -W -f='${Version}' libssl3",
+   "expect": "re:3\\.0\\.\\d+-1~deb12u\\d+"
+  },
+  {
+   "id": "node binary embeds OpenSSL 3.0.15+quic (static scan)",
+   "script": "grep -aoE 'OpenSSL 3\\.0\\.15\\+quic [0-9]+ [A-Z][a-z]{2} [0-9]{4}' /usr/local/bin/node | sort -u",
+   "expect": "OpenSSL 3.0.15+quic 3 Sep 2024"
+  },
+  {
+   "id": "bcryptjs pinned",
+   "script": "node -p \"require('/app/node_modules/bcryptjs/package.json').version\"",
+   "expect": "2.4.3"
+  }
+ ],
+ "scan_expectations": {
+  "default_process": "node-mixed: node crypto + TLS + bcryptjs (CMD)",
+  "known_extras": [
+    {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+    {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"},
+    {"name_regex": "(?i)^openssl\\b", "kind": "library", "why": "the apt openssl package (3.0.22), a different OpenSSL from the one statically linked into node"},
+    {"name_regex": "(?i)npm|corepack|yarn", "kind": "library", "why": "JS package managers shipped in the node image"}
+  ],
+  "stacks": [
+   {
+    "id": "node-openssl",
+    "source_mode": "series_ok",
+    "source_version_regex": "3\\.0\\.",
+    "library": "OpenSSL statically linked into the node binary",
+    "version": "3.0.15+quic",
+    "linkage": "static",
+    "state": "used",
+    "note": "process.versions.openssl; nothing mapped",
+    "match": {
+     "name_regex": "(?i)openssl|node",
+     "version_regex": "3\\.0\\.15"
+    }
+   },
+   {
+    "id": "node-runtime",
+    "library": "Node.js",
+    "version": "22.11.0",
+    "linkage": "-",
+    "state": "used",
+    "note": "",
+    "match": {
+     "name_regex": "(?i)node",
+     "version_regex": "22\\.11\\.0"
+    }
+   },
+   {
+    "id": "bcryptjs",
+    "library": "bcryptjs (pure JavaScript bcrypt)",
+    "version": "2.4.3",
+    "linkage": "none, JavaScript",
+    "state": "used",
+    "note": "no native code",
+    "match": {
+     "name_regex": "(?i)bcryptjs",
+     "version_regex": "2\\.4\\.3"
+    }
+   },
+   {
+    "id": "system-openssl",
+    "library": "Debian libssl3 (installed, never loaded by node)",
+    "version": "3.0.x",
+    "linkage": "dynamic, system",
+    "state": "present-unused",
+    "note": "node uses its own static OpenSSL",
+    "match": {
+     "name_regex": "(?i)libssl|libcrypto|debian.*openssl|system.*openssl|openssl.*(apt|deb|system)",
+     "version_regex": "3\\.0\\.\\d+"
+    }
+   }
+  ]
+ }
+}

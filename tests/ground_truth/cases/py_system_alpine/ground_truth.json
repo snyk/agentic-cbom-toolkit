@@ -1,0 +1,271 @@
+{
+  "_what": "System Python (apk, 3.12 series) on Alpine 3.22 / musl. ssl/hashlib use the system libssl3/libcrypto3 (OpenSSL 3.5 series); musllinux wheels in a venv carry their own crypto.",
+  "_how_known": "Alpine 3.22 ships the Python 3.12 and OpenSSL 3.5 series; patch levels drift with apk, so they are matched by series. Wheel versions are pinned; the OpenSSL inside the musllinux cryptography wheel (3.5.2) is confirmed by scanning the .so bytes. TLS groups: observed on the loopback handshake (raw ClientHello/ServerHello parsed in the probe); OpenSSL 3.5 default groups include X25519MLKEM768.",
+  "image": {
+    "base": "alpine:3.22",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "system-ssl": {
+      "python": {
+        "version": "re:3\\.12\\.\\d+",
+        "implementation": "cpython",
+        "base_executable": "/usr/bin/python3.12",
+        "builtin_crypto_modules": []
+      },
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}",
+        "module_file": "/usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-musl.so"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "key_shares_offered": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "group_negotiated": "X25519MLKEM768",
+        "_pqc": "Alpine 3.22 OpenSSL 3.5.x enables X25519MLKEM768 as first default group; the full supported_groups list is not asserted because it can drift between 3.5 patch releases (observed: X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072)."
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/libcrypto\\.so\\.3",
+        "/usr/lib/libssl\\.so\\.3"
+      ],
+      "must_be_absent": [
+        "cryptography"
+      ]
+    },
+    "system-ssl-with-chacha-config": {
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+        "key_shares_offered": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "group_negotiated": "X25519MLKEM768"
+      },
+      "env": {
+        "OPENSSL_CONF": "/gt/openssl-tls13-chacha.cnf"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/libcrypto\\.so\\.3",
+        "/usr/lib/libssl\\.so\\.3"
+      ]
+    },
+    "venv-wheels-only": {
+      "_why": "The musllinux wheels bring their own crypto; the system libssl3/libcrypto3 are installed but not mapped.",
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-musl\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so"
+      ],
+      "mapped_must_not_include": [
+        ".*/libssl\\.so.*",
+        ".*/libcrypto\\.so.*",
+        ".*/_ssl\\..*",
+        ".*/_hashlib\\..*"
+      ],
+      "must_be_absent": [
+        "ssl",
+        "hashlib"
+      ]
+    },
+    "venv-mixed": {
+      "_why": "System OpenSSL (3.5.x, patch level from apk) for ssl, the wheel's pinned 3.5.2 for cryptography: same series, different builds.",
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "key_shares_offered": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "group_negotiated": "X25519MLKEM768"
+      },
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.12/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/libcrypto\\.so\\.3",
+        "/usr/lib/libssl\\.so\\.3",
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-musl\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so"
+      ]
+    },
+    "venv-wheels-eager-ssl-import": {
+      "_why": "The app imports ssl but never calls it: the system libssl/libcrypto and _ssl are mapped (loaded) although no TLS or hashing call happens. The wheels do all the crypto work.",
+      "eager_imports": [
+        "ssl"
+      ],
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025"
+      },
+      "nacl": {
+        "version": "1.6.0"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.12/site-packages/_cffi_backend\\.cpython-312-x86_64-linux-musl\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.12/site-packages/nacl/_sodium\\.abi3\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/libcrypto\\.so\\.3",
+        "/usr/lib/libssl\\.so\\.3"
+      ],
+      "must_be_absent": [
+        "tls_loopback",
+        "hashlib"
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "id": "system libssl3 (3.5 series)",
+      "script": "apk list -I libssl3 2>/dev/null | cut -d' ' -f1",
+      "expect": "re:libssl3-3\\.5\\.\\d+-r\\d+"
+    },
+    {
+      "id": "system python (3.12 series)",
+      "script": "apk list -I python3 2>/dev/null | cut -d' ' -f1",
+      "expect": "re:python3-3\\.12\\.\\d+-r\\d+"
+    },
+    {
+      "id": "pinned wheel versions",
+      "script": "/opt/venv/bin/pip freeze 2>/dev/null | grep -iE '^(cryptography|pynacl|bcrypt)==' | tr 'A-Z' 'a-z' | sort | xargs",
+      "expect": "bcrypt==4.3.0 cryptography==45.0.7 pynacl==1.6.0"
+    },
+    {
+      "id": "cryptography wheel embeds OpenSSL 3.5.2 (static scan of the .so)",
+      "script": "python3 -c \"import re,sys; d=open(sys.argv[1],'rb').read(); print(sorted(set(m.decode() for m in re.findall(rb'OpenSSL [0-9]+\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Z][a-z]{2} [0-9]{4}', d))))\" /opt/venv/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+      "expect": "['OpenSSL 3.5.2 5 Aug 2025']"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "venv-mixed: /opt/venv python (apk 3.12), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "known_extras": [
+      {"name_regex": "(?i)apk-tools|ca-certificates-bundle|ssl_client|busybox|^pip\\b|pip package|musl", "kind": "library", "why": "Alpine base-image packages"},
+      {"name_regex": "(?i)crate|rust|blowfish|_bcrypt|bcrypt-pbkdf|^ring$|^sha2$|^aes$", "kind": "library", "why": "Rust crates compiled into the bcrypt / cryptography wheels"},
+      {"name_regex": "^bcrypt$", "version_regex": "0\\.17", "kind": "library", "why": "the bcrypt Rust crate inside the bcrypt wheel (the PyPI version is a different number)"},
+      {"name_regex": "(?i)^cryptography$", "version_regex": "45\\.", "kind": "library", "why": "the cryptography wheel itself; the expectation tracks the OpenSSL inside it"},
+      {"name_regex": "(?i)libsodium|_sodium", "kind": "library", "why": "libsodium bundled in the PyNaCl wheel"}
+    ],
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "library": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib",
+        "version": "3.5.x (apk)",
+        "linkage": "dynamic, system",
+        "state": "used",
+        "note": "TLS 1.3 loopback handshake and SHA-256",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "3\\.5\\.(?!2\\b)\\d+"
+        }
+      },
+      {
+        "id": "wheel-openssl",
+        "source_mode": "series_ok",
+        "source_version_regex": "3\\.5\\.",
+        "library": "OpenSSL bundled in musllinux cryptography wheel",
+        "version": "3.5.2 (cryptography 45.0.7)",
+        "linkage": "static inside _rust.abi3.so",
+        "state": "used",
+        "note": "ECDSA, AES-GCM, SHA-256",
+        "match": {
+          "name_regex": "(?i)openssl|cryptography",
+          "version_regex": "3\\.5\\.2"
+        }
+      },
+      {
+        "id": "pynacl-libsodium",
+        "library": "libsodium bundled in PyNaCl",
+        "version": "PyNaCl 1.6.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "Ed25519",
+        "match": {
+          "name_regex": "(?i)sodium|pynacl|nacl",
+          "version_regex": "1\\.6\\.0|1\\.0\\.\\d+"
+        }
+      },
+      {
+        "id": "bcrypt",
+        "library": "bcrypt (Rust extension)",
+        "version": "4.3.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "password hash",
+        "match": {
+          "name_regex": "(?i)bcrypt",
+          "version_regex": "4\\.3\\.0"
+        }
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "kind": "algorithm",
+        "library": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default)",
+        "version": "n/a (algorithm leaf)",
+        "linkage": "n/a",
+        "state": "used",
+        "note": "venv-mixed runs an ssl handshake against the apk OpenSSL 3.5.x, which offers and negotiates X25519MLKEM768. Expected tags when present: primitive ML-KEM (Kyber for the pre-standard draft), family lattice, roles [key-exchange], keySize 768 (the X25519 half is part of the same hybrid leaf).",
+        "match": {
+          "name_regex": "(?i)ML-?KEM|Kyber",
+          "version_regex": "."
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

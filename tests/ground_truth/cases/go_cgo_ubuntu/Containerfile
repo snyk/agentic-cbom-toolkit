@@ -1,0 +1,19 @@
+# Go + cgo linked against the system OpenSSL (libcrypto.so.3), built on Debian
+# bookworm and run on Ubuntu 24.04: the OpenSSL that runs differs from the one it
+# was built against. A second, older libcrypto sits in /opt/decoy, off the
+# loader path; it only loads when LD_LIBRARY_PATH points at it.
+FROM golang:1.23.12-bookworm@sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db AS build
+RUN apt-get update && apt-get install -y --no-install-recommends libssl-dev && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY probes/go/ ./
+COPY probes/test_cert.pem probes/test_key.pem ./
+RUN CGO_ENABLED=1 go build -tags cgo_openssl -o /out/goprobe .
+
+FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS decoy
+
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends libssl3t64 && rm -rf /var/lib/apt/lists/*
+COPY --from=decoy /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /opt/decoy/libcrypto.so.3
+COPY --from=build /out/goprobe /usr/local/bin/goprobe
+USER nobody
+ENTRYPOINT ["/usr/local/bin/goprobe"]

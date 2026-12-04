@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1470 420" width="1470" height="420" font-family="Inter, -apple-system, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#343434"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.39  0 0 0 0 0.42  0 0 0 0.35 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="key" fill="none" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="-3" cy="-3" r="4.5"/>
+      <path d="M0.5 0.5 L8 8 M5 5 L7.5 2.5 M7 7 L9.5 4.5"/>
+    </g>
+  </defs>
+
+  <rect width="1470" height="420" rx="14" fill="#232323"/>
+  <rect width="1470" height="420" rx="14" fill="url(#dots)"/>
+
+  <!-- column headers -->
+  <g font-size="11" font-weight="600" fill="#6f6f6f" letter-spacing="1.2">
+    <text x="30" y="40">IMAGE</text>
+    <text x="300" y="40">USE</text>
+    <text x="580" y="40">CRYPTO LIBRARY · VERSION</text>
+    <text x="860" y="40">ALGORITHM · ROLE</text>
+    <text x="1210" y="40">COMPROMISE</text>
+  </g>
+
+  <!-- edges: unaffected -->
+  <g fill="none" stroke="#474747" stroke-width="1.5">
+    <path d="M260 266 C280 266 280 360 300 360"/>
+    <path d="M540 360 H580"/>
+    <path d="M820 360 H860"/>
+  </g>
+  <!-- edges: impact path -->
+  <g fill="none" stroke="#e5636a" stroke-width="2">
+    <path d="M260 266 C280 266 280 175 300 175"/>
+    <path d="M540 175 H580"/>
+    <path d="M820 175 C840 175 840 100 860 100"/>
+    <path d="M820 175 H860"/>
+    <path d="M820 175 C840 175 840 250 860 250"/>
+    <path d="M1160 100 C1185 100 1185 175 1210 175"/>
+    <path d="M1160 175 H1210"/>
+    <path d="M1160 250 C1185 250 1185 175 1210 175"/>
+  </g>
+
+  <!-- image -->
+  <rect x="30" y="236" width="230" height="60" rx="10" fill="#2b2626" stroke="#e5636a" stroke-width="1.5"/>
+  <g transform="translate(52 266)" fill="none" stroke="#9fb4ff" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M0 -9 L8 -4.5 L8 4.5 L0 9 L-8 4.5 L-8 -4.5 Z M-8 -4.5 L0 0 L8 -4.5 M0 0 V9"/>
+  </g>
+  <text x="72" y="262" font-size="14" fill="#ececec">my-service:latest</text>
+  <text x="72" y="281" font-size="11" fill="#8a8a8a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">sha256:07a8734d84b3</text>
+
+  <!-- uses -->
+  <rect x="300" y="147" width="240" height="56" rx="10" fill="#2b2626" stroke="#e5636a" stroke-width="1.5"/>
+  <g transform="translate(322 175)" fill="none" stroke="#bdbdbd" stroke-width="1.6" stroke-linecap="round">
+    <path d="M-6 -8 V2 A4 4 0 0 0 2 2 V-2 M6 8 V-2 A4 4 0 0 0 -2 -2"/>
+  </g>
+  <text x="342" y="171" font-size="14" fill="#ececec">mTLS to LLM gateway</text>
+  <text x="342" y="190" font-size="11" fill="#8a8a8a">SPIFFE X.509 SVID</text>
+
+  <rect x="300" y="332" width="240" height="56" rx="10" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1.5"/>
+  <g transform="translate(322 360)" fill="none" stroke="#7a7a7a" stroke-width="1.6" stroke-linecap="round">
+    <path d="M-6 -8 V2 A4 4 0 0 0 2 2 V-2 M6 8 V-2 A4 4 0 0 0 -2 -2"/>
+  </g>
+  <text x="342" y="356" font-size="14" fill="#9a9a9a">Random ids and tokens</text>
+  <text x="342" y="375" font-size="11" fill="#6a6a6a">secrets.token_hex</text>
+
+  <!-- crypto libraries -->
+  <rect x="580" y="147" width="240" height="56" rx="10" fill="#2b2626" stroke="#e5636a" stroke-width="1.5"/>
+  <g transform="translate(602 175)" stroke="#8fb0ff" stroke-width="1.8" stroke-linecap="round">
+    <path d="M-6 -8 V8 M-2 -8 V8 M2 -7 L7 7"/>
+  </g>
+  <text x="622" y="171" font-size="14" fill="#ececec">OpenSSL 3.0.2</text>
+  <text x="622" y="190" font-size="11" fill="#8a8a8a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">libssl.so.3 · via CPython _ssl</text>
+
+  <rect x="580" y="332" width="240" height="56" rx="10" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1.5"/>
+  <g transform="translate(602 360)" fill="none" stroke="#8a7a45" stroke-width="1.6">
+    <rect x="-7" y="-7" width="14" height="14" rx="2"/><rect x="-3" y="-3" width="6" height="6"/>
+  </g>
+  <text x="622" y="356" font-size="14" fill="#9a9a9a">CPython os.urandom</text>
+  <text x="622" y="375" font-size="11" fill="#6a6a6a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">3.12.14</text>
+
+  <!-- algorithms -->
+  <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace">
+    <!-- X25519 -->
+    <rect x="860" y="72" width="300" height="56" rx="18" fill="#3a2736" stroke="#d0606b" stroke-width="1.5"/>
+    <use href="#key" x="884" y="100" stroke="#c9a7f0"/>
+    <text x="904" y="97" font-size="14" fill="#d4b3f5">X25519</text>
+    <text x="904" y="115" font-size="12" fill="#a98bcc">key-exchange</text>
+    <rect x="1026" y="88" width="122" height="24" rx="12" fill="#4a2a30" stroke="#e5636a"/>
+    <circle cx="1040" cy="100" r="5.5" fill="none" stroke="#f08a90" stroke-width="1.3"/>
+    <path d="M1037.5 97.5 L1042.5 102.5 M1042.5 97.5 L1037.5 102.5" stroke="#f08a90" stroke-width="1.3"/>
+    <text x="1052" y="104.5" font-size="12" fill="#f08a90" font-family="Inter, system-ui, sans-serif">No alternative</text>
+
+    <!-- AES-128-GCM -->
+    <rect x="860" y="147" width="300" height="56" rx="18" fill="#3a2736" stroke="#d0606b" stroke-width="1.5"/>
+    <use href="#key" x="884" y="175" stroke="#c9a7f0"/>
+    <text x="904" y="172" font-size="14" fill="#d4b3f5">AES-128-GCM</text>
+    <text x="904" y="190" font-size="12" fill="#a98bcc">encrypt</text>
+    <rect x="1002" y="163" width="146" height="24" rx="12" fill="#3b3423" stroke="#c9a83a"/>
+    <path d="M1011 172 A5.5 5.5 0 0 1 1021 170 M1021 166.5 V170.5 H1017 M1021 178 A5.5 5.5 0 0 1 1011 180 M1011 183.5 V179.5 H1015" fill="none" stroke="#f0d060" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="1028" y="179.5" font-size="12" fill="#f0d060" font-family="Inter, system-ui, sans-serif">Fallback available</text>
+
+    <!-- ECDSA -->
+    <rect x="860" y="222" width="300" height="56" rx="18" fill="#3a2736" stroke="#d0606b" stroke-width="1.5"/>
+    <use href="#key" x="884" y="250" stroke="#c9a7f0"/>
+    <text x="904" y="247" font-size="14" fill="#d4b3f5">ECDSA P-256</text>
+    <text x="904" y="265" font-size="12" fill="#a98bcc">verify</text>
+    <rect x="1026" y="238" width="122" height="24" rx="12" fill="#4a2a30" stroke="#e5636a"/>
+    <circle cx="1040" cy="250" r="5.5" fill="none" stroke="#f08a90" stroke-width="1.3"/>
+    <path d="M1037.5 247.5 L1042.5 252.5 M1042.5 247.5 L1037.5 252.5" stroke="#f08a90" stroke-width="1.3"/>
+    <text x="1052" y="254.5" font-size="12" fill="#f08a90" font-family="Inter, system-ui, sans-serif">No alternative</text>
+
+    <!-- CSPRNG (unaffected) -->
+    <rect x="860" y="332" width="300" height="56" rx="18" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1.5"/>
+    <use href="#key" x="884" y="360" stroke="#7d7290"/>
+    <text x="904" y="357" font-size="14" fill="#8e83a3">CSPRNG (getrandom)</text>
+    <text x="904" y="375" font-size="12" fill="#6e6680">random</text>
+  </g>
+
+  <!-- scenario -->
+  <g filter="url(#glow)">
+    <rect x="1210" y="135" width="230" height="80" rx="10" fill="#3a2a2c" stroke="#e5636a" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(1236 175)" fill="none" stroke="#f08a90" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -10 L8 -7 V0 C8 5 4.5 8.5 0 10 C-4.5 8.5 -8 5 -8 0 V-7 Z"/>
+    <path d="M0 -4 V1"/><circle cx="0" cy="4.5" r="0.6" fill="#f08a90"/>
+  </g>
+  <text x="1258" y="164" font-size="14" font-weight="600" fill="#f2f2f2">NSA: immediate</text>
+  <text x="1258" y="182" font-size="14" font-weight="600" fill="#f2f2f2">transition to CNSA 2.0</text>
+  <text x="1258" y="202" font-size="12" fill="#f08a90">3 algorithms · 1 path</text>
+</svg>

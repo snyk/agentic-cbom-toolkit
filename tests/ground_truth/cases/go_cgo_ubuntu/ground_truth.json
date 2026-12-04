@@ -1,0 +1,167 @@
+{
+  "_what": "Go + cgo calling the system OpenSSL (libcrypto.so.3), built on Debian bookworm and run on Ubuntu 24.04. Pure-Go crypto/tls runs in the same process. A decoy libcrypto 3.0.2 sits in /opt/decoy and loads only when LD_LIBRARY_PATH points at it.",
+  "_how_known": "Go version is the pinned builder tag golang:1.23.12-bookworm. Ubuntu 24.04 ships OpenSSL 3.0.13 (apt libssl3t64 3.0.13-0ubuntu3.x; confirmed by dpkg inventory below). The decoy is Ubuntu 22.04's libcrypto.so.3 (3.0.2), copied by the Containerfile; its version string is confirmed statically by the inventory. The compile-time version comes from bookworm's libssl-dev headers (3.0 series, patch level drifts). TLS groups: observed on the loopback handshake (raw ClientHello/ServerHello parsed in the probe); Go 1.23 enables tlskyber by default.",
+  "image": {
+    "base": "ubuntu:24.04",
+    "builder": "golang:1.23.12-bookworm",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "default-loader-path": {
+      "_why": "The loader finds the system libcrypto. The OpenSSL that runs (3.0.13) is not the one the binary was compiled against (bookworm 3.0.x headers, different patch level).",
+      "go": {
+        "runtime_version": "go1.23.12",
+        "build_goversion": "go1.23.12",
+        "cgo_enabled": "1",
+        "tags": "cgo_openssl"
+      },
+      "cgo_openssl": {
+        "runtime_version": "OpenSSL 3.0.13 30 Jan 2024",
+        "runtime_version_num": "0x300000d0",
+        "compile_time_num": "re:0x3000[0-9a-f]{4}",
+        "sha256_via_openssl": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "sha256_len": 32
+      },
+      "go_crypto": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "ecdsa_ok": true,
+        "aes_gcm_ok": true
+      },
+      "tls_loopback": {
+        "_why": "crypto/tls is pure Go and does not use the mapped OpenSSL",
+        "echo_ok": true,
+        "version": "TLS 1.3",
+        "cipher": "re:TLS_(AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)",
+        "groups_offered": [
+          "X25519Kyber768Draft00",
+          "X25519",
+          "CurveP256",
+          "CurveP384",
+          "CurveP521"
+        ],
+        "key_shares_offered": [
+          "X25519Kyber768Draft00",
+          "x25519"
+        ],
+        "group_negotiated": "X25519Kyber768Draft00",
+        "_pqc": "Go 1.23.12 still ships the pre-standard X25519Kyber768Draft00 (0x6399) as default hybrid; it is not ML-KEM and is removed in Go 1.24. crypto/tls is pure Go, so the system OpenSSL 3.0.13 has no say in it."
+      },
+      "mapped_exactly": [
+        "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3"
+      ],
+      "mapped_must_not_include": [
+        "/opt/decoy/.*",
+        ".*/libssl\\.so.*"
+      ]
+    },
+    "decoy-via-ld-library-path": {
+      "_why": "Same binary, same image; LD_LIBRARY_PATH makes the loader pick the older decoy instead.",
+      "cgo_openssl": {
+        "runtime_version": "OpenSSL 3.0.2 15 Mar 2022",
+        "runtime_version_num": "0x30000020",
+        "sha256_via_openssl": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639"
+      },
+      "mapped_exactly": [
+        "/opt/decoy/libcrypto\\.so\\.3"
+      ],
+      "mapped_must_not_include": [
+        "/usr/lib/x86_64-linux-gnu/.*"
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "id": "system OpenSSL package",
+      "script": "dpkg-query -W -f='${Version}' libssl3t64",
+      "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+    },
+    {
+      "id": "decoy exists",
+      "script": "test -f /opt/decoy/libcrypto.so.3 && echo yes",
+      "expect": "yes"
+    },
+    {
+      "id": "decoy version string (static scan)",
+      "script": "grep -a -o -m1 -E 'OpenSSL 3\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Za-z]{3} [0-9]{4}' /opt/decoy/libcrypto.so.3 | head -1",
+      "expect": "OpenSSL 3.0.2 15 Mar 2022"
+    },
+    {
+      "id": "no Go toolchain in the runtime image",
+      "script": "command -v go || echo none",
+      "expect": "none"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "known_extras": [
+      {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+      {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"},
+      {"name_regex": "(?i)^crypto/", "kind": "library", "why": "Go standard-library packages listed one by one"}
+    ],
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "library": "Go crypto/tls (pure Go)",
+        "version": "go1.23.12",
+        "linkage": "static",
+        "state": "used",
+        "note": "TLS 1.3 handshake in the same process as the cgo OpenSSL calls",
+        "match": {
+          "name_regex": "(?i)^(go\\b|golang|go (crypto|stdlib|standard)|crypto/tls)|stdlib",
+          "version_regex": "1\\.23\\.12"
+        }
+      },
+      {
+        "id": "system-libcrypto",
+        "library": "OpenSSL libcrypto.so.3 (Ubuntu apt)",
+        "version": "3.0.13",
+        "linkage": "dynamic, system (/usr/lib/x86_64-linux-gnu)",
+        "state": "used",
+        "note": "called through cgo: OpenSSL_version, EVP_Digest(SHA-256). libssl is NOT loaded. Built against a different 3.0.x (bookworm headers)",
+        "match": {
+          "name_regex": "(?i)openssl|libcrypto",
+          "version_regex": "3\\.0\\.13"
+        }
+      },
+      {
+        "id": "decoy-libcrypto",
+        "library": "OpenSSL libcrypto.so.3 (decoy copy)",
+        "version": "3.0.2",
+        "linkage": "dynamic, /opt/decoy",
+        "state": "present-unused",
+        "note": "off the loader path; loads only if LD_LIBRARY_PATH=/opt/decoy",
+        "match": {
+          "name_regex": "(?i)openssl|libcrypto|decoy",
+          "version_regex": "3\\.0\\.2\\b"
+        }
+      },
+      {
+        "id": "system-libssl",
+        "library": "OpenSSL libssl.so.3 (Ubuntu apt)",
+        "version": "3.0.13",
+        "linkage": "dynamic, system",
+        "state": "present-unused",
+        "note": "installed, but the binary links only libcrypto; libssl is never mapped",
+        "match": {
+          "name_regex": "(?i)libssl",
+          "version_regex": "3\\.0\\.13"
+        }
+      },
+      {
+        "id": "kyber-draft-hybrid-kex",
+        "kind": "algorithm",
+        "library": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00",
+        "version": "n/a (algorithm leaf)",
+        "linkage": "n/a",
+        "state": "used",
+        "note": "Go 1.23.12 crypto/tls offers and negotiates X25519Kyber768Draft00 by default. Expected tags: primitive Kyber (or ML-KEM), family lattice, roles [key-exchange].",
+        "match": {
+          "name_regex": "(?i)ML-?KEM|Kyber",
+          "version_regex": "."
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

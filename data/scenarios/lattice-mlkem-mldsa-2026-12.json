@@ -1,0 +1,37 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "Lattice shortcut against ML-KEM / ML-DSA",
+  "kind": "math",
+  "date": "2026-12-01",
+  "summary": "Anthropic published a theoretical quantum shortcut against the structured-lattice math behind the ML-KEM and ML-DSA standards. Its authors say there is no practical or real-world threat.",
+  "impact": "Would weaken post-quantum key exchange (ML-KEM, including hybrids like X25519MLKEM768) and ML-DSA signatures. Hybrids keep their classical X25519 strength.",
+  "match": [
+    "ML-?KEM",
+    "ML-?DSA",
+    "Kyber",
+    "Dilithium"
+  ],
+  "references": [
+    {
+      "title": "CNBC: Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
+      "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"
+    },
+    {
+      "title": "Al Jazeera: Anthropic unveils method to theoretically break post-quantum encryption",
+      "url": "https://aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc"
+    }
+  ],
+  "where": [
+    {
+      "family": [
+        "lattice"
+      ]
+    },
+    {
+      "primitive": [
+        "ML-KEM",
+        "ML-DSA"
+      ]
+    }
+  ]
+}

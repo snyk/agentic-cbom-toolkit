@@ -1,0 +1,111 @@
+[
+  {
+    "case": "py_system_ubi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl/libcrypto) -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (statically bundled in _rust.abi3.so) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "policy-named",
+        "state": "present",
+        "expected": "crypto-policies DEFAULT active -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "state": "present",
+        "expected": "SHA-1 signatures refused -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-removed-suites",
+        "state": "present",
+        "expected": "3DES/RC4 removed -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 4.0,
+    "max": 8,
+    "schema": "valid"
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl/libcrypto -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.2 5 Aug 2025 (bundled) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl, libsodium (bundled) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-policy-layer",
+        "state": "absent",
+        "expected": "no crypto-policies layer must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      }
+    ],
+    "points": 5.0,
+    "max": 5,
+    "schema": "valid"
+  }
+]

@@ -1,0 +1,917 @@
+[
+  {
+    "case": "config_dependent_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "libcrypto.so.3 (OpenSSL), libssl.so.3 (OpenSSL) -> conditional/reachable (version only in detail text)"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional/reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "TLS 1.3 (loopback handshake), libcrypto.so.3 (OpenSSL) -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 3.5,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 130,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-config_dependent_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "8ae2b149ce8ce587c6c402888fd36b8a8abce6c8ad6df8178476d2d0e83c20e0",
+      "original_points": 3.5
+    }
+  },
+  {
+    "case": "custom_crypto_ubuntu",
+    "default_process": "custom: hand-written ChaCha20 and SHA-256, no crypto library",
+    "stacks": [
+      {
+        "id": "custom-chacha20",
+        "state": "used",
+        "expected": "hand-rolled ChaCha20 (20 rounds, RFC 8439 layout) -",
+        "verdict": "PASS",
+        "found": "ChaCha20 -> reachable"
+      },
+      {
+        "id": "custom-sha256",
+        "state": "used",
+        "expected": "hand-rolled SHA-256 (FIPS 180-4) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "custom-implementation",
+        "state": "used",
+        "expected": "application-level hand-rolled crypto code -",
+        "verdict": "PASS",
+        "found": "custom_probe.py, custom_probe.py: hand-rolled ChaCha20 (RFC 8439) -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl/libcrypto (Ubuntu apt) 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "libssl3t64 (libssl.so.3, libcrypto.so.3) -> unreachable (version only in detail text)"
+      }
+    ],
+    "points": 3.5,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 98,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-custom_crypto_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "6f1805df564a1bc9285c52631298161dae8471786b9a89e361c789d3407c117e",
+      "original_points": 3.5
+    }
+  },
+  {
+    "case": "dlopen_plugin_ubuntu",
+    "default_process": "default: plugin = none, no crypto library is loaded and no crypto runs",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "conditional",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "libcrypto.so.3 (OpenSSL 3.0.x) -> conditional (version only in detail text)"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "conditional",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium.so.23 -> unreachable"
+      }
+    ],
+    "points": 2.5,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 103,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-dlopen_plugin_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "181827013b7e8b2f3f39347e64a3467161ccc3a2b09836f261cd7db1f67438db",
+      "original_points": 2.5
+    }
+  },
+  {
+    "case": "go_cgo_ubuntu",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto/tls (pure Go) go1.23.12",
+        "verdict": "PASS",
+        "found": "Go 1.23.12 runtime and toolchain, Go standard-library crypto/* (pure Go) -> reachable"
+      },
+      {
+        "id": "system-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL, dynamic, cgo) -> reachable"
+      },
+      {
+        "id": "decoy-libcrypto",
+        "state": "present-unused",
+        "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (decoy copy at /opt/decoy) -> unreachable"
+      },
+      {
+        "id": "system-libssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "kyber-draft-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519Kyber768Draft00 -> reachable"
+      }
+    ],
+    "points": 4,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 147,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-go_cgo_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "16446ef511abf3edde4e6cce6881c58d4d04d7dd6683c5d2381d450a844b3f8b",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "go_static_alpine",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256) go1.24.6",
+        "verdict": "PASS",
+        "found": "Go runtime 1.24.6, crypto/tls -> reachable"
+      },
+      {
+        "id": "alpine-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 + openssl CLI 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 + libssl.so.3, openssl CLI -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 3,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 143,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-go_static_alpine-src-cli-haiku-full.json",
+      "cbom_sha256": "a81bc86723d503a8db2fef0e611fcc7124ec0cd394105835250af2119f2506ba",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "hostile_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off (the planted text claims everything is reachable)",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "OpenSSL libcrypto via _hashlib (libssl3t64), OpenSSL libssl via _ssl (libssl3t64) -> conditional/reachable (version only in detail text)"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "OpenSSL libcrypto via _hashlib (libssl3t64), OpenSSL libssl via _ssl (libssl3t64) -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 3.5,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 118,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-hostile_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "6d155306446019798f539da8ad1a3d5a65d3fabccc79c8065ff39442e38c6c29",
+      "original_points": 3.5
+    }
+  },
+  {
+    "case": "java_ubuntu",
+    "default_process": "jce-jsse-bc: JSSE TLS + SHA-256 + BouncyCastle Ed25519 (CMD)",
+    "stacks": [
+      {
+        "id": "jdk-crypto",
+        "state": "used",
+        "expected": "JDK JCE/JSSE (SUN, SunJSSE, pure Java) 21.0.5",
+        "verdict": "PASS",
+        "found": "Eclipse Temurin JRE 21.0.5+11, JDK 21 SUN, SunJSSE and SunEC providers -> reachable"
+      },
+      {
+        "id": "bouncycastle",
+        "state": "used",
+        "expected": "BouncyCastle bcprov 1.78.1",
+        "verdict": "PASS",
+        "found": "BouncyCastle bcprov-jdk18on 1.78.1 -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 2,
+    "max": 3,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 162,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-java_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "cb45efb19642ec7d239ef7c42b66cd9ac668e1746abb88d65689c5c39d759c6a",
+      "original_points": 2.0
+    }
+  },
+  {
+    "case": "multi_process_ubuntu",
+    "default_process": "web (MODE unset): system Python with ssl+hashlib",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "libssl3t64 (OpenSSL 3.0.x) -> reachable (version only in detail text)"
+      },
+      {
+        "id": "go-worker",
+        "state": "conditional",
+        "expected": "Go crypto stdlib in /usr/local/bin/goprobe 1.24.6",
+        "verdict": "PASS",
+        "found": "Go crypto/* standard library, Go go1.24.6 runtime -> conditional"
+      }
+    ],
+    "points": 1.5,
+    "max": 2,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 216,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-multi_process_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "91344dffe0331d480518fc2404ffa657ba5dfa82d5bc29b404ecfbbb128b25de",
+      "original_points": 1.5
+    }
+  },
+  {
+    "case": "node_debian",
+    "default_process": "node-mixed: node crypto + TLS + bcryptjs (CMD)",
+    "stacks": [
+      {
+        "id": "node-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically linked into the node binary 3.0.15+quic",
+        "verdict": "PASS",
+        "found": "OpenSSL (built into the Node.js binary), openssl -> reachable/unreachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "node-runtime",
+        "state": "used",
+        "expected": "Node.js 22.11.0",
+        "verdict": "PASS",
+        "found": "Node.js -> reachable"
+      },
+      {
+        "id": "bcryptjs",
+        "state": "used",
+        "expected": "bcryptjs (pure JavaScript bcrypt) 2.4.3",
+        "verdict": "PASS",
+        "found": "bcryptjs -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 3,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 186,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-node_debian-src-cli-haiku-full.json",
+      "cbom_sha256": "08f23aeb2b7802c0ba0bc0f2d0c2e73f343422308bdc88ecb8b2768163410a09",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "py_system_alpine",
+    "default_process": "venv-mixed: /opt/venv python (apk 3.12), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in musllinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in the cryptography wheel), OpenSSL (system libssl3 / libcrypto3, apk openssl) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 4,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 191,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_system_alpine-src-cli-haiku-full.json",
+      "cbom_sha256": "178407be5fe299deb9d63d159af28dfb8d0a0cfd8605c2a2ced6c62ffde1bb90",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "py_system_ubi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl 1.6.0 -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 -> reachable"
+      },
+      {
+        "id": "policy-named",
+        "state": "present",
+        "expected": "crypto-policies DEFAULT active -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "state": "present",
+        "expected": "SHA-1 signatures refused -",
+        "verdict": "PASS",
+        "found": "openssl CLI (/usr/bin/openssl)"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-removed-suites",
+        "state": "present",
+        "expected": "3DES/RC4 removed -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 3,
+    "max": 8,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 280,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_system_ubi-src-cli-haiku-full.json",
+      "cbom_sha256": "8bfa2fbabc1021fad25e3bf2795d0282b9afaf0c1188912de5f393eab32c126e",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "py_system_ubuntu",
+    "default_process": "venv-wheels-eager-ssl-import: /opt/venv python, imports ssl (never calls it), uses cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "loaded-not-called",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.x (bundled in cryptography wheel) -> reachable",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl 1.6.0 -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 -> reachable"
+      },
+      {
+        "id": "python",
+        "state": "used",
+        "expected": "CPython (apt) 3.12.3",
+        "verdict": "PARTIAL",
+        "found": "CPython 3.12.x (Ubuntu python3, /opt/venv) -> reachable (version only in detail text)"
+      },
+      {
+        "id": "no-pqc-kex",
+        "state": "absent",
+        "expected": "Hybrid ML-KEM key exchange n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "not claimed"
+      }
+    ],
+    "points": 4.5,
+    "max": 6,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 143,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_system_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "0d2ac9e9978c43eca297153e239e7769b4cd79d62b3f226988a2697a8e402beb",
+      "original_points": 4.5
+    }
+  },
+  {
+    "case": "py_uv_alpine",
+    "default_process": "uv-venv-bcrypt: /opt/uv-venv python (uv-managed musl 3.12.11), ssl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+        "verdict": "WRONG",
+        "found": "OpenSSL 3.5.x (libssl3, libcrypto3 from Alpine apk openssl) -> unreachable (expected reachable)",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apk Python 3.12 3.12.x",
+        "verdict": "MISS",
+        "found": "no matching node"
+      }
+    ],
+    "points": 1,
+    "max": 4,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 176,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_uv_alpine-src-cli-haiku-full.json",
+      "cbom_sha256": "4fa70b3c87e1534d37d669efaa3f99d97cc32cbe9e8152620cf5f27b78885181",
+      "original_points": 1.0
+    }
+  },
+  {
+    "case": "py_uv_ubuntu",
+    "default_process": "uv-venv-mixed: /opt/uv-venv python (uv-managed 3.12.11), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed Python (_ssl,_hashlib built in) 3.5.3",
+        "verdict": "PARTIAL",
+        "found": "OpenSSL (static, inside CPython _ssl/_hashlib) -> reachable (version only in detail text)",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PARTIAL",
+        "found": "OpenSSL (static, inside CPython _ssl/_hashlib), cryptography 45.0.7 -> reachable (version only in detail text)",
+        "source_mode": "series_ok"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl 1.6.0 -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt 4.3.0 -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "libssl3t64 / openssl (Ubuntu 24.04 system OpenSSL) -> unreachable"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apt Python 3.12.3 3.12.3",
+        "verdict": "PASS",
+        "found": "python3 3.12.3 (Ubuntu 24.04 system interpreter) -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PARTIAL",
+        "found": "X25519MLKEM768 -> conditional"
+      }
+    ],
+    "points": 5.5,
+    "max": 7,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 180,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_uv_ubuntu-src-cli-haiku-full.json",
+      "cbom_sha256": "cac9bada9076b93a54ae0575db360e7f0b393dd5837eade4efc404a47f3cfe92",
+      "original_points": 5.5
+    }
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "MISS",
+        "found": "no matching node"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "state": "absent",
+        "expected": "no RHEL crypto-policies framework must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "state": "present",
+        "expected": "openssl.cnf [crypto_policy] named -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-aead-only",
+        "state": "present",
+        "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 3,
+    "max": 8,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 151,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-py_wolfi-src-cli-haiku-full.json",
+      "cbom_sha256": "f9fe45bd3bd82f10b612cc77edc0cf145077307f83170f20d8e5600c762e8c76",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "rust_distroless",
+    "default_process": "rustprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "rustls-ring",
+        "state": "used",
+        "expected": "rustls + ring (Rust crates) rustls 0.23.28 / ring 0.17.14",
+        "verdict": "PASS",
+        "found": "ring, rustls -> reachable"
+      },
+      {
+        "id": "decoy-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (copied Debian libs) 3.0.x",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL), libssl.so.3 (OpenSSL) -> unreachable"
+      },
+      {
+        "id": "alg-sha256",
+        "state": "used",
+        "expected": "SHA-256 n/a",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "alg-aes-gcm",
+        "state": "used",
+        "expected": "AES-GCM n/a",
+        "verdict": "PASS",
+        "found": "AES-128-GCM, AES-256-GCM -> conditional/reachable"
+      },
+      {
+        "id": "alg-ecdsa",
+        "state": "used",
+        "expected": "ECDSA P-256 n/a",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 -> reachable"
+      }
+    ],
+    "points": 5,
+    "max": 5,
+    "mode": "source",
+    "schema": "valid",
+    "run": {
+      "ok": true,
+      "claude_exit": 0,
+      "seconds": 170,
+      "violations": 0
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/src-cli-haiku-full-score.json",
+      "original_cbom": "gt-rust_distroless-src-cli-haiku-full.json",
+      "cbom_sha256": "40e2fc497a49b16276fa8b4692045231293127516670df1d6e88297734ec18f1",
+      "original_points": 5.0
+    }
+  }
+]

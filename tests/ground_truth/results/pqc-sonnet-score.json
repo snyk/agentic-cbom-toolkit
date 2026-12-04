@@ -1,0 +1,32 @@
+[
+  {
+    "case": "go_static_alpine",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256) go1.24.6",
+        "verdict": "PASS",
+        "found": "Go standard library -> reachable"
+      },
+      {
+        "id": "alpine-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 + openssl CLI 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "libcrypto3, libssl3 -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PARTIAL",
+        "found": "X25519MLKEM768 -> conditional"
+      }
+    ],
+    "points": 2.5,
+    "max": 3,
+    "schema": "valid"
+  }
+]

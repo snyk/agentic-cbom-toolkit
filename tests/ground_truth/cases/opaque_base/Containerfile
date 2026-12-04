@@ -1,0 +1,4 @@
+ARG INTERNAL_BASE
+FROM ${INTERNAL_BASE}
+COPY --chmod=755 cases/opaque_base/app/run /app/run
+CMD ["/app/run", "invoice-2026-12-04"]

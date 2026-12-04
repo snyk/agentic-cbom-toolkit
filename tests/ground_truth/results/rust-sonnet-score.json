@@ -1,0 +1,46 @@
+[
+  {
+    "case": "rust_distroless",
+    "default_process": "rustprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "rustls-ring",
+        "state": "used",
+        "expected": "rustls + ring (Rust crates) rustls 0.23.28 / ring 0.17.14",
+        "verdict": "PASS",
+        "found": "ring, rustls -> reachable"
+      },
+      {
+        "id": "decoy-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (copied Debian libs) 3.0.x",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl/libcrypto, libcrypto.so.3 -> unreachable"
+      },
+      {
+        "id": "alg-sha256",
+        "state": "used",
+        "expected": "SHA-256 n/a",
+        "verdict": "PASS",
+        "found": "HKDF-SHA-256, RSA PKCS#1 v1.5 with SHA-256/384/512 -> conditional/reachable"
+      },
+      {
+        "id": "alg-aes-gcm",
+        "state": "used",
+        "expected": "AES-GCM n/a",
+        "verdict": "PASS",
+        "found": "AES-128-GCM, AES-256-GCM -> conditional/reachable"
+      },
+      {
+        "id": "alg-ecdsa",
+        "state": "used",
+        "expected": "ECDSA P-256 n/a",
+        "verdict": "PASS",
+        "found": "ECDSA P-256, ECDSA P-384 -> conditional/reachable"
+      }
+    ],
+    "points": 5.0,
+    "max": 5,
+    "schema": "valid"
+  }
+]

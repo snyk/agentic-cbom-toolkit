@@ -1,0 +1,773 @@
+/* CBOM tree. Shares the graph chrome and detail panel styles from chrome.css. */
+
+.cbom-node {
+  width: 232px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 6px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-elevated);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.cbom-node:hover {
+  border-color: var(--color-highlight);
+}
+
+.cbom-node.selected {
+  border-color: var(--color-highlight);
+  box-shadow:
+    0 0 0 1px var(--color-highlight),
+    0 0 24px 4px rgba(203, 171, 238, 0.3);
+}
+
+.cbom-node-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+
+.cbom-node-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cbom-node-name,
+.cbom-node-version {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cbom-node-name {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.cbom-node-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-fg-tertiary);
+}
+
+.cbom-node-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  height: 22px;
+  padding: 0 4px 0 7px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  font-size: 11px;
+  color: var(--color-fg-tertiary);
+  cursor: pointer;
+}
+
+.cbom-node-toggle:hover {
+  border-color: var(--color-fg-muted);
+  color: var(--color-fg);
+}
+
+.cbom-node-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Width and height come from the layout, which measures the label; names that do not fit wrap. */
+.cbom-node.wrapped .cbom-node-name {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cbom-node.kind-algorithm.wrapped {
+  border-radius: 18px;
+}
+
+/* Kinds */
+.cbom-node.kind-image .cbom-node-icon,
+.detail-icon.cbom-kind-image { color: #8ec5ff; }
+.cbom-node.kind-application .cbom-node-icon,
+.detail-icon.cbom-kind-application { color: #85d6a8; }
+.cbom-node.kind-runtime .cbom-node-icon,
+.detail-icon.cbom-kind-runtime { color: #f0c26b; }
+.cbom-node.kind-library .cbom-node-icon,
+.detail-icon.cbom-kind-library,
+.cbom-node.kind-binary .cbom-node-icon,
+.detail-icon.cbom-kind-binary { color: #f4a7a0; }
+
+.cbom-node.kind-algorithm {
+  border-color: #5b4778;
+  border-radius: var(--radius-full);
+  background: #2a2238;
+}
+
+.cbom-node.kind-algorithm .cbom-node-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-highlight);
+}
+
+.cbom-node.kind-algorithm .cbom-node-label {
+  padding-right: 8px;
+}
+
+.cbom-node.kind-algorithm .cbom-node-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-highlight);
+}
+
+.detail-icon.cbom-kind-algorithm {
+  background: #2a2238;
+  color: var(--color-highlight);
+}
+
+/* Reachability */
+.cbom-node.reach-conditional {
+  border-style: dashed;
+}
+
+.cbom-node.reach-unreachable {
+  opacity: 0.4;
+}
+
+.cbom-node.reach-unreachable.selected,
+.cbom-node.reach-unreachable:hover {
+  opacity: 0.75;
+}
+
+.react-flow__edge.cbom-edge path {
+  stroke: var(--color-border-secondary);
+  stroke-width: 1.25;
+}
+
+.react-flow__edge.cbom-edge.reach-conditional path {
+  stroke-dasharray: 5 4;
+}
+
+.react-flow__edge.cbom-edge.reach-unreachable {
+  opacity: 0.4;
+}
+
+/* Header */
+/* Scan panel: a one-line toggle; details, summary and legends open below it. */
+.cbom-header {
+  max-width: 420px;
+  padding: 8px 10px;
+}
+
+.cbom-header.open {
+  max-width: 520px;
+  padding: 10px 12px 12px;
+}
+
+.cbom-header-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cbom-header-toggle .graph-meta {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cbom-header-chevron {
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-fg-tertiary);
+  transition: transform 150ms ease;
+}
+
+.cbom-header.open .cbom-header-chevron {
+  transform: rotate(180deg);
+}
+
+.cbom-header-toggle:hover .cbom-header-chevron {
+  color: var(--color-fg);
+}
+
+.cbom-header-toggle:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.cbom-header-details {
+  margin-top: 6px;
+}
+
+.cbom-image {
+  margin-top: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-fg-secondary);
+}
+
+.cbom-meta-conditional {
+  color: var(--color-fg-secondary);
+}
+
+.cbom-summary {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-fg-tertiary);
+}
+
+.cbom-legend-chip {
+  width: 14px;
+  height: 9px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-elevated);
+}
+
+.cbom-legend-chip.algorithm {
+  border-color: #5b4778;
+  border-radius: var(--radius-full);
+  background: var(--color-highlight);
+}
+
+.cbom-legend-chip.conditional {
+  border-style: dashed;
+  border-color: var(--color-fg-tertiary);
+  background: transparent;
+}
+
+.cbom-legend-chip.unreachable {
+  opacity: 0.4;
+}
+
+/* Detail panel */
+.cbom-detail-text {
+  margin: 8px 0 0;
+  font-size: var(--font-size-xs);
+  line-height: 19px;
+  color: var(--color-fg-secondary);
+}
+
+.cbom-detail-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cbom-detail-scroll .component-list {
+  flex: none;
+  overflow: visible;
+}
+
+.cbom-detail-scroll .components-header + .components-header,
+.cbom-detail-scroll .component-list + .components-header,
+.cbom-detail-scroll .components-empty + .components-header {
+  border-top: 1px solid var(--color-border);
+}
+
+.cbom-reach-conditional {
+  color: var(--color-fg-secondary);
+  border: 1px dashed var(--color-border-secondary);
+}
+
+.cbom-evidence-list {
+  padding: 12px 16px;
+}
+
+.cbom-evidence-path {
+  color: var(--color-fg-secondary);
+}
+
+.cbom-evidence-path .evidence-path {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Crypto library families (OpenSSL, BoringSSL, ...): colored edge, icon and tint per implementation */
+.cbom-node.crypto-lib {
+  border-color: color-mix(in srgb, var(--lib-color) 55%, transparent);
+  background: color-mix(in srgb, var(--lib-color) 10%, var(--color-bg-surface-elevated));
+  box-shadow: inset 3px 0 0 var(--lib-color);
+}
+
+.cbom-node.crypto-lib .cbom-node-icon {
+  background: color-mix(in srgb, var(--lib-color) 18%, var(--color-bg-surface));
+  color: var(--lib-color);
+}
+
+.cbom-node.crypto-lib:hover,
+.cbom-node.crypto-lib.selected {
+  border-color: var(--lib-color);
+}
+
+.cbom-node.crypto-lib.selected {
+  box-shadow:
+    inset 3px 0 0 var(--lib-color),
+    0 0 0 1px var(--lib-color),
+    0 0 24px 4px color-mix(in srgb, var(--lib-color) 30%, transparent);
+}
+
+.cbom-legend-chip.lib {
+  border-radius: var(--radius-sm);
+}
+
+/* Compromise scenarios: red paths from the root to the affected algorithms, which connect to a
+   scenario node right of the tree. The red matches the weak channels on the inventory graph. */
+.cbom-graph {
+  --cbom-scenario: #ff6467;
+  --cbom-scenario-text: #ff8a8c;
+  --cbom-scenario-safe: #7bf1a8;
+  --cbom-reconfigure: #ffdf20;
+}
+
+.cbom-node.scenario-dim {
+  opacity: 0.35;
+}
+
+.cbom-node.scenario-dim:hover,
+.cbom-node.scenario-dim.selected {
+  opacity: 0.75;
+}
+
+.cbom-node.scenario-path {
+  border-color: color-mix(in srgb, var(--cbom-scenario) 70%, transparent);
+}
+
+.cbom-node.scenario-path:hover {
+  border-color: var(--cbom-scenario);
+}
+
+.cbom-node.kind-algorithm.scenario-path {
+  border-color: var(--cbom-scenario);
+  background: color-mix(in srgb, var(--cbom-scenario) 14%, #2a2238);
+}
+
+/* Crypto libraries keep their color bar and icon; only the border turns red. */
+.cbom-node.crypto-lib.scenario-path,
+.cbom-node.crypto-lib.scenario-path:hover {
+  border-color: color-mix(in srgb, var(--cbom-scenario) 80%, transparent);
+}
+
+.react-flow__edge.cbom-edge.scenario-path path {
+  stroke: var(--cbom-scenario);
+  stroke-width: 1.75;
+}
+
+.react-flow__edge.cbom-edge.scenario-dim {
+  opacity: 0.35;
+}
+
+.react-flow__edge.cbom-scenario-edge:not(.scenario-path) path {
+  stroke: var(--color-fg-muted);
+}
+
+.cbom-scenario-node {
+  width: 260px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--cbom-scenario);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--cbom-scenario) 16%, var(--color-bg-surface-elevated));
+  box-shadow: 0 0 28px 2px color-mix(in srgb, var(--cbom-scenario) 22%, transparent);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+}
+
+.cbom-scenario-node.not-exposed {
+  border-color: var(--color-border-secondary);
+  background: var(--color-bg-surface-elevated);
+  box-shadow: none;
+}
+
+.cbom-scenario-node.selected,
+.cbom-scenario-node:hover {
+  box-shadow:
+    0 0 0 1px var(--cbom-scenario),
+    0 0 28px 6px color-mix(in srgb, var(--cbom-scenario) 35%, transparent);
+}
+
+.cbom-scenario-node.not-exposed.selected,
+.cbom-scenario-node.not-exposed:hover {
+  border-color: var(--color-highlight);
+  box-shadow: 0 0 0 1px var(--color-highlight);
+}
+
+.cbom-scenario-icon,
+.detail-icon.cbom-scenario-detail-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--cbom-scenario) 22%, var(--color-bg-surface));
+  color: var(--cbom-scenario-text);
+}
+
+.cbom-scenario-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+
+.not-exposed .cbom-scenario-icon {
+  background: var(--color-bg-surface);
+  color: var(--color-fg-tertiary);
+}
+
+.cbom-scenario-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.cbom-scenario-counts {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cbom-scenario-text);
+}
+
+.not-exposed .cbom-scenario-counts {
+  color: var(--color-fg-tertiary);
+}
+
+/* Header */
+.cbom-scenario-summary {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.cbom-scenario-summary.exposed {
+  color: var(--cbom-scenario-text);
+}
+
+.cbom-scenario-summary.not-exposed {
+  color: var(--cbom-scenario-safe);
+}
+
+.cbom-scenario-unreachable {
+  font-weight: 400;
+  color: var(--color-fg-tertiary);
+}
+
+/* Detail panel */
+.cbom-scenario-patterns {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.cbom-scenario-impact-text {
+  margin-top: 0;
+}
+
+/* Roles of algorithms hit by a scenario */
+.cbom-node.kind-algorithm .cbom-node-roles {
+  color: var(--cbom-scenario-text);
+}
+
+.cbom-node.kind-algorithm:not(.scenario-path) .cbom-node-roles {
+  color: var(--color-fg-tertiary);
+}
+
+.cbom-scenario-roles {
+  font-weight: 400;
+}
+
+.component-type.cbom-role {
+  font-family: var(--font-mono);
+  color: var(--color-fg-secondary);
+}
+
+/* Outcome under a scenario: full failure (no unaffected algorithm left) or reconfigurable */
+.cbom-outcome {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 6px 0 5px;
+  border: 1px solid;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cbom-outcome.failure {
+  border-color: color-mix(in srgb, var(--cbom-scenario) 60%, transparent);
+  background: color-mix(in srgb, var(--cbom-scenario) 22%, transparent);
+  color: var(--cbom-scenario-text);
+}
+
+.cbom-outcome.reconfigure {
+  border-color: color-mix(in srgb, var(--cbom-reconfigure) 35%, transparent);
+  background: color-mix(in srgb, var(--cbom-reconfigure) 8%, transparent);
+  color: color-mix(in srgb, var(--cbom-reconfigure) 80%, var(--color-fg-secondary));
+}
+
+.cbom-legend-outcome {
+  display: grid;
+  place-items: center;
+}
+
+.cbom-legend-outcome.failure { color: var(--cbom-scenario-text); }
+.cbom-legend-outcome.reconfigure { color: var(--cbom-reconfigure); }
+
+.cbom-outcome-text.failure { color: var(--cbom-scenario-text); }
+.cbom-outcome-text.reconfigure { color: var(--cbom-reconfigure); }
+
+/* Stacks: a large group of algorithm leaves drawn as one card with two layers behind it */
+.cbom-stack {
+  position: relative;
+}
+
+.cbom-stack-layer {
+  position: absolute;
+  border: 1px solid #5b4778;
+  border-radius: 18px;
+  background: #2a2238;
+  pointer-events: none;
+}
+
+.cbom-stack-layer:nth-child(1) {
+  opacity: 0.45;
+}
+
+.cbom-stack-layer:nth-child(2) {
+  opacity: 0.75;
+}
+
+.cbom-stack-layer.reach-conditional {
+  border-style: dashed;
+}
+
+.cbom-stack-layer.reach-unreachable {
+  opacity: 0.2;
+}
+
+.cbom-stack-layer.scenario-path {
+  border-color: var(--cbom-scenario);
+  background: color-mix(in srgb, var(--cbom-scenario) 14%, #2a2238);
+}
+
+.cbom-node.stack-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 18px;
+}
+
+.cbom-stack-summary {
+  color: var(--color-fg-secondary);
+}
+
+.cbom-stack-expand {
+  padding: 0 5px;
+}
+
+.cbom-stack-less {
+  padding: 0 7px;
+}
+
+.cbom-outcome-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.cbom-outcome-summary svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cbom-outcome-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.cbom-outcome-roles {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  line-height: 19px;
+  color: var(--color-fg-secondary);
+}
+
+.cbom-outcome-roles li + li {
+  margin-top: 6px;
+}
+
+.cbom-outcome-role {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-fg-tertiary);
+}
+
+.conn-tls.cbom-point-parent {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Detail panel with a scenario selected: affected vs safe algorithms */
+.cbom-reconfigure-hint {
+  margin: 12px 16px 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  line-height: 18px;
+}
+.cbom-reconfigure-hint.fallback { background: rgba(240, 194, 107, 0.1); color: #f0c26b; }
+.cbom-reconfigure-hint.none { background: rgba(255, 100, 103, 0.12); color: #ff6467; }
+.cbom-reconfigure-hint.safe { background: rgba(133, 214, 168, 0.1); color: #85d6a8; }
+
+.cbom-status-heading {
+  margin: 16px 16px 4px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.cbom-status-heading.affected { color: #ff6467; }
+.cbom-status-heading.safe { color: #85d6a8; }
+
+.cbom-status-list .component-row { box-shadow: inset 3px 0 0 var(--status-color); }
+.cbom-status-list.affected { --status-color: #ff6467; }
+.cbom-status-list.safe { --status-color: #85d6a8; }
+
+/* Text blocks in the wide column of the scenario details panel. */
+.cbom-scenario-block {
+  margin: 0;
+  padding: 12px 16px 16px;
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  color: var(--color-fg-secondary);
+  overflow-wrap: anywhere;
+}
+
+ul.cbom-scenario-block {
+  padding: 4px 8px 8px;
+}
+
+.cbom-detail-scroll .cbom-scenario-block + .components-header {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Uncertainty: nodes the analysis could not fully establish, and gaps in the whole scan. */
+.cbom-graph,
+.detail-panel {
+  --cbom-uncertain: var(--color-warning-fg);
+}
+
+.cbom-node-uncertain {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--cbom-uncertain);
+}
+
+.cbom-legend-uncertain,
+.cbom-meta-uncertain {
+  color: var(--cbom-uncertain);
+}
+
+.cbom-uncertainty h3,
+.cbom-limitations h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cbom-uncertain);
+}
+
+.cbom-uncertainty ul,
+.cbom-limitations ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  line-height: 18px;
+  color: var(--color-fg-secondary);
+}
+
+.cbom-uncertainty-aspect {
+  margin-right: 6px;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.cbom-limitations {
+  margin-top: 8px;
+}
+
+.cbom-limitations h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cbom-limitations ul {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-fg-tertiary);
+}

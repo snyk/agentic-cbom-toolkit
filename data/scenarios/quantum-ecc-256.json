@@ -1,0 +1,32 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "Quantum attack on 256-bit elliptic curves",
+  "kind": "quantum",
+  "date": "2026-04-02",
+  "summary": "2026 resource estimates put Shor's algorithm against 256-bit ECDLP at roughly 1,100\u20131,450 logical qubits (under half a million physical qubits), so 256-bit curves are expected to fall before RSA-2048. Credible preprints, no such machine exists yet.",
+  "impact": "Key exchange is hit first: recorded TLS traffic protected by X25519 or ECDH P-256 can be decrypted once the machine exists (harvest now, decrypt later). Signing keys on these curves can be forged; verify-only use matters while such certificates are still trusted. P-384 and larger follow later and are not matched.",
+  "where": [
+    {
+      "family": [
+        "ecdlp"
+      ],
+      "keySize": {
+        "max": 256
+      }
+    }
+  ],
+  "references": [
+    {
+      "title": "arXiv 2603.28846: ECDLP-256 resource estimates (Babbush, Gidney, Boneh et al.)",
+      "url": "https://arxiv.org/abs/2603.28846"
+    },
+    {
+      "title": "arXiv 2604.02311",
+      "url": "https://arxiv.org/abs/2604.02311"
+    },
+    {
+      "title": "IACR ePrint 2026/1916",
+      "url": "https://eprint.iacr.org/2026/1916.pdf"
+    }
+  ]
+}

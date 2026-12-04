@@ -1,0 +1,14 @@
+# Alpine 3.22 / musl with the system OpenSSL (apk, used by the apk Python), a
+# uv-managed musl Python with its own static OpenSSL. Only bcrypt (abi3, no cffi) is
+# installed in the venv: the musl PBS Python reports SOABI '...-linux-gnu', so musllinux
+# wheels with non-abi3 extensions (cffi -> cryptography, PyNaCl) cannot load there.
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+RUN apk add --no-cache python3 openssl libgcc
+COPY --from=ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python UV_LINK_MODE=copy UV_NO_CACHE=1
+RUN uv python install 3.12.11 \
+    && uv venv --python 3.12.11 /opt/uv-venv \
+    && uv pip install --python /opt/uv-venv/bin/python bcrypt==4.3.0
+COPY probes/py_probe.py probes/test_cert.pem probes/test_key.pem probes/openssl-tls13-chacha.cnf /gt/
+USER nobody
+CMD ["/opt/uv-venv/bin/python", "/gt/py_probe.py", "ssl,bcrypt"]

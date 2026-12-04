@@ -1,0 +1,16 @@
+# Pure-Go TLS/crypto on Alpine. The runtime image ships a system OpenSSL
+# (libssl3 + the openssl CLI) that the Go binary must NOT use.
+FROM golang:1.24.6-alpine3.22@sha256:c8c5f95d64aa79b6547f3b626eb84b16a7ce18a139e3e9ca19a8c078b85ba80d AS build
+WORKDIR /src
+COPY probes/go/ ./
+COPY probes/test_cert.pem probes/test_key.pem ./
+# The module's `go` line selects GODEBUG defaults: with `go 1.23` Go 1.24.6 keeps tlsmlkem=0 (no hybrid key share);
+# a real Go 1.24 app declares go >= 1.24 and gets X25519MLKEM768 by default.
+RUN sed -i 's/^go 1.23$/go 1.24/' go.mod
+RUN CGO_ENABLED=0 go build -trimpath -o /out/goprobe .
+
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+RUN apk add --no-cache openssl
+COPY --from=build /out/goprobe /usr/local/bin/goprobe
+USER nobody
+ENTRYPOINT ["/usr/local/bin/goprobe"]

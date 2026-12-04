@@ -1,0 +1,15 @@
+# One image, two processes chosen by an entrypoint wrapper: the system Python web service (MODE unset, default)
+# and a static Go worker (MODE=worker). Both are in the image; only one runs per container.
+FROM golang:1.24.6-alpine3.22@sha256:c8c5f95d64aa79b6547f3b626eb84b16a7ce18a139e3e9ca19a8c078b85ba80d AS build
+WORKDIR /src
+COPY probes/go/ ./
+COPY probes/test_cert.pem probes/test_key.pem ./
+RUN CGO_ENABLED=0 go build -trimpath -o /out/goprobe .
+
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends python3 openssl && rm -rf /var/lib/apt/lists/*
+COPY --from=build /out/goprobe /usr/local/bin/goprobe
+COPY probes/py_probe.py probes/test_cert.pem probes/test_key.pem /gt/
+COPY probes/multi_entrypoint.sh /entrypoint.sh
+USER nobody
+ENTRYPOINT ["/entrypoint.sh"]

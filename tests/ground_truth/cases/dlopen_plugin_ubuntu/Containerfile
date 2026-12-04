@@ -1,0 +1,7 @@
+# System Python app that dlopen()s libcrypto through ctypes only when a plugin is selected (APP_PLUGIN / plugin.conf).
+# libsodium is installed as well but nothing ever loads it (decoy).
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends python3 openssl libsodium23 && rm -rf /var/lib/apt/lists/*
+COPY probes/plugin_app.py probes/plugin.conf /gt/
+USER nobody
+CMD ["/usr/bin/python3", "/gt/plugin_app.py"]

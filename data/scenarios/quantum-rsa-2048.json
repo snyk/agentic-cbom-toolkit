@@ -1,0 +1,28 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "RSA-2048 on a small quantum computer",
+  "kind": "quantum",
+  "date": "2026-02-12",
+  "summary": "Gidney (May 2025) estimates RSA-2048 can be factored with under one million noisy qubits in under a week; the Pinnacle architecture (Feb 2026) claims under 100,000 physical qubits with LDPC codes. Simulation-based estimates, no such machine exists yet.",
+  "impact": "Where the image only verifies RSA (certificate chains, server handshakes), peers with RSA-2048 keys can be impersonated; recorded traffic stays safe because no RSA key exchange is offered. Where it signs with RSA-2048, its signatures can be forged. RSA-3072 and larger are not matched; leaves whose key size depends on the peer (at least 2048) count as possibly affected.",
+  "where": [
+    {
+      "family": [
+        "factoring"
+      ],
+      "keySize": {
+        "max": 2048
+      }
+    }
+  ],
+  "references": [
+    {
+      "title": "arXiv 2505.15917: How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "url": "https://arxiv.org/abs/2505.15917"
+    },
+    {
+      "title": "arXiv 2602.11457: Pinnacle architecture",
+      "url": "https://arxiv.org/abs/2602.11457"
+    }
+  ]
+}

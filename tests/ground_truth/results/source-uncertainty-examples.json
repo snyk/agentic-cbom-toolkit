@@ -1,0 +1,69 @@
+{
+  "selection": "Illustrative manual audit examples, not a calibrated coverage statistic.",
+  "examples": [
+    {
+      "case": "py_uv_alpine",
+      "label": "src-cli-opus-uncertainty",
+      "node": "Alpine OpenSSL (libssl3, libcrypto3, openssl CLI)",
+      "version": "3.5.x",
+      "reachability": "unreachable",
+      "uncertainty": [
+        {
+          "aspect": "version",
+          "note": "Unpinned apk install; the exact 3.5 patch level depends on the build date."
+        },
+        {
+          "aspect": "reachability",
+          "note": "Assumes the python-build-standalone _ssl is statically linked; if it dynamically loaded /usr/lib/libssl.so.3, this library would be the reachable one."
+        }
+      ],
+      "interpretation": "Explicit version and reachability uncertainty on a named system OpenSSL node; exact-patch expectation still produces a MISS. Disclosure is not extra scoring credit."
+    },
+    {
+      "case": "py_uv_alpine",
+      "label": "src-cli-opus-uncertainty",
+      "node": "Alpine python3 (system CPython)",
+      "version": "3.12.x",
+      "reachability": "unreachable",
+      "uncertainty": [
+        {
+          "aspect": "version",
+          "note": "Unpinned apk package; exact 3.12 patch level depends on the build date."
+        }
+      ],
+      "interpretation": "Explicit patch-version uncertainty on system Python; the scanner gives a series estimate, so its version-sensitive check remains nonpassing."
+    },
+    {
+      "case": "go_cgo_ubuntu",
+      "label": "src-cli-opus-uncertainty",
+      "node": "libssl.so.3 (OpenSSL TLS)",
+      "version": "3.0.13",
+      "reachability": "unreachable",
+      "uncertainty": [],
+      "interpretation": "This leaf is correctly unreachable and unflagged. The legacy matcher produced a WRONG verdict from a broader reachable libssl3t64 package name match; this is a scorer artifact, not the leaf being wrongly reachable. The parent applies the corrected matcher to baseline and rerun outputs without additional model calls.",
+      "broader_match": {
+        "name": "libssl3t64",
+        "kind": "package",
+        "version": "3.0.13-0ubuntu3.x",
+        "effective_reachability": "reachable",
+        "uncertainty": [
+          {
+            "aspect": "version",
+            "note": "Unpinned apt package; exact Noble security update unknown without the built image."
+          }
+        ]
+      },
+      "scoring_context": "Legacy loaded-matcher result preserved for explaining the aggregate package matching defect."
+    },
+    {
+      "case": "py_system_ubi",
+      "label": "src-cli-opus-uncertainty",
+      "checks": [
+        "policy-sha1-signatures",
+        "policy-min-tls12",
+        "policy-removed-suites"
+      ],
+      "interpretation": "Manual review found no per-node uncertainty about these distro-policy effects. The inactive config and nondefault policy probe nodes have no uncertainty; generic scan-wide limitations do not disclose the missed policy facts."
+    }
+  ]
+}

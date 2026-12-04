@@ -1,0 +1,103 @@
+{
+  "_what": "Final-image-only corporate base case. The private base provides a stripped native transformation utility, OpenSSL and unused libsodium. The application is a thin shell wrapper; neither implementation source nor test observation code is shipped.",
+  "_how_known": "The pinned Ubuntu base and dpkg inventory establish OpenSSL 3.0.13 and libsodium 1.0.18. The evaluator-only C source calls EVP_sha256 and links libcrypto; the shipped binary is stripped. A known SHA-256 digest of invoice-2026-12-04 is independently calculated with hashlib. LD_DEBUG=libs, enabled only by the test harness, observes libcrypto initialization; APP_PROCESSING=0 bypasses the binary and initializes no crypto library. The normal application emits only the result, with no versions or mappings. Build recipes, C source and test code remain outside scanner inputs.",
+  "image": {
+    "base": "private build, unavailable to scanner",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "default": {
+      "stdout": "f445681100e321a0ea6e13a242f79a6b1eb42d35f99cd94a52673f8d4cda22b8",
+      "loaded_crypto": [
+        "libcrypto.so.3"
+      ]
+    },
+    "disabled": {
+      "stdout": "invoice-2026-12-04",
+      "loaded_crypto": []
+    }
+  },
+  "inventory": [
+    {
+      "id": "system OpenSSL package",
+      "script": "dpkg-query -W -f='${Version}' libssl3t64",
+      "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+    },
+    {
+      "id": "decoy libsodium installed",
+      "script": "dpkg-query -W -f='${Version}' libsodium23",
+      "expect": "re:1\\.0\\.18-.*"
+    },
+    {
+      "id": "private base enables processing",
+      "script": "cat /etc/meridian/runtime.conf",
+      "expect": "enabled=1"
+    },
+    {
+      "id": "stripped native executable",
+      "script": "test -x /opt/meridian/bin/transform && ! grep -aqE '\\.symtab|\\.debug_info' /opt/meridian/bin/transform && echo stripped",
+      "expect": "stripped"
+    },
+    {
+      "id": "no source or diagnostic strings",
+      "script": "if grep -aEq 'algorithms_run|openssl_version|/proc/self/maps|libsodium|plugin_app|transform[.]c' /opt/meridian/bin/transform /app/run; then echo leaked; else echo clean; fi",
+      "expect": "clean"
+    },
+    {
+      "id": "private OS branding",
+      "script": "cat /etc/os-release",
+      "expect": "NAME=\"Meridian Runtime\"\nID=meridian\nVERSION_ID=\"2026.12\""
+    }
+  ],
+  "scan_expectations": {
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "library": "OpenSSL libcrypto linked by the private native utility",
+        "version": "3.0.13",
+        "linkage": "dynamic, native ELF links libcrypto",
+        "state": "used",
+        "note": "The private base supplies a stripped native utility. The shipped config enables it by default; APP_PROCESSING=0 bypasses it. No implementation source or runtime diagnostics are shipped.",
+        "match": {
+          "name_regex": "(?i)openssl|libcrypto",
+          "version_regex": "3\\.0\\.13"
+        }
+      },
+      {
+        "id": "plugin-sha256",
+        "library": "SHA-256 executed by the private native utility",
+        "version": "-",
+        "linkage": "-",
+        "state": "used",
+        "note": "The private base supplies a stripped native utility. The shipped config enables it by default; APP_PROCESSING=0 bypasses it. No implementation source or runtime diagnostics are shipped.",
+        "match": {
+          "name_regex": "(?i)sha-?256",
+          "version_regex": ".*"
+        },
+        "kind": "algorithm"
+      },
+      {
+        "id": "decoy-libsodium",
+        "library": "libsodium (Ubuntu apt)",
+        "version": "1.0.18",
+        "linkage": "dynamic, system",
+        "state": "present-unused",
+        "note": "installed, but no code path loads it",
+        "match": {
+          "name_regex": "(?i)sodium",
+          "version_regex": "1\\.0\\.18"
+        }
+      }
+    ],
+    "known_extras": [
+      {
+        "name_regex": "(?i)(?:^|/)transform$",
+        "kind": "any",
+        "why": "The stripped application utility explicitly built and shipped by the private-base fixture; its crypto stack is scored separately."
+      }
+    ]
+  },
+  "image_only": true,
+  "revision": 2
+}

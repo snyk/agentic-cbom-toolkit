@@ -1,0 +1,109 @@
+[
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config selects openssl-hash; OpenSSL libcrypto is loaded and SHA-256 runs. APP_PLUGIN=none disables it.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL legacy provider, OpenSSL libcrypto.so.3 -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 3,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3-1.1ubuntu3.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Hogweed",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "p11-kit",
+          "kind": "library",
+          "version": "0.25.3-4ubuntu2.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Libgcrypt",
+          "kind": "library",
+          "version": "1.10.3-2ubuntu0.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "1:4.4.36-4build1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GNU coreutils digest utilities",
+          "kind": "package",
+          "version": "9.4-3ubuntu6.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.3,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 51,
+      "pseudo": 4,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "seconds": 314,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null
+  }
+]

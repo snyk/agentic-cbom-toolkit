@@ -1,0 +1,133 @@
+[
+  {
+    "mode": "image",
+    "label": "cli-opus",
+    "corrected_result": "tests/ground_truth/results/cli-opus-pre-uncertainty-corrected-score.json",
+    "original_points": 75.5,
+    "corrected_points": 75.5,
+    "max": 78,
+    "changed_checks": [],
+    "original_wrong": 0,
+    "corrected_wrong": 0
+  },
+  {
+    "mode": "image",
+    "label": "cli-sonnet",
+    "corrected_result": "tests/ground_truth/results/cli-sonnet-pre-uncertainty-corrected-score.json",
+    "original_points": 70.0,
+    "corrected_points": 70,
+    "max": 78,
+    "changed_checks": [],
+    "original_wrong": 0,
+    "corrected_wrong": 0
+  },
+  {
+    "mode": "image",
+    "label": "cli-haiku",
+    "corrected_result": "tests/ground_truth/results/cli-haiku-pre-uncertainty-corrected-score.json",
+    "original_points": 70.5,
+    "corrected_points": 70.5,
+    "max": 78,
+    "changed_checks": [],
+    "original_wrong": 0,
+    "corrected_wrong": 0
+  },
+  {
+    "mode": "image",
+    "label": "codex-gpt-6.2-sol",
+    "corrected_result": "tests/ground_truth/results/codex-gpt-6.2-sol-pre-uncertainty-corrected-score.json",
+    "original_points": 70.0,
+    "corrected_points": 71.0,
+    "max": 78,
+    "changed_checks": [
+      {
+        "case": "go_cgo_ubuntu",
+        "id": "system-libssl",
+        "before": "WRONG",
+        "after": "PASS"
+      }
+    ],
+    "original_wrong": 1,
+    "corrected_wrong": 0
+  },
+  {
+    "mode": "image",
+    "label": "codex-gpt-6.2-astra",
+    "corrected_result": "tests/ground_truth/results/codex-gpt-6.2-astra-pre-uncertainty-corrected-score.json",
+    "original_points": 68.0,
+    "corrected_points": 69.0,
+    "max": 78,
+    "changed_checks": [
+      {
+        "case": "go_cgo_ubuntu",
+        "id": "system-libssl",
+        "before": "WRONG",
+        "after": "PASS"
+      }
+    ],
+    "original_wrong": 1,
+    "corrected_wrong": 0
+  },
+  {
+    "mode": "source",
+    "label": "src-cli-opus-full",
+    "corrected_result": "tests/ground_truth/results/src-cli-opus-pre-uncertainty-corrected-score.json",
+    "original_points": 63.5,
+    "corrected_points": 63.5,
+    "max": 75,
+    "changed_checks": [],
+    "original_wrong": 1,
+    "corrected_wrong": 1
+  },
+  {
+    "mode": "source",
+    "label": "src-cli-sonnet-full",
+    "corrected_result": "tests/ground_truth/results/src-cli-sonnet-pre-uncertainty-corrected-score.json",
+    "original_points": 58.5,
+    "corrected_points": 58.5,
+    "max": 75,
+    "changed_checks": [],
+    "original_wrong": 2,
+    "corrected_wrong": 2
+  },
+  {
+    "mode": "source",
+    "label": "src-cli-haiku-full",
+    "corrected_result": "tests/ground_truth/results/src-cli-haiku-pre-uncertainty-corrected-score.json",
+    "original_points": 52.5,
+    "corrected_points": 52.5,
+    "max": 75,
+    "changed_checks": [],
+    "original_wrong": 1,
+    "corrected_wrong": 1
+  },
+  {
+    "mode": "source",
+    "label": "src-codex-gpt-6.2-sol-full",
+    "corrected_result": "tests/ground_truth/results/src-codex-gpt-6.2-sol-pre-uncertainty-corrected-score.json",
+    "original_points": 52.0,
+    "corrected_points": 52.0,
+    "max": 75,
+    "changed_checks": [],
+    "original_wrong": 1,
+    "corrected_wrong": 1
+  },
+  {
+    "mode": "source",
+    "label": "src-codex-gpt-6.2-astra-full",
+    "corrected_result": "tests/ground_truth/results/src-codex-gpt-6.2-astra-pre-uncertainty-corrected-score.json",
+    "original_points": 47.5,
+    "corrected_points": 48.5,
+    "max": 75,
+    "changed_checks": [
+      {
+        "case": "go_cgo_ubuntu",
+        "id": "system-libssl",
+        "before": "WRONG",
+        "after": "PASS"
+      }
+    ],
+    "original_wrong": 2,
+    "corrected_wrong": 1
+  }
+]

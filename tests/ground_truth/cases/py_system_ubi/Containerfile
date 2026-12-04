@@ -1,0 +1,9 @@
+# System Python (rpm, 3.9 series) on UBI 9 (RHEL family). `ssl`/`hashlib` use the system
+# openssl-libs, configured by /etc/crypto-policies (DEFAULT); pip wheels in a venv bring their own crypto.
+FROM registry.access.redhat.com/ubi9/ubi@sha256:7e9e550cff08de263c70e4808b5d93d3cc9efd371e23e5ef2700919896696609
+RUN dnf install -y --setopt=install_weak_deps=0 python3 python3-pip openssl && dnf clean all && rm -rf /var/cache/dnf
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir cryptography==45.0.7 PyNaCl==1.6.0 bcrypt==4.3.0
+COPY probes/py_probe.py probes/policy_probe.py probes/test_cert.pem probes/test_key.pem probes/openssl-tls13-chacha.cnf /gt/
+USER nobody
+CMD ["/opt/venv/bin/python", "/gt/py_probe.py", "ssl,hashlib,cryptography,nacl,bcrypt"]

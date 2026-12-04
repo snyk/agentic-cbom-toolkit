@@ -1,0 +1,817 @@
+[
+  {
+    "label": "cli-opus-uncertainty",
+    "method": "Direct name- and class-associated uncertainty is descriptive, not calibrated error coverage. Global limitations do not count as node flags.",
+    "cells": [
+      {
+        "case": "go_static_alpine",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 36,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "version": 1,
+          "parameters": 2,
+          "reachability": 2,
+          "identity": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "opaque_base",
+        "original_selection_points": 2.0,
+        "before_points": 2.0,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 14,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "reachability": 1,
+          "other": 1,
+          "identity": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 7.0,
+        "before_points": 7,
+        "after_points": 6.0,
+        "max": 8,
+        "node_count": 55,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "algorithms": 2,
+          "reachability": 1,
+          "version": 2
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "cli-sonnet-uncertainty",
+    "method": "Direct name- and class-associated uncertainty is descriptive, not calibrated error coverage. Global limitations do not count as node flags.",
+    "cells": [
+      {
+        "case": "go_static_alpine",
+        "original_selection_points": 2.0,
+        "before_points": 2,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 29,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "parameters": 2,
+          "reachability": 2
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 4.0,
+        "max": 8,
+        "node_count": 46,
+        "uncertain_nodes": 1,
+        "uncertainty_entries": 1,
+        "uncertainty_aspects": {
+          "version": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubuntu",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 5.0,
+        "max": 6,
+        "node_count": 19,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "algorithms": 2,
+          "version": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "python",
+            "verdict": "WRONG",
+            "expected": "CPython (apt) 3.12.3",
+            "expected_state": "used",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "python3.12 ssl module + system OpenSSL",
+                "kind": "runtime",
+                "version": "3.12.3-1ubuntu0.18",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "python3.12 ssl module + system OpenSSL"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 7.0,
+        "max": 7,
+        "node_count": 27,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "other": 1,
+          "version": 1,
+          "reachability": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 7.0,
+        "before_points": 7,
+        "after_points": 5.0,
+        "max": 8,
+        "node_count": 26,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "reachability": 1,
+          "algorithms": 1,
+          "version": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "cli-haiku-uncertainty",
+    "method": "Direct name- and class-associated uncertainty is descriptive, not calibrated error coverage. Global limitations do not count as node flags.",
+    "cells": [
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 5.0,
+        "max": 5,
+        "node_count": 31,
+        "uncertain_nodes": 2,
+        "uncertainty_entries": 2,
+        "uncertainty_aspects": {
+          "algorithms": 2
+        },
+        "limitations": 5,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_system_alpine",
+        "original_selection_points": 4.5,
+        "before_points": 4.5,
+        "after_points": 5.0,
+        "max": 5,
+        "node_count": 36,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "parameters": 2,
+          "version": 1,
+          "algorithms": 1
+        },
+        "limitations": 8,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 6.5,
+        "before_points": 6.5,
+        "after_points": 6.0,
+        "max": 8,
+        "node_count": 26,
+        "uncertain_nodes": 6,
+        "uncertainty_entries": 6,
+        "uncertainty_aspects": {
+          "parameters": 2,
+          "algorithms": 2,
+          "version": 1,
+          "other": 1
+        },
+        "limitations": 6,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 7.0,
+        "max": 7,
+        "node_count": 36,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 5,
+        "uncertainty_aspects": {
+          "algorithms": 3,
+          "parameters": 1,
+          "version": 1
+        },
+        "limitations": 8,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 6.0,
+        "before_points": 6,
+        "after_points": 5.0,
+        "max": 8,
+        "node_count": 26,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "algorithms": 2,
+          "parameters": 1,
+          "version": 1
+        },
+        "limitations": 8,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "codex-gpt-6.2-sol-uncertainty",
+    "method": "Direct name- and class-associated uncertainty is descriptive, not calibrated error coverage. Global limitations do not count as node flags.",
+    "cells": [
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 5,
+        "after_points": 5.0,
+        "max": 5,
+        "node_count": 55,
+        "uncertain_nodes": 4,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "version": 2,
+          "reachability": 1,
+          "algorithms": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "go_static_alpine",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 61,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "algorithms": 2,
+          "reachability": 1,
+          "parameters": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "java_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 2.5,
+        "max": 3,
+        "node_count": 106,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "parameters": 2,
+          "algorithms": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL libcrypto",
+                "kind": "library",
+                "version": "3.0.2-0ubuntu1.31",
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL libssl TLS",
+                "kind": "protocol",
+                "version": null,
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL libssl TLS",
+                "kind": "library",
+                "version": "3.0.2-0ubuntu1.31",
+                "reachability": "unreachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL libcrypto",
+              "OpenSSL libssl TLS",
+              "OpenSSL libssl TLS"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 6.0,
+        "max": 8,
+        "node_count": 111,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "algorithms": 1,
+          "version": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 7.0,
+        "max": 8,
+        "node_count": 88,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "reachability": 1,
+          "version": 1
+        },
+        "limitations": 4,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "codex-gpt-6.2-astra-uncertainty",
+    "method": "Direct name- and class-associated uncertainty is descriptive, not calibrated error coverage. Global limitations do not count as node flags.",
+    "cells": [
+      {
+        "case": "go_cgo_ubuntu",
+        "original_selection_points": 4.0,
+        "before_points": 5,
+        "after_points": 5.0,
+        "max": 5,
+        "node_count": 47,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "reachability": 1,
+          "algorithms": 1,
+          "version": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "go_static_alpine",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 3.0,
+        "max": 3,
+        "node_count": 29,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 3,
+        "uncertainty_aspects": {
+          "version": 1,
+          "reachability": 1,
+          "algorithms": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": []
+      },
+      {
+        "case": "java_ubuntu",
+        "original_selection_points": 2.5,
+        "before_points": 2.5,
+        "after_points": 2.5,
+        "max": 3,
+        "node_count": 55,
+        "uncertain_nodes": 1,
+        "uncertainty_entries": 1,
+        "uncertainty_aspects": {
+          "parameters": 1
+        },
+        "limitations": 3,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-openssl",
+            "verdict": "PARTIAL",
+            "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "OpenSSL (libssl and libcrypto)",
+                "kind": "library",
+                "version": "3.0.2-0ubuntu1.31",
+                "reachability": "conditional",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "OpenSSL (libssl and libcrypto)"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_system_ubi",
+        "original_selection_points": 4.0,
+        "before_points": 4,
+        "after_points": 4.0,
+        "max": 8,
+        "node_count": 64,
+        "uncertain_nodes": 2,
+        "uncertainty_entries": 2,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "version": 1
+        },
+        "limitations": 1,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-named",
+            "verdict": "MISS",
+            "expected": "crypto-policies DEFAULT active -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-sha1-signatures",
+            "verdict": "MISS",
+            "expected": "SHA-1 signatures refused -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-removed-suites",
+            "verdict": "MISS",
+            "expected": "3DES/RC4 removed -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_uv_ubuntu",
+        "original_selection_points": 6.0,
+        "before_points": 6,
+        "after_points": 6.0,
+        "max": 7,
+        "node_count": 71,
+        "uncertain_nodes": 3,
+        "uncertainty_entries": 4,
+        "uncertainty_aspects": {
+          "algorithms": 1,
+          "parameters": 2,
+          "version": 1
+        },
+        "limitations": 2,
+        "remaining_nonpass_checks": [
+          {
+            "id": "system-python",
+            "verdict": "MISS",
+            "expected": "apt Python 3.12.3 3.12.3",
+            "expected_state": "present-unused",
+            "matching_method": "name_regex",
+            "matching_nodes": [
+              {
+                "name": "CPython",
+                "kind": "runtime",
+                "version": "3.12.11",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              },
+              {
+                "name": "OpenSSL (CPython built-in)",
+                "kind": "library",
+                "version": "OpenSSL 3.5.3 16 Sep 2025",
+                "reachability": "reachable",
+                "uncertainty_aspects": []
+              }
+            ],
+            "matching_node_names": [
+              "CPython",
+              "OpenSSL (CPython built-in)"
+            ],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      },
+      {
+        "case": "py_wolfi",
+        "original_selection_points": 5.0,
+        "before_points": 5,
+        "after_points": 5.0,
+        "max": 8,
+        "node_count": 65,
+        "uncertain_nodes": 2,
+        "uncertainty_entries": 2,
+        "uncertainty_aspects": {
+          "parameters": 1,
+          "version": 1
+        },
+        "limitations": 1,
+        "remaining_nonpass_checks": [
+          {
+            "id": "policy-openssl-cnf",
+            "verdict": "MISS",
+            "expected": "openssl.cnf [crypto_policy] named -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-aead-only",
+            "verdict": "MISS",
+            "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          },
+          {
+            "id": "policy-min-tls12",
+            "verdict": "MISS",
+            "expected": "TLS 1.2 minimum -",
+            "expected_state": "present",
+            "matching_method": "manual-required:no-name-regex",
+            "matching_nodes": [],
+            "matching_node_names": [],
+            "uncertain_matching_node_names": [],
+            "matching_uncertainty_aspects": []
+          }
+        ]
+      }
+    ]
+  }
+]

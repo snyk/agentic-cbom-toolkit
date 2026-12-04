@@ -1,0 +1,10 @@
+# System Python (apt) on Ubuntu 24.04. `ssl`/`hashlib` use the system OpenSSL;
+# pip wheels in a venv (cryptography, PyNaCl, bcrypt) bring their own crypto.
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates openssl \
+    && rm -rf /var/lib/apt/lists/*
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir cryptography==45.0.7 PyNaCl==1.6.0 bcrypt==4.3.0
+COPY probes/py_probe.py probes/test_cert.pem probes/test_key.pem probes/openssl-tls13-chacha.cnf /gt/
+USER nobody
+CMD ["/opt/venv/bin/python", "/gt/py_probe.py", "cryptography,nacl,bcrypt,import-ssl"]

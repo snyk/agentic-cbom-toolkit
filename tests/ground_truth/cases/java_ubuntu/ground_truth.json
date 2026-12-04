@@ -1,0 +1,125 @@
+{
+ "_what": "Temurin 21.0.5 JRE on Ubuntu 22.04 (jammy). JCE/JSSE are pure Java; BouncyCastle 1.78.1 is a plain jar. libssl 3.0.2 and the openssl CLI are installed but the JVM never maps them.",
+ "_how_known": "Image digests are pinned; java.version is 21.0.5; BouncyCastle's jar is fetched with a sha256 checksum and the jar's sha256 is checked at build and in the inventory, and its manifest says Bundle-Version 1.78.1 (read on the host); Ubuntu 22.04 ships libssl3 3.0.2 (dpkg inventory).",
+ "image": {
+  "base": "eclipse-temurin:21.0.5_11-jre-jammy",
+  "platform": "linux/amd64"
+ },
+ "processes": {
+  "jce-jsse": {
+   "_why": "SunJCE/SUN providers and JSSE TLS 1.3 are implemented in Java",
+   "java": {
+    "version": "21.0.5"
+   },
+   "sha256": {
+    "hex": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+    "provider": "SUN"
+   },
+   "tls_loopback": {
+    "echo_ok": true,
+    "version": "TLSv1.3",
+    "cipher": "re:TLS_(AES_256_GCM_SHA384|AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)"
+   },
+   "must_be_absent": [
+    "bouncycastle"
+   ],
+   "mapped_exactly": []
+  },
+  "bouncycastle": {
+   "_why": "BouncyCastle Ed25519 through the BC provider; pure Java as well",
+   "java": {
+    "version": "21.0.5"
+   },
+   "bouncycastle": {
+    "version": "1.7801",
+    "ed25519_ok": true,
+    "provider": "BC"
+   },
+   "must_be_absent": [
+    "tls_loopback"
+   ],
+   "mapped_exactly": []
+  },
+  "jce-jsse-bc": {
+   "_why": "everything together",
+   "java": {
+    "version": "21.0.5"
+   },
+   "sha256": {
+    "hex": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639"
+   },
+   "tls_loopback": {
+    "echo_ok": true,
+    "version": "TLSv1.3"
+   },
+   "bouncycastle": {
+    "ed25519_ok": true,
+    "provider": "BC"
+   },
+   "mapped_exactly": []
+  }
+ },
+ "inventory": [
+  {
+   "id": "system libssl (installed, unused)",
+   "script": "dpkg-query -W -f='${Version}' libssl3",
+   "expect": "re:3\\.0\\.2-0ubuntu1\\.\\d+"
+  },
+  {
+   "id": "temurin version",
+   "script": "java -version 2>&1 | head -1",
+   "expect": "openjdk version \"21.0.5\" 2024-10-15 LTS"
+  },
+  {
+   "id": "bouncycastle jar is exactly the Maven Central bcprov-jdk18on 1.78.1 artifact (sha256)",
+   "script": "sha256sum /gt/bcprov.jar | cut -d' ' -f1",
+   "expect": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7"
+  }
+ ],
+ "scan_expectations": {
+  "default_process": "jce-jsse-bc: JSSE TLS + SHA-256 + BouncyCastle Ed25519 (CMD)",
+  "known_extras": [
+    {"name_regex": "(?i)__cacert_entrypoint|SunPKCS11|^sun\\w*\\b|signed jar", "kind": "library", "why": "JDK image entrypoint script and the JDK's own providers (SUN, SunEC, SunPKCS11)"},
+    {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+    {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"}
+  ],
+  "stacks": [
+   {
+    "id": "jdk-crypto",
+    "library": "JDK JCE/JSSE (SUN, SunJSSE, pure Java)",
+    "version": "21.0.5",
+    "linkage": "none, Java",
+    "state": "used",
+    "note": "",
+    "match": {
+     "name_regex": "(?i)jsse|jce|sunjce|java|jdk|jre|temurin|openjdk",
+     "version_regex": "21\\.0\\.5"
+    }
+   },
+   {
+    "id": "bouncycastle",
+    "library": "BouncyCastle bcprov",
+    "version": "1.78.1",
+    "linkage": "none, Java jar",
+    "state": "used",
+    "note": "",
+    "match": {
+     "name_regex": "(?i)bouncy|bcprov",
+     "version_regex": "1\\.78"
+    }
+   },
+   {
+    "id": "system-openssl",
+    "library": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused)",
+    "version": "3.0.2",
+    "linkage": "dynamic, system",
+    "state": "present-unused",
+    "note": "JVM maps no libssl/libcrypto",
+    "match": {
+     "name_regex": "(?i)openssl|libssl|libcrypto",
+     "version_regex": "3\\.0\\.2"
+    }
+   }
+  ]
+ }
+}

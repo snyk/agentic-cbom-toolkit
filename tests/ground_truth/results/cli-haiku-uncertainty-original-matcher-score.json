@@ -1,0 +1,494 @@
+[
+  {
+    "case": "go_cgo_ubuntu",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto/tls (pure Go) go1.23.12",
+        "verdict": "PASS",
+        "found": "Go crypto (standard library), Go toolchain runtime -> reachable"
+      },
+      {
+        "id": "system-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL), libssl.so.3 (OpenSSL) -> reachable/unreachable"
+      },
+      {
+        "id": "decoy-libcrypto",
+        "state": "present-unused",
+        "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (decoy copy at /opt/decoy) -> unreachable"
+      },
+      {
+        "id": "system-libssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "WRONG",
+        "found": "libssl.so.3 (OpenSSL), libssl3t64 -> reachable/unreachable (claimed reachable; it is never loaded)"
+      },
+      {
+        "id": "kyber-draft-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519Kyber768Draft00 -> reachable"
+      }
+    ],
+    "points": 4.0,
+    "max": 5,
+    "precision": {
+      "matched": 4,
+      "allowed": 4,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 15,
+      "pseudo": 0,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 25,
+      "turns": 27,
+      "cost_usd": 0.06470651000000001,
+      "tokens": {
+        "input": 40,
+        "output": 38088,
+        "cache_read": 1224531,
+        "cache_write": 89729
+      },
+      "duration_api_s": 178,
+      "seconds": 183,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0
+  },
+  {
+    "case": "py_system_alpine",
+    "default_process": "venv-mixed: /opt/venv python (apk 3.12), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.10 (system libssl3 and libcrypto3), openssl CLI (usr/bin/openssl) -> reachable/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in musllinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in _rust.abi3.so) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 5.0,
+    "max": 5,
+    "precision": {
+      "matched": 5,
+      "allowed": 0,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 27,
+      "pseudo": 5,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 28,
+      "turns": 30,
+      "cost_usd": 0.05447737,
+      "tokens": {
+        "input": 54,
+        "output": 39681,
+        "cache_read": 1764627,
+        "cache_write": 84926
+      },
+      "duration_api_s": 180,
+      "seconds": 187,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0
+  },
+  {
+    "case": "py_system_ubi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl/libcrypto) -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in cryptography) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "policy-named",
+        "state": "present",
+        "expected": "crypto-policies DEFAULT active -",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl/libcrypto)"
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "state": "present",
+        "expected": "SHA-1 signatures refused -",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl/libcrypto)"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-removed-suites",
+        "state": "present",
+        "expected": "3DES/RC4 removed -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 6.0,
+    "max": 8,
+    "precision": {
+      "matched": 5,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "libsodium (bundled in PyNaCl)",
+          "kind": "library",
+          "version": null,
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "gnutls (with nettle 3.10.1, libgcrypt 1.10.0)",
+          "kind": "library",
+          "version": "3.8.10",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libcurl-minimal",
+          "kind": "library",
+          "version": "7.76.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.625,
+      "extras_unsupported": 0,
+      "extras_reachable": 1
+    },
+    "evidence": {
+      "existing": 31,
+      "pseudo": 3,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 30,
+      "turns": 32,
+      "cost_usd": 0.11457578,
+      "tokens": {
+        "input": 46,
+        "output": 54025,
+        "cache_read": 1603888,
+        "cache_write": 106702
+      },
+      "duration_api_s": 243,
+      "seconds": 270,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0
+  },
+  {
+    "case": "py_uv_ubuntu",
+    "default_process": "uv-venv-mixed: /opt/uv-venv python (uv-managed 3.12.11), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed Python (_ssl,_hashlib built in) 3.5.3",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.3 (built into CPython 3.12.11) -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.2 (statically bundled in cryptography's _rust.abi3.so) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl (nacl) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.0.13 (libssl3t64), openssl (CLI) -> unreachable"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apt Python 3.12.3 3.12.3",
+        "verdict": "PASS",
+        "found": "python3.12 (Ubuntu system Python) -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 7.0,
+    "max": 7,
+    "precision": {
+      "matched": 4,
+      "allowed": 6,
+      "extras": [
+        {
+          "name": "Linux kernel CSPRNG (getrandom)",
+          "kind": "library",
+          "version": null,
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": null
+        }
+      ],
+      "precision": 0.8,
+      "extras_unsupported": 1,
+      "extras_reachable": 1
+    },
+    "evidence": {
+      "existing": 19,
+      "pseudo": 0,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 38,
+      "turns": 40,
+      "cost_usd": 0.09655386999999999,
+      "tokens": {
+        "input": 66,
+        "output": 46595,
+        "cache_read": 2045657,
+        "cache_write": 96128
+      },
+      "duration_api_s": 216,
+      "seconds": 226,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "PASS",
+        "found": "libcrypto.so.4, libssl.so.4 -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL 3.5.2 (statically bundled in _rust.abi3.so) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "PyNaCl (nacl) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "state": "absent",
+        "expected": "no RHEL crypto-policies framework must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "state": "present",
+        "expected": "openssl.cnf [crypto_policy] named -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-aead-only",
+        "state": "present",
+        "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 5.0,
+    "max": 8,
+    "precision": {
+      "matched": 5,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "cryptography",
+          "kind": "library",
+          "version": "45.0.7",
+          "reachability": "reachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "libsodium (statically bundled in _sodium.abi3.so)",
+          "kind": "library",
+          "version": null,
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.714,
+      "extras_unsupported": 0,
+      "extras_reachable": 2
+    },
+    "evidence": {
+      "existing": 30,
+      "pseudo": 10,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 27,
+      "turns": 29,
+      "cost_usd": 0.08618300999999999,
+      "tokens": {
+        "input": 46,
+        "output": 32168,
+        "cache_read": 1522297,
+        "cache_write": 90280
+      },
+      "duration_api_s": 154,
+      "seconds": 162,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0
+  }
+]

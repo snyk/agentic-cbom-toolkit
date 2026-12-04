@@ -1,0 +1,136 @@
+[
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto linked by the private native utility 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 executed by the private native utility -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium.so.23, libsodium23 -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 4,
+      "allowed": 1,
+      "extras": [
+        {
+          "name": "/usr/lib/apt/methods/http",
+          "kind": "binary",
+          "version": null,
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgnutls.so.30",
+          "kind": "library",
+          "version": "3.8.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt.so.20",
+          "kind": "library",
+          "version": "1.10.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libnettle.so.8",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libhogweed.so.6",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "/usr/bin/gpgv",
+          "kind": "binary",
+          "version": null,
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt.so.20",
+          "kind": "library",
+          "version": "1.10.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "/usr/bin/sort",
+          "kind": "binary",
+          "version": null,
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "/usr/bin/md5sum",
+          "kind": "binary",
+          "version": null,
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.308,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 21,
+      "pseudo": 0,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "case_revision": 2,
+    "run": {
+      "tool_calls": 36,
+      "turns": 38,
+      "cost_usd": 0.04831389,
+      "tokens": {
+        "input": 70,
+        "output": 26696,
+        "cache_read": 2031889,
+        "cache_write": 73200
+      },
+      "duration_api_s": 131,
+      "seconds": 138,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null
+  }
+]

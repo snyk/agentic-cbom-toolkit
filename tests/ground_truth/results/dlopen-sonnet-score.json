@@ -1,0 +1,32 @@
+[
+  {
+    "case": "dlopen_plugin_ubuntu",
+    "default_process": "default: plugin = none, no crypto library is loaded and no crypto runs",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "conditional",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PASS",
+        "found": "libcrypto.so.3 (OpenSSL), libssl.so.3 (OpenSSL) -> conditional/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "conditional",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium.so.23 -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "schema": "valid"
+  }
+]

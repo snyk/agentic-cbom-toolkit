@@ -1,0 +1,83 @@
+/* Design tokens mirrored from the Evo design system (dark theme). */
+:root {
+  /* Neutrals */
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #9f9fa9;
+  --neutral-500: #71717b;
+  --neutral-600: #52525c;
+  --neutral-700: #3f3f46;
+  --neutral-800: #27272a;
+  --neutral-900: #18181b;
+  --neutral-950: #09090b;
+
+  /* Surfaces */
+  --color-bg: #18181b;
+  --color-bg-sidebar: #111113;
+  --color-bg-surface: #27272a;
+  --color-bg-surface-hover: #2f2f34;
+  --color-bg-surface-secondary: #1e1e21;
+  --color-bg-surface-elevated: #2f2f32;
+  --color-bg-badge: #09090b;
+  --color-border: #3f3f46;
+  --color-border-secondary: #52525c;
+
+  /* Foreground */
+  --color-fg: #f4f4f5;
+  --color-fg-secondary: #d4d4d8;
+  --color-fg-tertiary: #9f9fa9;
+  --color-fg-muted: #71717b;
+
+  /* Brand */
+  --color-highlight: #cbabee;
+  --color-brand: var(--color-highlight);
+  --color-brand-dim: #1e1030;
+  --color-link: var(--color-highlight);
+  --gradient-border: linear-gradient(135deg, #b744bb, #f0a14a, #8453b9);
+
+  /* Severity */
+  --color-critical-bg: #9f0712;
+  --color-critical-fg: #ffe2e2;
+  --color-high-bg: #9f2d00;
+  --color-high-fg: #ffedd4;
+  --color-medium-bg: #894b00;
+  --color-medium-fg: #fef9c2;
+  --color-low-bg: #52525c;
+  --color-low-fg: #d4d4d8;
+
+  /* Risk dots */
+  --color-risk-dot-low: var(--neutral-500);
+  --color-risk-dot-medium: #b98fe0;
+  --color-risk-dot-high: #a855f7;
+  --color-risk-dot-critical: #d946ef;
+
+  /* Status */
+  --color-success-text: #7bf1a8;
+  --color-info-bg: #024a70;
+  --color-info-fg: #8ec5ff;
+  --color-warning-fg: #ffdf20;
+
+  /* Type */
+  --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --font-size-2xs: 12px;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 226px;
+  --topbar-height: 37px;
+}

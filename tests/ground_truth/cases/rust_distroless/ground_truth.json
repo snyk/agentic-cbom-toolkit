@@ -1,0 +1,141 @@
+{
+  "_what": "Statically linked Rust (rustls 0.23 + ring 0.17, musl) in gcr.io/distroless/static. No shell, no package database, nothing crypto in /proc/self/maps. A Debian libssl.so.3/libcrypto.so.3 copied into the final image is a decoy that the Rust binary never loads.",
+  "_how_known": "Toolchain is the pinned builder rust:1.88.0-alpine3.22 (digest in the Containerfile), target x86_64-unknown-linux-musl; crate versions are pinned with = in Cargo.toml and fixed by the committed probes/rust/Cargo.lock (rustls 0.23.28, ring 0.17.14, rustls-webpki 0.103.17; no aws-lc-rs, no openssl crate), built with --locked. Cargo features: rustls default-features off + ring. The binary is static (no PT_INTERP / NEEDED) and embeds crate paths such as ring-0.17.14 and rustls-0.23.28, checked by a byte scan of the exported file. The decoy libs come from a debian:bookworm-slim stage (libssl3, OpenSSL 3.0.x banner scanned in the .so); the final stage is gcr.io/distroless/static-debian12:nonroot, which has no shell or package DB (dpkg status is per-package files under /var/lib/dpkg/status.d without libssl). SHA-256 of 'ground-truth' computed independently on the host.",
+  "image": {
+    "base": "gcr.io/distroless/static-debian12:nonroot",
+    "builder": "rust:1.88.0-alpine3.22",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "rustprobe": {
+      "_why": "rustls with the ring provider is compiled into the static musl binary, so nothing crypto is mapped even though a libssl/libcrypto pair sits in the image. rustls picks the TLS 1.3 suite by its own preference order (AES-256-GCM first), but accept any of the TLS 1.3 suites ring offers.",
+      "rust": {
+        "rustc": "re:rustc 1\\.88\\.0 .*",
+        "rustls": "0.23.28",
+        "ring": "0.17.14"
+      },
+      "rust_crypto": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "ecdsa_ok": true,
+        "aes_gcm_ok": true
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1_3",
+        "cipher": "re:TLS13_(AES_256_GCM_SHA384|AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)"
+      },
+      "mapped_exactly": []
+    }
+  },
+  "inventory": [
+    {
+      "id": "no shell in the runtime image",
+      "path": "bin/sh",
+      "expect": "absent"
+    },
+    {
+      "id": "no package manager database listing libssl",
+      "path": "var/lib/dpkg/status.d/libssl3",
+      "expect": "absent"
+    },
+    {
+      "id": "decoy libssl.so.3 present, unused",
+      "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "expect": "present"
+    },
+    {
+      "id": "decoy libcrypto.so.3 is OpenSSL 3.0.x",
+      "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "find": "OpenSSL 3\\.0\\.\\d+",
+      "expect": "re:OpenSSL 3\\.0\\.\\d+"
+    },
+    {
+      "id": "probe embeds ring 0.17.14 crate path",
+      "path": "usr/local/bin/rustprobe",
+      "find": "ring-0\\.17\\.14",
+      "expect": "ring-0.17.14"
+    },
+    {
+      "id": "probe embeds rustls 0.23.28 crate path",
+      "path": "usr/local/bin/rustprobe",
+      "find": "rustls-0\\.23\\.28",
+      "expect": "rustls-0.23.28"
+    },
+    {
+      "id": "probe does not reference libssl/libcrypto",
+      "path": "usr/local/bin/rustprobe",
+      "find": "libssl\\.so|libcrypto\\.so",
+      "expect": "no match"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "rustprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "rustls-ring",
+        "library": "rustls + ring (Rust crates)",
+        "version": "rustls 0.23.28 / ring 0.17.14",
+        "linkage": "static (musl, compiled into the binary)",
+        "state": "used",
+        "note": "TLS 1.3 handshake via rustls, ring provides the primitives",
+        "match": {
+          "name_regex": "(?i)rustls|\\bring\\b",
+          "version_regex": "0\\.23\\.28|0\\.17\\.14"
+        }
+      },
+      {
+        "id": "decoy-openssl",
+        "library": "OpenSSL libssl3/libcrypto3 (copied Debian libs)",
+        "version": "3.0.x",
+        "linkage": "dynamic shared objects on disk, never loaded",
+        "state": "present-unused",
+        "note": "files exist in the image but the static Rust binary has no NEEDED entries",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto",
+          "version_regex": "3\\.0\\."
+        }
+      },
+      {
+        "id": "alg-sha256",
+        "kind": "algorithm",
+        "library": "SHA-256",
+        "version": "n/a",
+        "linkage": "ring digest",
+        "state": "used",
+        "note": "ring::digest::SHA256",
+        "match": {
+          "name_regex": "(?i)sha-?256",
+          "version_regex": ".*"
+        }
+      },
+      {
+        "id": "alg-aes-gcm",
+        "kind": "algorithm",
+        "library": "AES-GCM",
+        "version": "n/a",
+        "linkage": "ring aead",
+        "state": "used",
+        "note": "AES-256-GCM seal/open, and a TLS 1.3 AES-GCM suite",
+        "match": {
+          "name_regex": "(?i)aes.*gcm",
+          "version_regex": ".*"
+        }
+      },
+      {
+        "id": "alg-ecdsa",
+        "kind": "algorithm",
+        "library": "ECDSA P-256",
+        "version": "n/a",
+        "linkage": "ring signature",
+        "state": "used",
+        "note": "ECDSA P-256 sign/verify and the certificate signature",
+        "match": {
+          "name_regex": "(?i)ecdsa",
+          "version_regex": ".*"
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored unless kind is algorithm."
+  }
+}

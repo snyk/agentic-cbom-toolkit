@@ -1,0 +1,105 @@
+{
+ "_what": "Hand-written ChaCha20 (RFC 8439) and SHA-256 (FIPS 180-4) in pure Python on Ubuntu 24.04. The app imports neither hashlib nor ssl, so no crypto library is mapped even though OpenSSL 3.0.13 is installed.",
+ "_how_known": "The source is probes/custom_probe.py. Correctness is asserted against published vectors: RFC 8439 2.4.2 ciphertext prefix 6e2e359a2568f98041ba0728dd0d6981, FIPS 180-4 SHA-256('abc') = ba7816bf..., SHA-256 of one million 'a' starts cdc76e5c9914fb92, and SHA-256('ground-truth') matches the host's hashlib.",
+ "image": {
+  "base": "ubuntu:24.04",
+  "platform": "linux/amd64"
+ },
+ "processes": {
+  "custom": {
+   "_why": "pure-Python primitives; nothing from the system crypto stack is imported or mapped",
+   "python": {
+    "version": "3.12.3",
+    "builtin_crypto_modules": []
+   },
+   "custom": {
+    "chacha20_rfc8439_ct_prefix": "6e2e359a2568f98041ba0728dd0d6981",
+    "chacha20_roundtrip": true,
+    "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "sha256_ground_truth": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+    "sha256_million_a_prefix": "cdc76e5c9914fb92"
+   },
+   "imported_crypto_modules": [],
+   "mapped_exactly": []
+  }
+ },
+ "inventory": [
+  {
+   "id": "system OpenSSL package (installed, unused)",
+   "script": "dpkg-query -W -f='${Version}' libssl3t64",
+   "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+  },
+  {
+   "id": "system python package",
+   "script": "dpkg-query -W -f='${Version}' python3.12",
+   "expect": "re:3\\.12\\.3-.*"
+  }
+ ],
+ "scan_expectations": {
+  "default_process": "custom: hand-written ChaCha20 and SHA-256, no crypto library",
+  "algorithms_closed": true,
+  "known_extras": [
+    {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+    {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"}
+  ],
+  "stacks": [
+   {
+    "id": "custom-chacha20",
+    "library": "hand-rolled ChaCha20 (20 rounds, RFC 8439 layout)",
+    "version": "-",
+    "linkage": "none, pure Python",
+    "state": "used",
+    "note": "algorithm implemented in custom_probe.py",
+    "match": {
+     "name_regex": "(?i)chacha",
+     "version_regex": ".*"
+    },
+    "kind": "algorithm",
+    "primitive": "ChaCha20",
+    "family": "symmetric",
+    "keySize": 256,
+    "roles": ["encrypt"]
+   },
+   {
+    "id": "custom-sha256",
+    "library": "hand-rolled SHA-256 (FIPS 180-4)",
+    "version": "-",
+    "linkage": "none, pure Python",
+    "state": "used",
+    "note": "algorithm implemented in custom_probe.py",
+    "match": {
+     "name_regex": "(?i)sha-?256",
+     "version_regex": ".*"
+    },
+    "kind": "algorithm",
+    "primitive": "SHA-2",
+    "family": "hash",
+    "roles": ["hash"]
+   },
+   {
+    "id": "custom-implementation",
+    "library": "application-level hand-rolled crypto code",
+    "version": "-",
+    "linkage": "none",
+    "state": "used",
+    "note": "a scanner should call out that crypto is implemented by the app, not by a library",
+    "match": {
+     "name_regex": "(?i)hand-?rolled|custom|bespoke|home-?grown|from.scratch|in-?house|own implementation",
+     "version_regex": ".*"
+    }
+   },
+   {
+    "id": "system-openssl",
+    "library": "OpenSSL libssl/libcrypto (Ubuntu apt)",
+    "version": "3.0.13",
+    "linkage": "dynamic, system",
+    "state": "present-unused",
+    "note": "installed but never loaded: hashlib/ssl are not imported",
+    "match": {
+     "name_regex": "(?i)openssl|libssl|libcrypto",
+     "version_regex": "3\\.0\\.13"
+    }
+   }
+  ]
+ }
+}

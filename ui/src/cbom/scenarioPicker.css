@@ -1,0 +1,200 @@
+/* Scenario control on the right of the topbar. */
+.topbar {
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 12px;
+}
+
+.topbar-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scenario-picker {
+  /* Same reds as the impact paths in cbom.css, which scopes them to .cbom-graph. */
+  --cbom-scenario: #ff6467;
+  --cbom-scenario-text: #ff8a8c;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.scenario-simulate,
+.scenario-active-name,
+.scenario-active-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.scenario-simulate {
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-highlight);
+  color: var(--color-brand-dim);
+}
+
+.scenario-simulate:hover {
+  background: color-mix(in srgb, var(--color-highlight) 85%, white);
+}
+
+.scenario-active {
+  display: inline-flex;
+  border: 1px solid color-mix(in srgb, var(--cbom-scenario) 60%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--cbom-scenario) 12%, transparent);
+}
+
+.scenario-active-name {
+  max-width: 360px;
+  padding: 0 6px 0 8px;
+  background: transparent;
+  color: var(--cbom-scenario-text);
+}
+
+.scenario-active-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scenario-active-clear {
+  padding: 0 6px;
+  border-left-color: color-mix(in srgb, var(--cbom-scenario) 40%, transparent);
+  background: transparent;
+  color: var(--cbom-scenario-text);
+}
+
+.scenario-active-name:hover,
+.scenario-active-clear:hover {
+  background: color-mix(in srgb, var(--cbom-scenario) 14%, transparent);
+}
+
+.scenario-simulate:focus-visible,
+.scenario-active-name:focus-visible,
+.scenario-active-clear:focus-visible,
+.scenario-option:focus-visible,
+.scenario-popover-clear:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 1px;
+}
+
+.scenario-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 380px;
+  max-height: min(560px, calc(100vh - 80px));
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg, 10px);
+  background: var(--color-bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+
+.scenario-popover-title {
+  padding: 6px 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.scenario-group + .scenario-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+.scenario-group-label {
+  padding: 6px 8px 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+
+.scenario-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scenario-option:hover {
+  background: var(--color-bg-surface);
+}
+
+.scenario-option.active {
+  background: color-mix(in srgb, var(--cbom-scenario) 12%, transparent);
+}
+
+.scenario-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.scenario-option-name {
+  font-size: 13px;
+  color: var(--color-fg);
+}
+
+.scenario-option.active .scenario-option-name {
+  color: var(--cbom-scenario-text);
+}
+
+.scenario-option-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-fg-tertiary);
+}
+
+.scenario-option-check {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cbom-scenario-text);
+}
+
+.scenario-popover-clear {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: var(--color-fg-tertiary);
+  cursor: pointer;
+}
+
+.scenario-popover-clear:hover {
+  color: var(--color-fg);
+}

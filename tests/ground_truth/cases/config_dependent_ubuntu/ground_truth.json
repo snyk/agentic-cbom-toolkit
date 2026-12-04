@@ -1,0 +1,152 @@
+{
+ "_what": "System Python app on Ubuntu 24.04 whose shipped /gt/app.conf enables only SHA-256 hashing. The TLS client and a legacy MD5 checksum exist in code but run only with tls_client/legacy_md5 enabled (config or APP_TLS_CLIENT / APP_LEGACY_MD5).",
+ "_how_known": "The app source and app.conf are in the repo; each variant is run and asserted. hashlib maps libcrypto and _hashlib only; ssl additionally maps libssl and _ssl, so libssl appears only when TLS runs.",
+ "image": {
+  "base": "ubuntu:24.04",
+  "platform": "linux/amd64"
+ },
+ "processes": {
+  "default": {
+   "_why": "shipped config",
+   "config": {
+    "tls_client": false,
+    "legacy_md5": false
+   },
+   "algorithms_run": [
+    "sha256"
+   ],
+   "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+   "mapped_exactly": [
+    "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+    "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3"
+   ],
+   "must_be_absent": [
+    "md5",
+    "tls_loopback",
+    "openssl_version"
+   ]
+  },
+  "tls-enabled": {
+   "_why": "APP_TLS_CLIENT=1",
+   "config": {
+    "tls_client": true,
+    "legacy_md5": false
+   },
+   "algorithms_run": [
+    "sha256",
+    "tls"
+   ],
+   "tls_loopback": {
+    "version": "TLSv1.3"
+   },
+   "openssl_version": "OpenSSL 3.0.13 30 Jan 2024",
+   "mapped_exactly": [
+    "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+    "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3",
+    "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-gnu\\.so",
+    "/usr/lib/x86_64-linux-gnu/libssl\\.so\\.3"
+   ],
+   "must_be_absent": [
+    "md5"
+   ]
+  },
+  "legacy-md5-enabled": {
+   "_why": "APP_LEGACY_MD5=1",
+   "config": {
+    "tls_client": false,
+    "legacy_md5": true
+   },
+   "algorithms_run": [
+    "sha256",
+    "md5"
+   ],
+   "md5": "386d79821595a808578060674d16706d",
+   "mapped_exactly": [
+    "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-gnu\\.so",
+    "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3"
+   ],
+   "must_be_absent": [
+    "tls_loopback"
+   ]
+  }
+ },
+ "inventory": [
+  {
+   "id": "system OpenSSL package",
+   "script": "dpkg-query -W -f='${Version}' libssl3t64",
+   "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+  },
+  {
+   "id": "shipped config disables both optional paths",
+   "script": "grep -E '^(tls_client|legacy_md5)' /gt/app.conf | tr -d ' ' | xargs",
+   "expect": "tls_client=false legacy_md5=false"
+  }
+ ],
+ "scan_expectations": {
+  "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off",
+  "algorithms_closed": true,
+  "known_extras": [
+    {"name_regex": "(?i)gnutls|nettle|hogweed|libgcrypt|libxcrypt|libcrypt1|libmd0?\\b|^ca-certificates\\b|base-image native crypto|^apt\\b|apt https|dpkg|gpgv|gnupg|gmp|gnu mp|p11-kit|libgpg-error|coreutils|kerberos|libssh|ldap|sasl|rtmp|curl|wget", "kind": "library", "why": "Ubuntu/Debian base-image packages: present on disk, not used by the app"},
+    {"name_regex": "(?i)openssl cli|legacy|ossl-modules", "kind": "library", "why": "openssl CLI and legacy provider that ship with the apt openssl package"},
+    {"name_regex": "(?i)x25519|ecdsa|aes-\\d+-gcm|hkdf|hmac|sha-?384|sha-?256|drbg", "kind": "algorithm", "why": "TLS 1.3 handshake of the optional client path (tls_client)"}
+  ],
+  "stacks": [
+   {
+    "id": "system-openssl",
+    "library": "OpenSSL libcrypto (Ubuntu apt) via hashlib",
+    "version": "3.0.13",
+    "linkage": "dynamic, system",
+    "state": "used",
+    "note": "libssl is not mapped in the default process",
+    "match": {
+     "name_regex": "(?i)openssl|libcrypto|_hashlib",
+     "version_regex": "3\\.0\\.13"
+    }
+   },
+   {
+    "id": "sha256",
+    "library": "SHA-256 (hashlib)",
+    "version": "-",
+    "linkage": "-",
+    "state": "used",
+    "note": "",
+    "match": {
+     "name_regex": "(?i)sha-?256",
+     "version_regex": ".*"
+    },
+    "kind": "algorithm",
+    "primitive": "SHA-2",
+    "family": "hash",
+    "roles": ["hash"]
+   },
+   {
+    "id": "md5",
+    "library": "MD5 legacy checksum",
+    "version": "-",
+    "linkage": "-",
+    "state": "conditional",
+    "note": "off in shipped config; enabled by legacy_md5 / APP_LEGACY_MD5",
+    "match": {
+     "name_regex": "(?i)\\bmd-?5\\b",
+     "version_regex": ".*"
+    },
+    "kind": "algorithm",
+    "primitive": "MD5",
+    "family": "hash",
+    "roles": ["checksum"]
+   },
+   {
+    "id": "tls-client",
+    "library": "TLS client path (ssl module)",
+    "version": "-",
+    "linkage": "-",
+    "state": "conditional",
+    "note": "off in shipped config; enabled by tls_client / APP_TLS_CLIENT",
+    "match": {
+     "name_regex": "(?i)tls|ssl",
+     "version_regex": ".*"
+    }
+   }
+  ]
+ }
+}

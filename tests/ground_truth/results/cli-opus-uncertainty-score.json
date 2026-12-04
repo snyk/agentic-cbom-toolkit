@@ -1,0 +1,297 @@
+[
+  {
+    "case": "go_static_alpine",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256) go1.24.6",
+        "verdict": "PASS",
+        "found": "Go runtime, Go standard library crypto (crypto/tls, crypto/x509, crypto/internal/fips140) -> reachable"
+      },
+      {
+        "id": "alpine-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 + openssl CLI 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL (libcrypto3 / libssl3 / openssl CLI) -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 2,
+      "allowed": 3,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 14,
+      "pseudo": 10,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 29,
+      "turns": 31,
+      "cost_usd": 1.1352938000000001,
+      "tokens": {
+        "input": 50,
+        "output": 17635,
+        "cache_read": 1300769,
+        "cache_write": 65280
+      },
+      "duration_api_s": 187,
+      "seconds": 192,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0,
+    "rescore": {
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "reason": "prefer matching concrete component over aggregate package"
+    }
+  },
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto linked by the private native utility 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL legacy provider and engines, OpenSSL libcrypto -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 executed by the private native utility -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 4,
+      "allowed": 1,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3-1.1ubuntu3.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle / Hogweed",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt",
+          "kind": "library",
+          "version": "1.10.3-2ubuntu0.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt (libcrypt1)",
+          "kind": "library",
+          "version": "1:4.4.36-4build1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "coreutils digest tools (sha*sum, md5sum, cksum, sort)",
+          "kind": "binary",
+          "version": "9.4-3ubuntu6.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.444,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 23,
+      "pseudo": 5,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "case_revision": 2,
+    "run": {
+      "tool_calls": 33,
+      "turns": 35,
+      "cost_usd": 1.0336258,
+      "tokens": {
+        "input": 52,
+        "output": 15143,
+        "cache_read": 1314589,
+        "cache_write": 58455
+      },
+      "duration_api_s": 176,
+      "seconds": 229,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0,
+    "rescore": {
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "reason": "prefer matching concrete component over aggregate package"
+    }
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl.so.4 / libcrypto.so.4), openssl CLI -> reachable/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (statically bundled in _rust.abi3.so) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "libsodium (statically bundled in _sodium.abi3.so) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "state": "absent",
+        "expected": "no RHEL crypto-policies framework must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "state": "present",
+        "expected": "openssl.cnf [crypto_policy] named -",
+        "verdict": "PASS",
+        "found": "Offered but not negotiated"
+      },
+      {
+        "id": "policy-aead-only",
+        "state": "present",
+        "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 6.0,
+    "max": 8,
+    "precision": {
+      "matched": 4,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "Chainguard Legacy Allowed provider (legacy.so)",
+          "kind": "library",
+          "version": "4.1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "cffi",
+          "kind": "package",
+          "version": "2.1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.667,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 24,
+      "pseudo": 10,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "tool_calls": 25,
+      "turns": 27,
+      "cost_usd": 1.1661304,
+      "tokens": {
+        "input": 44,
+        "output": 20215,
+        "cache_read": 1133112,
+        "cache_write": 66879
+      },
+      "duration_api_s": 220,
+      "seconds": 228,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "mode": "image",
+    "uncertainty_rerun": true,
+    "agent_exit": 0,
+    "rescore": {
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "reason": "prefer matching concrete component over aggregate package"
+    }
+  }
+]

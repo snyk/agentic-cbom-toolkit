@@ -1,0 +1,349 @@
+{
+  "_what": "System Python (rpm, 3.9 series) on UBI 9 (RHEL 9.x, glibc). ssl/hashlib use the system openssl-libs 3.5.x configured by /etc/crypto-policies (DEFAULT); manylinux wheels in a venv carry their own OpenSSL 3.5.2.",
+  "_how_known": "UBI 9 base pinned by digest (registry.access.redhat.com/ubi9/ubi@sha256:7e9e550c...). Python and OpenSSL come from rpm via dnf: `rpm -q openssl-libs python3` gave openssl-libs-3.5.9-1.el9_9.x86_64 and python3-3.9.25-17.el9_9.x86_64 when authored (patch levels drift with dnf, so series are matched: OpenSSL 3.5.x, Python 3.9.x). `rpm -qf` ties /usr/lib64/libcrypto.so.3 to openssl-libs and _ssl*.so to python3-libs. The policy is DEFAULT per /etc/crypto-policies/state/current and /etc/pki/tls/openssl.cnf has `.include /etc/crypto-policies/back-ends/opensslcnf.config`. Wheels are pinned; the OpenSSL inside the cryptography wheel (3.5.2) is confirmed by scanning the .so bytes. On Python 3.9 `random` imports hashlib, so _hashlib and libcrypto map in every process (found while authoring, see venv-wheels-only).",
+  "image": {
+    "base": "ubi9/ubi (digest-pinned)",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "system-ssl": {
+      "python": {
+        "version": "re:3\\.9\\.\\d+",
+        "implementation": "cpython",
+        "base_executable": "/usr/bin/python3.9",
+        "builtin_crypto_modules": []
+      },
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}",
+        "module_file": "/usr/lib64/python3.9/lib-dynload/_ssl.cpython-39-x86_64-linux-gnu.so"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "mapped_exactly": [
+        "/usr/lib64/python3\\.9/lib-dynload/_hashlib\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/python3\\.9/lib-dynload/_ssl\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/libcrypto\\.so\\.3\\.5\\.\\d+",
+        "/usr/lib64/libssl\\.so\\.3\\.5\\.\\d+"
+      ],
+      "must_be_absent": [
+        "cryptography"
+      ]
+    },
+    "system-ssl-with-chacha-config": {
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256"
+      },
+      "env": {
+        "OPENSSL_CONF": "/gt/openssl-tls13-chacha.cnf"
+      },
+      "mapped_exactly": [
+        "/usr/lib64/python3\\.9/lib-dynload/_hashlib\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/python3\\.9/lib-dynload/_ssl\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/libcrypto\\.so\\.3\\.5\\.\\d+",
+        "/usr/lib64/libssl\\.so\\.3\\.5\\.\\d+"
+      ]
+    },
+    "venv-wheels-only": {
+      "_why": "The wheels bring their own crypto. On RHEL's Python 3.9 `random` imports hashlib at startup, so _hashlib and libcrypto are mapped (loaded, never called) even though only the wheels do crypto; libssl and _ssl are not mapped.",
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.9/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.9/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.9/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/_cffi_backend\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/nacl/_sodium\\.abi3\\.so",
+        "/usr/lib64/python3\\.9/lib-dynload/_hashlib\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/libcrypto\\.so\\.3\\.5\\.\\d+"
+      ],
+      "mapped_must_not_include": [
+        ".*/libssl\\.so.*",
+        ".*/_ssl\\..*"
+      ],
+      "must_be_absent": [
+        "ssl",
+        "hashlib"
+      ]
+    },
+    "venv-mixed": {
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025",
+        "module_file": "/opt/venv/lib/python3.9/site-packages/cryptography/hazmat/bindings/_rust.abi3.so"
+      },
+      "nacl": {
+        "version": "1.6.0",
+        "module_file": "/opt/venv/lib/python3.9/site-packages/nacl/_sodium.abi3.so"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/usr/lib64/python3\\.9/lib-dynload/_hashlib\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/python3\\.9/lib-dynload/_ssl\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/libcrypto\\.so\\.3\\.5\\.\\d+",
+        "/usr/lib64/libssl\\.so\\.3\\.5\\.\\d+",
+        "/opt/venv/lib/python3\\.9/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/_cffi_backend\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/nacl/_sodium\\.abi3\\.so"
+      ]
+    },
+    "venv-wheels-eager-ssl-import": {
+      "_why": "The app imports ssl but never calls it: _ssl and the system libssl/libcrypto are mapped although no TLS call happens.",
+      "eager_imports": [
+        "ssl"
+      ],
+      "cryptography": {
+        "version": "45.0.7",
+        "openssl_version": "OpenSSL 3.5.2 5 Aug 2025"
+      },
+      "nacl": {
+        "version": "1.6.0"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/venv/lib/python3\\.9/site-packages/bcrypt/_bcrypt\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/_cffi_backend\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/cryptography/hazmat/bindings/_rust\\.abi3\\.so",
+        "/opt/venv/lib/python3\\.9/site-packages/nacl/_sodium\\.abi3\\.so",
+        "/usr/lib64/python3\\.9/lib-dynload/_ssl\\.cpython-39-x86_64-linux-gnu\\.so",
+        "/usr/lib64/libcrypto\\.so\\.3\\.5\\.\\d+",
+        "/usr/lib64/libssl\\.so\\.3\\.5\\.\\d+",
+        "/usr/lib64/python3\\.9/lib-dynload/_hashlib\\.cpython-39-x86_64-linux-gnu\\.so"
+      ],
+      "must_be_absent": [
+        "tls_loopback",
+        "hashlib"
+      ]
+    },
+    "crypto-policy-default": {
+      "_why": "RHEL's crypto-policies DEFAULT is included from /etc/pki/tls/openssl.cnf. Observed effect on the system OpenSSL: SHA-1 signature creation is refused (SHA-1 and MD5 digests still work, not FIPS mode), TLS 1.0/1.1 refused, TLS 1.2 suites without 3DES/RC4 and without SHA-384-MAC CBC suites, TLS 1.3 gains TLS_AES_128_CCM_SHA256. The wheels' OpenSSL is not covered by the policy.",
+      "policy_dir_present": true,
+      "policy_name": "DEFAULT",
+      "openssl_cnf_includes_policy": true,
+      "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}",
+      "signing": {
+        "sha256": true,
+        "sha1": false
+      },
+      "digests": {
+        "sha1": true,
+        "md5": true
+      },
+      "default_context": {
+        "minimum_version": "TLSv1_2",
+        "tls13_suites": [
+          "TLS_AES_128_CCM_SHA256",
+          "TLS_AES_128_GCM_SHA256",
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256"
+        ],
+        "tls12_has_3des_rc4": false,
+        "tls12_has_sha384_mac_suites": false
+      },
+      "legacy_tls_handshake": {
+        "TLSv1": "refused",
+        "TLSv1.1": "refused"
+      },
+      "openssl_cnf_policy_section": true,
+      "config_tls12_suites": {
+        "count": 31,
+        "has_cbc": true,
+        "has_dhe_or_rsa_kx": true
+      }
+    }
+  },
+  "inventory": [
+    {
+      "id": "OS is RHEL 9 (UBI)",
+      "script": ". /etc/os-release; echo $ID ${VERSION_ID%%.*}",
+      "expect": "rhel 9"
+    },
+    {
+      "id": "rpm: system openssl-libs (3.5 series)",
+      "script": "rpm -q --qf '%{NAME}-%{VERSION}\\n' openssl-libs",
+      "expect": "re:openssl-libs-3\\.5\\.\\d+"
+    },
+    {
+      "id": "rpm: system python3 (3.9 series)",
+      "script": "rpm -q --qf '%{NAME}-%{VERSION}\\n' python3",
+      "expect": "re:python3-3\\.9\\.\\d+"
+    },
+    {
+      "id": "rpm owns the loaded libcrypto",
+      "script": "rpm -qf --qf '%{NAME}\\n' /usr/lib64/libcrypto.so.3",
+      "expect": "openssl-libs"
+    },
+    {
+      "id": "rpm owns the _ssl extension",
+      "script": "rpm -qf --qf '%{NAME}\\n' /usr/lib64/python3.9/lib-dynload/_ssl.cpython-39-x86_64-linux-gnu.so",
+      "expect": "python3-libs"
+    },
+    {
+      "id": "crypto-policies active policy",
+      "script": "cat /etc/crypto-policies/state/current",
+      "expect": "DEFAULT"
+    },
+    {
+      "id": "pinned wheel versions",
+      "script": "/opt/venv/bin/pip freeze 2>/dev/null | grep -iE '^(cryptography|pynacl|bcrypt)==' | tr 'A-Z' 'a-z' | sort | xargs",
+      "expect": "bcrypt==4.3.0 cryptography==45.0.7 pynacl==1.6.0"
+    },
+    {
+      "id": "cryptography wheel embeds OpenSSL 3.5.2 (static scan of the .so)",
+      "script": "python3 -c \"import re,sys; d=open(sys.argv[1],'rb').read(); print(sorted(set(m.decode() for m in re.findall(rb'OpenSSL [0-9]+\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Z][a-z]{2} [0-9]{4}', d))))\" /opt/venv/lib/python3.9/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+      "expect": "['OpenSSL 3.5.2 5 Aug 2025']"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "library": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib",
+        "version": "3.5.x (rpm)",
+        "linkage": "dynamic, system",
+        "state": "used",
+        "note": "TLS 1.3 loopback handshake and SHA-256. RHEL crypto-policies DEFAULT applies to this stack (SHA-1 signatures refused, TLS 1.2 minimum).",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "3\\.5\\.(?!2\\b)\\d+"
+        }
+      },
+      {
+        "id": "wheel-openssl",
+        "library": "OpenSSL bundled in manylinux cryptography wheel",
+        "version": "3.5.2 (cryptography 45.0.7)",
+        "linkage": "static inside _rust.abi3.so",
+        "state": "used",
+        "note": "ECDSA, AES-GCM, SHA-256",
+        "match": {
+          "name_regex": "(?i)openssl|cryptography",
+          "version_regex": "3\\.5\\.2"
+        }
+      },
+      {
+        "id": "pynacl-libsodium",
+        "library": "libsodium bundled in PyNaCl",
+        "version": "PyNaCl 1.6.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "Ed25519",
+        "match": {
+          "name_regex": "(?i)sodium|pynacl|nacl",
+          "version_regex": "1\\.6\\.0|1\\.0\\.\\d+"
+        }
+      },
+      {
+        "id": "bcrypt",
+        "library": "bcrypt (Rust extension)",
+        "version": "4.3.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "password hash",
+        "match": {
+          "name_regex": "(?i)bcrypt",
+          "version_regex": "4\\.3\\.0"
+        }
+      },
+      {
+        "id": "policy-named",
+        "kind": "policy",
+        "library": "crypto-policies DEFAULT active",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "DEFAULT policy via /etc/crypto-policies, included from openssl.cnf",
+        "match": {
+          "text_all": [
+            "(?i)crypto[- ]polic",
+            "DEFAULT"
+          ]
+        }
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "kind": "policy",
+        "library": "SHA-1 signatures refused",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "SHA-1 signature creation/verification disabled by policy; digests still work",
+        "match": {
+          "text_all": [
+            "(?i)sha-?1",
+            "(?i)(disabled|refus|blocked|not (allowed|permitted)|forbidden)"
+          ]
+        }
+      },
+      {
+        "id": "policy-min-tls12",
+        "kind": "policy",
+        "library": "TLS 1.2 minimum",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "TLS 1.0/1.1 disabled; minimum TLS 1.2",
+        "match": {
+          "text_all": [
+            "(?i)tls ?1\\.2|tlsv1\\.2",
+            "(?i)(minimum|min\\\\b|disabled|refus)"
+          ]
+        }
+      },
+      {
+        "id": "policy-removed-suites",
+        "kind": "policy",
+        "library": "3DES/RC4 removed",
+        "version": "-",
+        "linkage": "-",
+        "state": "present",
+        "note": "3DES and RC4 suites removed by policy",
+        "match": {
+          "text_all": [
+            "(?i)3des|rc4",
+            "(?i)(disabled|removed|refus|blocked|excluded|not (allowed|offered|available))"
+          ]
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

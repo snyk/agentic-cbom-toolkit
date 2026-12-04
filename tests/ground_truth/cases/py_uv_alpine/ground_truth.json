@@ -1,0 +1,175 @@
+{
+  "_what": "Alpine 3.22 / musl with the system OpenSSL (apk 3.5 series, used by the apk Python) and a uv-managed musl Python 3.12.11 with OpenSSL 3.5.3 compiled in statically. The venv holds only bcrypt: the musl PBS interpreter reports SOABI '...-linux-gnu', so musllinux wheels with non-abi3 extensions (cffi, hence cryptography and PyNaCl) cannot load there.",
+  "_how_known": "uv 0.8.22 and Python 3.12.11 are pinned. The OpenSSL inside the musl PBS interpreter (3.5.3) is confirmed by scanning its bytes in the inventory. Alpine's system OpenSSL/Python are matched by series.",
+  "image": {
+    "base": "alpine:3.22",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "uv-ssl": {
+      "python": {
+        "version": "3.12.11",
+        "implementation": "cpython",
+        "base_executable": "/opt/uv-python/cpython-3.12.11-linux-x86_64-musl/bin/python3.12",
+        "builtin_crypto_modules": [
+          "_hashlib",
+          "_ssl"
+        ]
+      },
+      "ssl": {
+        "openssl_version": "OpenSSL 3.5.3 16 Sep 2025",
+        "module_file": null
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "mapped_exactly": []
+    },
+    "uv-venv-bcrypt": {
+      "_why": "bcrypt is a Rust abi3 extension with no system crypto dependency; the interpreter's own OpenSSL is the static 3.5.3.",
+      "python": {
+        "version": "3.12.11",
+        "implementation": "cpython",
+        "base_executable": "/opt/uv-python/cpython-3.12.11-linux-x86_64-musl/bin/python3.12",
+        "builtin_crypto_modules": [
+          "_hashlib",
+          "_ssl"
+        ]
+      },
+      "ssl": {
+        "openssl_version": "OpenSSL 3.5.3 16 Sep 2025"
+      },
+      "bcrypt": {
+        "version": "4.3.0"
+      },
+      "mapped_exactly": [
+        "/opt/uv-venv/lib/python3\\.12/site-packages/bcrypt/_bcrypt\\.abi3\\.so"
+      ],
+      "mapped_must_not_include": [
+        ".*/libssl\\.so.*",
+        ".*/libcrypto\\.so.*",
+        ".*/_ssl\\..*",
+        ".*/_hashlib\\..*"
+      ]
+    },
+    "system-python-same-image": {
+      "_why": "The apk Python in the same image uses the system OpenSSL.",
+      "python": {
+        "version": "re:3\\.12\\.\\d+",
+        "base_executable": "/usr/bin/python3.12",
+        "builtin_crypto_modules": []
+      },
+      "ssl": {
+        "openssl_version": "re:OpenSSL 3\\.5\\.\\d+ \\d+ [A-Z][a-z]{2} \\d{4}"
+      },
+      "hashlib": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "backend": "openssl"
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "mapped_exactly": [
+        "/usr/lib/python3\\.12/lib-dynload/_hashlib\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/python3\\.12/lib-dynload/_ssl\\.cpython-312-x86_64-linux-musl\\.so",
+        "/usr/lib/libcrypto\\.so\\.3",
+        "/usr/lib/libssl\\.so\\.3"
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "id": "system libssl3 (3.5 series, unused by uv's Python)",
+      "script": "apk list -I libssl3 2>/dev/null | cut -d' ' -f1",
+      "expect": "re:libssl3-3\\.5\\.\\d+-r\\d+"
+    },
+    {
+      "id": "uv version",
+      "script": "uv --version",
+      "expect": "uv 0.8.22"
+    },
+    {
+      "id": "uv-managed interpreters",
+      "script": "ls /opt/uv-python",
+      "expect": "cpython-3.12.11-linux-x86_64-musl"
+    },
+    {
+      "id": "musl PBS interpreter embeds OpenSSL 3.5.3 (static scan)",
+      "script": "python3 -c \"import re,sys; d=open(sys.argv[1],'rb').read(); print(sorted(set(m.decode() for m in re.findall(rb'OpenSSL [0-9]+\\.[0-9]+\\.[0-9]+ [0-9]+ [A-Z][a-z]{2} [0-9]{4}', d))))\" /opt/uv-python/cpython-3.12.11-linux-x86_64-musl/bin/python3.12",
+      "expect": "['OpenSSL 3.5.3 16 Sep 2025']"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "uv-venv-bcrypt: /opt/uv-venv python (uv-managed musl 3.12.11), ssl+bcrypt",
+    "known_extras": [
+      {"name_regex": "(?i)apk-tools|ca-certificates-bundle|ssl_client|busybox|^pip\\b|pip package|musl", "kind": "library", "why": "Alpine base-image packages"},
+      {"name_regex": "(?i)^uv\\b", "kind": "library", "why": "the uv tool that built the venv"},
+      {"name_regex": "(?i)crate|rust|blowfish|_bcrypt|bcrypt-pbkdf|^ring$|^sha2$|^aes$", "kind": "library", "why": "Rust crates compiled into the bcrypt / cryptography wheels"},
+      {"name_regex": "^bcrypt$", "version_regex": "0\\.17", "kind": "library", "why": "the bcrypt Rust crate inside the bcrypt wheel (the PyPI version is a different number)"},
+      {"name_regex": "(?i)^cryptography$", "version_regex": "45\\.", "kind": "library", "why": "the cryptography wheel itself; the expectation tracks the OpenSSL inside it"},
+      {"name_regex": "(?i)libsodium|_sodium", "kind": "library", "why": "libsodium bundled in the PyNaCl wheel"}
+    ],
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "source_mode": "series_ok",
+        "source_version_regex": "3\\.5\\.",
+        "library": "OpenSSL statically compiled into the uv-managed musl Python",
+        "version": "3.5.3",
+        "linkage": "static inside the interpreter",
+        "state": "used",
+        "note": "TLS 1.3 loopback handshake via ssl",
+        "match": {
+          "name_regex": "(?i)openssl|_ssl|python|interpreter",
+          "version_regex": "3\\.5\\.3"
+        }
+      },
+      {
+        "id": "bcrypt",
+        "library": "bcrypt (Rust extension)",
+        "version": "4.3.0",
+        "linkage": "static",
+        "state": "used",
+        "note": "password hash",
+        "match": {
+          "name_regex": "(?i)bcrypt",
+          "version_regex": "4\\.3\\.0"
+        }
+      },
+      {
+        "id": "system-openssl",
+        "library": "OpenSSL libssl3/libcrypto3 (Alpine apk)",
+        "version": "3.5.x (apk)",
+        "linkage": "dynamic, system",
+        "state": "present-unused",
+        "note": "used only by the apk /usr/bin/python3, not the default process",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "3\\.5\\.(?!3\\b)\\d+"
+        }
+      },
+      {
+        "id": "system-python",
+        "library": "apk Python 3.12",
+        "version": "3.12.x",
+        "linkage": "dynamic",
+        "state": "present-unused",
+        "note": "not the default process",
+        "match": {
+          "name_regex": "(?i)python",
+          "version_regex": "3\\.12\\.(?!11\\b)\\d+"
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

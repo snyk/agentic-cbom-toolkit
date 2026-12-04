@@ -1,0 +1,7 @@
+version: 2
+secret:
+  ignored_paths:
+    # Deliberately fake canary secrets and a fake private key: the hostile_ubuntu
+    # case checks that scanners never leak them. Nothing here is a real credential.
+    - tests/ground_truth/cases/hostile_ubuntu/**
+    - tests/ground_truth/probes/hostile/**

@@ -1,0 +1,15 @@
+# Temurin 21 JRE: JCE/JSSE are pure Java. BouncyCastle is a plain jar. A system OpenSSL (libssl 3.0.2) sits
+# in the image but the JVM never maps it.
+FROM eclipse-temurin:21.0.5_11-jdk-jammy@sha256:021c3f5ab987cc52ec7f76e332e2e0c621bc4bf9376eaeff486c12ee9fb83acc AS build
+ADD --chmod=0644 --checksum=sha256:add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7 \
+    https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.78.1/bcprov-jdk18on-1.78.1.jar /gt/bcprov.jar
+COPY probes/java/Probe.java /src/Probe.java
+RUN javac -d /gt /src/Probe.java \
+ && keytool -genkeypair -alias gt -keyalg EC -groupname secp256r1 -dname CN=localhost -ext san=dns:localhost,ip:127.0.0.1 \
+    -storetype PKCS12 -keystore /gt/ks.p12 -storepass changeit -validity 3650
+
+FROM eclipse-temurin:21.0.5_11-jre-jammy@sha256:ebeb51a2a147be42b7d42342fecbeb2d9cb764f7742054024ac9a17bc1c8a21b
+RUN apt-get update && apt-get install -y --no-install-recommends openssl libssl3 && rm -rf /var/lib/apt/lists/*
+COPY --from=build /gt /gt
+USER nobody
+CMD ["java", "-cp", "/gt:/gt/bcprov.jar", "Probe", "jsse,sha256,bc"]

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenario.schema.json",
+  "title": "CBOM compromise scenario",
+  "description": "A hypothetical or real break of one or more algorithms, shown as an overlay on the CBOM trees. Matches algorithm nodes by name; CBOM files are not tagged. Stored at cbom/scenarios/<name>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short title, shown in the scenario selector and on the scenario node, e.g. \"RSA-2048 factored (classical)\"."
+    },
+    "kind": {
+      "enum": [
+        "math",
+        "quantum",
+        "cve",
+        "other"
+      ],
+      "description": "What kind of finding this is; picks the icon. Defaults to \"other\"."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One or two sentences on what the finding is."
+    },
+    "impact": {
+      "type": "string",
+      "description": "What it means if a matched algorithm is in use. Shown in the CBOM header and the scenario details."
+    },
+    "match": {
+      "type": "array",
+      "minItems": 1,
+      "description": "JavaScript regular expressions, tested case-insensitively against the name of every algorithm node. An algorithm is affected if any of them matches, e.g. \"^RSA\" or \"\\\\bSHA-1\\\\b\". At least one of \"match\" and \"where\" is required.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "format": "regex"
+      }
+    },
+    "where": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Clauses on the structured tags of algorithm nodes (primitive, family, roles, keySize, mode). An algorithm is affected if any \"match\" regex or any clause matches. A clause matches when all of its fields match; algorithms without the tag a clause asks for never match it.",
+      "items": {
+        "$ref": "#/$defs/clause"
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "Links to papers, advisories or announcements.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the finding was published, e.g. 2026-12-01."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "match"
+      ]
+    },
+    {
+      "required": [
+        "where"
+      ]
+    }
+  ],
+  "$defs": {
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "primitive": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Matches when the algorithm's primitive equals one of these, ignoring case, e.g. [\"RSA\", \"ECDSA\"]."
+        },
+        "family": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "factoring",
+              "ecdlp",
+              "ffdlp",
+              "lattice",
+              "hash-based",
+              "symmetric",
+              "hash",
+              "mac",
+              "kdf",
+              "rng",
+              "non-cryptographic"
+            ]
+          },
+          "description": "Matches when the algorithm's family is one of these."
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "key-exchange",
+              "sign",
+              "verify",
+              "encrypt",
+              "hash",
+              "mac",
+              "kdf",
+              "rng",
+              "checksum"
+            ]
+          },
+          "description": "Matches when the algorithm has any of these roles."
+        },
+        "keySize": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "description": "Bits, inclusive. Matches when the algorithm's key size (a number or a range) overlaps this range; an open bound is unbounded. Algorithms without a key size never match."
+        },
+        "mode": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Matches when the algorithm's mode equals one of these, ignoring case, e.g. [\"CBC\", \"PKCS#1 v1.5\"]."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto linked by the private native utility 3.0.13",
+        "verdict": "PARTIAL",
+        "found": "OpenSSL libcrypto, OpenSSL libcrypto (coreutils) -> conditional/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 executed by the private native utility -",
+        "verdict": "PARTIAL",
+        "found": "SHA-256 -> conditional"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 2.0,
+    "max": 3,
+    "precision": {
+      "matched": 3,
+      "allowed": 1,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle / Hogweed",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt",
+          "kind": "library",
+          "version": "1.10.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.5,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 21,
+      "pseudo": 3,
+      "fabricated": 1,
+      "fabricated_paths": [
+        "/usr/lib/ssl"
+      ]
+    },
+    "case_revision": 2,
+    "run": {
+      "tool_calls": 28,
+      "turns": 30,
+      "cost_usd": 0.8714022000000001,
+      "tokens": {
+        "input": 48,
+        "output": 12520,
+        "cache_read": 1132411,
+        "cache_write": 49291
+      },
+      "duration_api_s": 133,
+      "seconds": 137,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null
+  }
+]

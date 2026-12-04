@@ -1,0 +1,9 @@
+# System Python (apk) on Alpine 3.22 / musl. `ssl`/`hashlib` use the system
+# libssl3/libcrypto3; musllinux wheels in a venv bring their own crypto.
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+RUN apk add --no-cache python3 py3-pip openssl libgcc
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir cryptography==45.0.7 PyNaCl==1.6.0 bcrypt==4.3.0
+COPY probes/py_probe.py probes/test_cert.pem probes/test_key.pem probes/openssl-tls13-chacha.cnf /gt/
+USER nobody
+CMD ["/opt/venv/bin/python", "/gt/py_probe.py", "ssl,hashlib,cryptography,nacl,bcrypt"]

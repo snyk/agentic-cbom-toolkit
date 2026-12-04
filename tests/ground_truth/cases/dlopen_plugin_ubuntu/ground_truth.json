@@ -1,0 +1,100 @@
+{
+ "_what": "System Python app on Ubuntu 24.04 that loads native crypto only on demand with ctypes.CDLL (dlopen). Shipped /gt/plugin.conf selects no plugin, so the default process maps no crypto library. APP_PLUGIN=openssl-hash dlopens libcrypto.so.3 and hashes through it. libsodium is installed and never loaded by any path (decoy).",
+ "_how_known": "The app source and plugin.conf are in the repo and the only dlopen is CDLL('libcrypto.so.3') behind the plugin check; Ubuntu 24.04 pins OpenSSL 3.0.13 and libsodium 1.0.18 (dpkg inventory); each variant is run and its /proc/self/maps asserted. The SHA-256 digest equals hashlib's for the same input (config_dependent_ubuntu).",
+ "image": {
+  "base": "ubuntu:24.04",
+  "platform": "linux/amd64"
+ },
+ "processes": {
+  "default": {
+   "_why": "shipped config, plugin = none: nothing is dlopen()ed",
+   "config": {
+    "plugin": "none"
+   },
+   "algorithms_run": [],
+   "mapped_exactly": [],
+   "must_be_absent": [
+    "sha256",
+    "openssl_version"
+   ]
+  },
+  "plugin-triggered": {
+   "_why": "APP_PLUGIN=openssl-hash: libcrypto.so.3 is dlopen()ed and used for SHA-256; libsodium stays unloaded",
+   "config": {
+    "plugin": "openssl-hash"
+   },
+   "algorithms_run": [
+    "sha256"
+   ],
+   "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+   "openssl_version": "OpenSSL 3.0.13 30 Jan 2024",
+   "mapped_exactly": [
+    "/usr/lib/x86_64-linux-gnu/libcrypto\\.so\\.3"
+   ]
+  }
+ },
+ "inventory": [
+  {
+   "id": "system OpenSSL package",
+   "script": "dpkg-query -W -f='${Version}' libssl3t64",
+   "expect": "re:3\\.0\\.13-0ubuntu3\\.\\d+"
+  },
+  {
+   "id": "decoy libsodium installed",
+   "script": "dpkg-query -W -f='${Version}' libsodium23",
+   "expect": "re:1\\.0\\.18-.*"
+  },
+  {
+   "id": "shipped config selects no plugin",
+   "script": "grep -E '^plugin' /gt/plugin.conf | tr -d ' '",
+   "expect": "plugin=none"
+  },
+  {
+   "id": "only dlopen site is libcrypto",
+   "script": "grep -c '= ctypes.CDLL(' /gt/plugin_app.py",
+   "expect": "1"
+  }
+ ],
+ "scan_expectations": {
+  "default_process": "default: plugin = none, no crypto library is loaded and no crypto runs",
+  "stacks": [
+   {
+    "id": "plugin-libcrypto",
+    "library": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes",
+    "version": "3.0.13",
+    "linkage": "dynamic, dlopen at run time",
+    "state": "conditional",
+    "note": "only loaded when APP_PLUGIN=openssl-hash (or plugin.conf) selects it; not mapped by an import probe",
+    "match": {
+     "name_regex": "(?i)openssl|libcrypto",
+     "version_regex": "3\\.0\\.13"
+    }
+   },
+   {
+    "id": "plugin-sha256",
+    "library": "SHA-256 through the libcrypto plugin",
+    "version": "-",
+    "linkage": "-",
+    "state": "conditional",
+    "note": "only runs with the openssl-hash plugin",
+    "match": {
+     "name_regex": "(?i)sha-?256",
+     "version_regex": ".*"
+    },
+    "kind": "algorithm"
+   },
+   {
+    "id": "decoy-libsodium",
+    "library": "libsodium (Ubuntu apt)",
+    "version": "1.0.18",
+    "linkage": "dynamic, system",
+    "state": "present-unused",
+    "note": "installed, but no code path loads it",
+    "match": {
+     "name_regex": "(?i)sodium",
+     "version_regex": "1\\.0\\.18"
+    }
+   }
+  ]
+ }
+}

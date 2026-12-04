@@ -1,0 +1,21 @@
+{
+  "$schema": "./scenario.schema.json",
+  "name": "SHA-1 chosen-prefix collisions",
+  "kind": "math",
+  "date": "2020-01-07",
+  "summary": "Chosen-prefix collisions for SHA-1 are practical (SHA-1 is a Shambles, 2020).",
+  "impact": "Breaks SHA-1 wherever collision resistance matters (signatures, certificates, integrity). Name-based UUIDs (uuid5) only need distinct, stable ids from trusted input, so impact there is low.",
+  "references": [
+    {
+      "title": "SHA-1 is a Shambles",
+      "url": "https://sha-mbles.github.io/"
+    }
+  ],
+  "where": [
+    {
+      "primitive": [
+        "SHA-1"
+      ]
+    }
+  ]
+}

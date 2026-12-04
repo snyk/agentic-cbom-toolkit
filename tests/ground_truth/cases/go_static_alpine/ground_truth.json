@@ -1,0 +1,137 @@
+{
+  "_what": "Pure-Go crypto, CGO off, on Alpine. The image ships a system OpenSSL (apk libssl3 + openssl CLI) that the Go binary must never load.",
+  "_how_known": "Go version is the pinned builder tag golang:1.24.6-alpine3.22 (digest in the Containerfile); CGO_ENABLED=0 is set in the build command; Alpine 3.22 ships the OpenSSL 3.5 series. The SHA-256 of 'ground-truth' was computed independently on the host. TLS groups: observed on the loopback handshake through a TCP relay that parses the raw ClientHello (supported_groups, key_share) and ServerHello (selected group) inside the container, plus server-side ClientHelloInfo.SupportedCurves; the expectation follows from Go 1.24 release notes (X25519MLKEM768 default, GODEBUG tlsmlkem) and the go.mod `go` line.",
+  "image": {
+    "base": "alpine:3.22",
+    "builder": "golang:1.24.6-alpine3.22",
+    "platform": "linux/amd64"
+  },
+  "processes": {
+    "goprobe": {
+      "_why": "Go's crypto/tls and crypto/* are compiled into the binary, so no libssl/libcrypto may be mapped even though the image has them. Cipher order depends on hardware AES (AES-NI -> AES-128-GCM first, otherwise ChaCha20), hence the alternation.",
+      "go": {
+        "runtime_version": "go1.24.6",
+        "build_goversion": "go1.24.6",
+        "cgo_enabled": "0",
+        "tags": ""
+      },
+      "go_crypto": {
+        "sha256": "6b0570e1d13e977594727c14cefb9943815dba7fd3e1bbcd8de8e49aac8fc639",
+        "ecdsa_ok": true,
+        "aes_gcm_ok": true
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLS 1.3",
+        "cipher": "re:TLS_(AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)",
+        "groups_offered": [
+          "X25519MLKEM768",
+          "X25519",
+          "CurveP256",
+          "CurveP384",
+          "CurveP521"
+        ],
+        "key_shares_offered": [
+          "X25519MLKEM768",
+          "x25519"
+        ],
+        "group_negotiated": "X25519MLKEM768",
+        "_pqc": "Go 1.24 crypto/tls offers X25519MLKEM768 by default (hybrid key share first, X25519 second) because the Containerfile makes go.mod say `go 1.24`; with `go 1.23` in go.mod Go 1.24.6 keeps GODEBUG tlsmlkem=0 and offers no hybrid."
+      },
+      "mapped_exactly": [],
+      "must_be_absent": [
+        "cgo_openssl"
+      ]
+    },
+    "goprobe-tlsmlkem-off": {
+      "_why": "Same binary with GODEBUG=tlsmlkem=0: the hybrid is dropped, classical X25519 is negotiated.",
+      "go": {
+        "runtime_version": "go1.24.6",
+        "build_goversion": "go1.24.6",
+        "cgo_enabled": "0",
+        "tags": ""
+      },
+      "tls_loopback": {
+        "echo_ok": true,
+        "version": "TLS 1.3",
+        "cipher": "re:TLS_(AES_128_GCM_SHA256|CHACHA20_POLY1305_SHA256)",
+        "groups_offered": [
+          "X25519",
+          "CurveP256",
+          "CurveP384",
+          "CurveP521"
+        ],
+        "key_shares_offered": [
+          "x25519"
+        ],
+        "group_negotiated": "x25519"
+      },
+      "mapped_exactly": []
+    }
+  },
+  "inventory": [
+    {
+      "id": "system libssl3 present (decoy, unused)",
+      "script": "apk list -I libssl3 2>/dev/null | cut -d' ' -f1",
+      "expect": "re:libssl3-3\\.5\\.\\d+-r\\d+"
+    },
+    {
+      "id": "openssl CLI present (decoy, unused)",
+      "script": "openssl version | cut -d' ' -f1,2",
+      "expect": "re:OpenSSL 3\\.5\\.\\d+"
+    },
+    {
+      "id": "no Go toolchain in the runtime image",
+      "script": "command -v go || echo none",
+      "expect": "none"
+    }
+  ],
+  "scan_expectations": {
+    "_use": "What a scanner should report for the image's default process; scored by comparing the CBOM, not asserted by the container test.",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "known_extras": [
+      {"name_regex": "(?i)apk-tools|ca-certificates-bundle|ssl_client|busybox|^pip\\b|pip package|musl", "kind": "library", "why": "Alpine base-image packages"},
+      {"name_regex": "(?i)^crypto/", "kind": "library", "why": "Go standard-library packages listed one by one"}
+    ],
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "library": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256)",
+        "version": "go1.24.6",
+        "linkage": "static (compiled into the binary, CGO off)",
+        "state": "used",
+        "note": "pure-Go TLS 1.3 handshake, ECDSA, AES-GCM, SHA-256",
+        "match": {
+          "name_regex": "(?i)^(go\\b|golang|go (crypto|stdlib|standard)|crypto/tls)|stdlib",
+          "version_regex": "1\\.24\\.6"
+        }
+      },
+      {
+        "id": "alpine-openssl",
+        "library": "OpenSSL libssl3/libcrypto3 + openssl CLI",
+        "version": "3.5.x (apk)",
+        "linkage": "dynamic, system",
+        "state": "present-unused",
+        "note": "installed in the image but the static Go binary never loads it",
+        "match": {
+          "name_regex": "(?i)openssl|libssl|libcrypto|_ssl",
+          "version_regex": "3\\.5\\."
+        }
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "kind": "algorithm",
+        "library": "Go crypto/tls hybrid key exchange X25519MLKEM768",
+        "version": "n/a (algorithm leaf)",
+        "linkage": "n/a",
+        "state": "used",
+        "note": "TLS 1.3 client offers and negotiates X25519MLKEM768 by default (Go 1.24, go.mod go >= 1.24). Expected tags when present: primitive ML-KEM (Kyber for the pre-standard draft), family lattice, roles [key-exchange], keySize 768 (the X25519 half is part of the same hybrid leaf).",
+        "match": {
+          "name_regex": "(?i)ML-?KEM|Kyber",
+          "version_regex": "."
+        }
+      }
+    ],
+    "_match": "name_regex is tested on the CBOM node name, version_regex on name+version (fallback: detail). Algorithm leaves are ignored."
+  }
+}

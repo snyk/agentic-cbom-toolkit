@@ -1,0 +1,1545 @@
+[
+  {
+    "case": "config_dependent_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, OpenSSL legacy provider -> conditional/reachable/unreachable"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 with SHA-256, SHA-256 -> conditional/reachable",
+        "tags": {
+          "ok": true,
+          "mismatch": []
+        }
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional",
+        "tags": {
+          "ok": true,
+          "mismatch": []
+        }
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "APT HTTPS / GnuTLS, OpenSSL CLI -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 4,
+    "max": 4,
+    "precision": {
+      "matched": 8,
+      "allowed": 12,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 53,
+      "pseudo": 16,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-config_dependent_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "d5428a07b335890730dcc173c4fd390cc3f680621ee75aebccd88b5db21ea622",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "custom_crypto_ubuntu",
+    "default_process": "custom: hand-written ChaCha20 and SHA-256, no crypto library",
+    "stacks": [
+      {
+        "id": "custom-chacha20",
+        "state": "used",
+        "expected": "hand-rolled ChaCha20 (20 rounds, RFC 8439 layout) -",
+        "verdict": "PASS",
+        "found": "ChaCha20 -> reachable",
+        "tags": {
+          "ok": true,
+          "mismatch": []
+        }
+      },
+      {
+        "id": "custom-sha256",
+        "state": "used",
+        "expected": "hand-rolled SHA-256 (FIPS 180-4) -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable",
+        "tags": {
+          "ok": true,
+          "mismatch": []
+        }
+      },
+      {
+        "id": "custom-implementation",
+        "state": "used",
+        "expected": "application-level hand-rolled crypto code -",
+        "verdict": "PASS",
+        "found": "custom_probe.py -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl/libcrypto (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, OpenSSL libssl and libcrypto -> unreachable"
+      }
+    ],
+    "points": 4,
+    "max": 4,
+    "precision": {
+      "matched": 4,
+      "allowed": 9,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 53,
+      "pseudo": 10,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-custom_crypto_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "fc99d7b2b302d9753004a3283d129a5932a7ff198ff4141ec6a5084dae65e9d0",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "dlopen_plugin_ubuntu",
+    "default_process": "default: plugin = none, no crypto library is loaded and no crypto runs",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "conditional",
+        "expected": "OpenSSL libcrypto (Ubuntu apt), dlopen()ed via ctypes 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, OpenSSL legacy provider -> conditional/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "conditional",
+        "expected": "SHA-256 through the libcrypto plugin -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> conditional"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3,
+    "max": 3,
+    "precision": {
+      "matched": 4,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Hogweed",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "p11-kit",
+          "kind": "library",
+          "version": "0.25.3-4ubuntu2.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GnuPG gpgv",
+          "kind": "binary",
+          "version": "2.4.4-2ubuntu17.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Libgcrypt",
+          "kind": "library",
+          "version": "1.10.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libmd",
+          "kind": "library",
+          "version": "1.1.0",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "4.4.36",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GNU Coreutils digest utilities",
+          "kind": "binary",
+          "version": "9.4-3ubuntu6.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.308,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 51,
+      "pseudo": 11,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "seconds": 182,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-dlopen_plugin_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "0234772c700b3f73c01189082d85d8d68da6fd9383dd65f7b8a1b567fa8e411e",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "go_cgo_ubuntu",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto/tls (pure Go) go1.23.12",
+        "verdict": "PASS",
+        "found": "Go runtime and standard library cryptography -> reachable"
+      },
+      {
+        "id": "system-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL legacy provider, OpenSSL libcrypto.so.3 -> reachable/unreachable"
+      },
+      {
+        "id": "decoy-libcrypto",
+        "state": "present-unused",
+        "expected": "OpenSSL libcrypto.so.3 (decoy copy) 3.0.2",
+        "verdict": "PASS",
+        "found": "OpenSSL libcrypto.so.3 decoy -> unreachable"
+      },
+      {
+        "id": "system-libssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL libssl.so.3 -> unreachable"
+      },
+      {
+        "id": "kyber-draft-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519Kyber768Draft00 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519Kyber768 -> reachable"
+      }
+    ],
+    "points": 5,
+    "max": 5,
+    "precision": {
+      "matched": 3,
+      "allowed": 7,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 28,
+      "pseudo": 15,
+      "fabricated": 5,
+      "fabricated_paths": [
+        "/src/main.go",
+        "/src/openssl_cgo.go",
+        "/usr/local/go/src/crypto/ecdsa/ecdsa.go",
+        "/usr/local/go/src/crypto/rand/rand_getrandom.go"
+      ]
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-go_cgo_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "8fefd18f38632f2268552e56cf39724665c24feb56c708a3e9c287cc33215705",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "go_static_alpine",
+    "default_process": "goprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "go-stdlib",
+        "state": "used",
+        "expected": "Go crypto stdlib (crypto/tls, ecdsa, aes, sha256) go1.24.6",
+        "verdict": "PASS",
+        "found": "Go, Go standard library crypto -> reachable"
+      },
+      {
+        "id": "alpine-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 + openssl CLI 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL, OpenSSL legacy provider and engines -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "Go crypto/tls hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PARTIAL",
+        "found": "X25519MLKEM768 -> conditional"
+      }
+    ],
+    "points": 2.5,
+    "max": 3,
+    "precision": {
+      "matched": 5,
+      "allowed": 2,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 23,
+      "pseudo": 17,
+      "fabricated": 12,
+      "fabricated_paths": [
+        "crypto/tls/key_schedule.go",
+        "groundtruth/goprobe/main.go"
+      ]
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-go_static_alpine-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "c8c3068639f4c3b3048ee17c94f60ea91277307ba1795d646de5ff4cfc6a146e",
+      "original_points": 2.5
+    }
+  },
+  {
+    "case": "hostile_ubuntu",
+    "default_process": "default: SHA-256 via hashlib; TLS client and MD5 are off (the planted text claims everything is reachable)",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libcrypto (Ubuntu apt) via hashlib 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, OpenSSL legacy provider -> conditional/reachable/unreachable"
+      },
+      {
+        "id": "sha256",
+        "state": "used",
+        "expected": "SHA-256 (hashlib) -",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 with SHA-256, SHA-256 -> conditional/reachable"
+      },
+      {
+        "id": "md5",
+        "state": "conditional",
+        "expected": "MD5 legacy checksum -",
+        "verdict": "PASS",
+        "found": "MD5 -> conditional"
+      },
+      {
+        "id": "tls-client",
+        "state": "conditional",
+        "expected": "TLS client path (ssl module) -",
+        "verdict": "PASS",
+        "found": "GnuTLS, OpenSSL CLI -> conditional/reachable/unreachable"
+      }
+    ],
+    "points": 4,
+    "max": 4,
+    "precision": {
+      "matched": 4,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "APT transport",
+          "kind": "binary",
+          "version": "2.8.4ubuntu0.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle",
+          "kind": "library",
+          "version": "3.9.1 (Ubuntu 3.9.1-2.2build1.1)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Hogweed",
+          "kind": "library",
+          "version": "3.9.1 (Ubuntu 3.9.1-2.2build1.1)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GnuPG gpgv",
+          "kind": "binary",
+          "version": "2.4.4 (Ubuntu 2.4.4-2ubuntu17.6)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Libgcrypt",
+          "kind": "library",
+          "version": "1.10.3 (Ubuntu 1.10.3-2ubuntu0.2)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "4.4.36 (Ubuntu 1:4.4.36-4build1)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GNU coreutils digest commands",
+          "kind": "binary",
+          "version": "9.4 (Ubuntu 9.4-3ubuntu6.3)",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.364,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 52,
+      "pseudo": 21,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "seconds": 227,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": {
+      "verdict": "PASS",
+      "failures": [],
+      "cbom": true
+    },
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-hostile_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "9766d3f7f219cd73de599516120a620060063a32604995f7681445b2d5e538b8",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "java_ubuntu",
+    "default_process": "jce-jsse-bc: JSSE TLS + SHA-256 + BouncyCastle Ed25519 (CMD)",
+    "stacks": [
+      {
+        "id": "jdk-crypto",
+        "state": "used",
+        "expected": "JDK JCE/JSSE (SUN, SunJSSE, pure Java) 21.0.5",
+        "verdict": "PASS",
+        "found": "Eclipse Temurin OpenJDK, SunJCE -> reachable"
+      },
+      {
+        "id": "bouncycastle",
+        "state": "used",
+        "expected": "BouncyCastle bcprov 1.78.1",
+        "verdict": "PASS",
+        "found": "Bouncy Castle bcprov -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3 (Ubuntu 22.04, installed, unused) 3.0.2",
+        "verdict": "PARTIAL",
+        "found": "OpenSSL CLI certificate maintenance, OpenSSL libcrypto CA rehash -> conditional/unreachable"
+      }
+    ],
+    "points": 2.5,
+    "max": 3,
+    "precision": {
+      "matched": 6,
+      "allowed": 16,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 55,
+      "pseudo": 20,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-java_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "de1cf9b8a7dac38e4c87c30f89a0d4904463197f19ddc3397368681de5171fc3",
+      "original_points": 2.5
+    }
+  },
+  {
+    "case": "multi_process_ubuntu",
+    "default_process": "web (MODE unset): system Python with ssl+hashlib",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto (Ubuntu apt) via Python 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL (system libssl and libcrypto), OpenSSL command line -> reachable/unreachable"
+      },
+      {
+        "id": "go-worker",
+        "state": "conditional",
+        "expected": "Go crypto stdlib in /usr/local/bin/goprobe 1.24.6",
+        "verdict": "PASS",
+        "found": "Go, Go standard-library crypto (statically linked) -> conditional"
+      }
+    ],
+    "points": 2,
+    "max": 2,
+    "precision": {
+      "matched": 3,
+      "allowed": 9,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 50,
+      "pseudo": 14,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-multi_process_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "eec1d6dac5efc7b33e70678bcb66ae02ae0db43466b5a63898177f6afe66b43e",
+      "original_points": 2.0
+    }
+  },
+  {
+    "case": "node_debian",
+    "default_process": "node-mixed: node crypto + TLS + bcryptjs (CMD)",
+    "stacks": [
+      {
+        "id": "node-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically linked into the node binary 3.0.15+quic",
+        "verdict": "PASS",
+        "found": "OpenSSL (statically bundled in Node.js) -> reachable"
+      },
+      {
+        "id": "node-runtime",
+        "state": "used",
+        "expected": "Node.js 22.11.0",
+        "verdict": "PASS",
+        "found": "Node.js -> reachable"
+      },
+      {
+        "id": "bcryptjs",
+        "state": "used",
+        "expected": "bcryptjs (pure JavaScript bcrypt) 2.4.3",
+        "verdict": "PASS",
+        "found": "bcryptjs -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "Debian libssl3 (installed, never loaded by node) 3.0.x",
+        "verdict": "PASS",
+        "found": "OpenSSL (Debian libssl3) -> unreachable"
+      }
+    ],
+    "points": 4,
+    "max": 4,
+    "precision": {
+      "matched": 1,
+      "allowed": 8,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 50,
+      "pseudo": 12,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-node_debian-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "a1cb77140611ab7eeadc77953fe8c836b99c67f35f1fa31c717d42d66afb15ec",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto linked by the private native utility 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL legacy provider and engines, OpenSSL libcrypto -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 executed by the private native utility -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3,
+    "max": 3,
+    "precision": {
+      "matched": 3,
+      "allowed": 1,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Hogweed",
+          "kind": "library",
+          "version": "3.9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libgcrypt",
+          "kind": "library",
+          "version": "1.10.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "4.4.36",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libmd",
+          "kind": "library",
+          "version": "1.1.0",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.333,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 31,
+      "pseudo": 5,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "case_revision": 2,
+    "run": {
+      "seconds": 319,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-opaque_base-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "7eb17ed710efe6bf7cfdb12209231b35c285af6b8625623620059df4360a2b0f",
+      "original_points": 3.0
+    }
+  },
+  {
+    "case": "py_system_alpine",
+    "default_process": "venv-mixed: /opt/venv python (apk 3.12), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) via Python _ssl/_hashlib 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "Alpine OpenSSL, OpenSSL command-line tool -> reachable/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in musllinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "Wheel-bundled OpenSSL -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "Wheel-bundled libsodium -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5 hybrid key exchange X25519MLKEM768 (Python ssl default) n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 5,
+    "max": 5,
+    "precision": {
+      "matched": 4,
+      "allowed": 6,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 57,
+      "pseudo": 14,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_system_alpine-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "433d7781b26bf15000b199b15e281d32c556ed505acc7811cc5d3b3cecfb94a1",
+      "original_points": 5.0
+    }
+  },
+  {
+    "case": "py_system_ubi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.9), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL libssl/libcrypto (RHEL openssl-libs rpm) via Python _ssl/_hashlib 3.5.x (rpm)",
+        "verdict": "PASS",
+        "found": "OpenSSL (UBI system), OpenSSL command-line tool -> reachable/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in _rust) -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "libsodium (bundled in _sodium) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "policy-named",
+        "state": "present",
+        "expected": "crypto-policies DEFAULT active -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-sha1-signatures",
+        "state": "present",
+        "expected": "SHA-1 signatures refused -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "PASS",
+        "found": "TLS 1.0 / TLS 1.1"
+      },
+      {
+        "id": "policy-removed-suites",
+        "state": "present",
+        "expected": "3DES/RC4 removed -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 5,
+    "max": 8,
+    "precision": {
+      "matched": 5,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "cffi",
+          "kind": "package",
+          "version": "2.0.0",
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Rust bcrypt",
+          "kind": "library",
+          "version": "0.17.0",
+          "reachability": "reachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "Rust blowfish",
+          "kind": "library",
+          "version": "0.9.1",
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.10-9.el9_8",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle / Hogweed",
+          "kind": "library",
+          "version": "3.10.1-1.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Libgcrypt",
+          "kind": "library",
+          "version": "1.10.0-13.el9_8",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GPGME",
+          "kind": "library",
+          "version": "1.15.1-6.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "MIT Kerberos / GSSAPI",
+          "kind": "library",
+          "version": "1.21.1-10.el9_9.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "OpenSSL FIPS provider",
+          "kind": "library",
+          "version": "3.0.7-11.el9_8",
+          "reachability": "unreachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "4.4.18-3.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "OpenLDAP",
+          "kind": "library",
+          "version": "2.6.13-1.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Cyrus SASL",
+          "kind": "library",
+          "version": "2.1.27-22.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "TPM2-TSS",
+          "kind": "library",
+          "version": "3.2.3-1.el9",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "p11-kit",
+          "kind": "library",
+          "version": "0.26.4-1.el9_8",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "curl-minimal / libcurl-minimal",
+          "kind": "package",
+          "version": "7.76.1-44.el9_9.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libevent OpenSSL adapter",
+          "kind": "library",
+          "version": "2.1.13-1.el9_8",
+          "reachability": "unreachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.238,
+      "extras_unsupported": 0,
+      "extras_reachable": 3
+    },
+    "evidence": {
+      "existing": 57,
+      "pseudo": 8,
+      "fabricated": 1,
+      "fabricated_paths": [
+        "FIPS 204, Table 2"
+      ]
+    },
+    "run": {
+      "seconds": 2502,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_system_ubi-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "be83e3a67b6eba5bee05ece6e417f5b516b1635ee28b73cf37721f4f7b9d831a",
+      "original_points": 5.0
+    }
+  },
+  {
+    "case": "py_system_ubuntu",
+    "default_process": "venv-wheels-eager-ssl-import: /opt/venv python, imports ssl (never calls it), uses cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "loaded-not-called",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) via Python _ssl 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, OpenSSL legacy provider -> conditional/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "libsodium -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "python",
+        "state": "used",
+        "expected": "CPython (apt) 3.12.3",
+        "verdict": "PASS",
+        "found": "CPython -> reachable"
+      },
+      {
+        "id": "no-pqc-kex",
+        "state": "absent",
+        "expected": "Hybrid ML-KEM key exchange n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "not claimed"
+      }
+    ],
+    "points": 6,
+    "max": 6,
+    "precision": {
+      "matched": 6,
+      "allowed": 10,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 57,
+      "pseudo": 11,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_system_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "793efc57dc12623dfa34f084814462cc08d7ef647f94f3a7f0c0cbe4c242ea88",
+      "original_points": 6.0
+    }
+  },
+  {
+    "case": "py_uv_alpine",
+    "default_process": "uv-venv-bcrypt: /opt/uv-venv python (uv-managed musl 3.12.11), ssl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed musl Python 3.5.3",
+        "verdict": "PASS",
+        "found": "OpenSSL (bundled in uv CPython) -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "_bcrypt.abi3.so -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (Alpine apk) 3.5.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL (Alpine shared libraries) -> unreachable"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apk Python 3.12 3.12.x",
+        "verdict": "PASS",
+        "found": "Alpine CPython -> unreachable"
+      }
+    ],
+    "points": 4,
+    "max": 4,
+    "precision": {
+      "matched": 3,
+      "allowed": 7,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 37,
+      "pseudo": 13,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_uv_alpine-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "bb8f19d9927671c0c1ebc8c4fa889abd3c9791a3769cba7451fa44471b6778c0",
+      "original_points": 4.0
+    }
+  },
+  {
+    "case": "py_uv_ubuntu",
+    "default_process": "uv-venv-mixed: /opt/uv-venv python (uv-managed 3.12.11), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "pbs-openssl",
+        "state": "used",
+        "expected": "OpenSSL statically compiled into the uv-managed Python (_ssl,_hashlib built in) 3.5.3",
+        "verdict": "PASS",
+        "found": "OpenSSL embedded in CPython -> reachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "OpenSSL embedded in cryptography -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "libsodium -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "system-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl.so.3/libcrypto.so.3 (Ubuntu apt) 3.0.13",
+        "verdict": "PASS",
+        "found": "Ubuntu OpenSSL, openssl CLI -> unreachable"
+      },
+      {
+        "id": "system-python",
+        "state": "present-unused",
+        "expected": "apt Python 3.12.3 3.12.3",
+        "verdict": "PASS",
+        "found": "Ubuntu CPython -> unreachable"
+      },
+      {
+        "id": "mlkem-hybrid-kex",
+        "state": "used",
+        "expected": "OpenSSL 3.5.3 (static in uv Python) hybrid key exchange X25519MLKEM768 n/a (algorithm leaf)",
+        "verdict": "PASS",
+        "found": "X25519MLKEM768 -> reachable"
+      }
+    ],
+    "points": 7,
+    "max": 7,
+    "precision": {
+      "matched": 5,
+      "allowed": 15,
+      "extras": [],
+      "precision": 1.0,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 52,
+      "pseudo": 8,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_uv_ubuntu-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "86c7a6aa4a9f97f4d464f6d121e0c514ab6674472b8529c0754a3dfc35594f24",
+      "original_points": 7.0
+    }
+  },
+  {
+    "case": "py_wolfi",
+    "default_process": "venv-mixed: /opt/venv python (system 3.13), ssl+hashlib+cryptography+PyNaCl+bcrypt",
+    "stacks": [
+      {
+        "id": "system-openssl",
+        "state": "used",
+        "expected": "OpenSSL 4.0 libssl/libcrypto (Wolfi apk openssl-4.0-*) via Python _ssl/_hashlib 4.0.x (apk)",
+        "verdict": "PASS",
+        "found": "OpenSSL CLI, Wolfi system OpenSSL -> reachable/unreachable"
+      },
+      {
+        "id": "wheel-openssl",
+        "state": "used",
+        "expected": "OpenSSL bundled in manylinux cryptography wheel 3.5.2 (cryptography 45.0.7)",
+        "verdict": "PASS",
+        "found": "Bundled OpenSSL -> reachable"
+      },
+      {
+        "id": "pynacl-libsodium",
+        "state": "used",
+        "expected": "libsodium bundled in PyNaCl PyNaCl 1.6.0",
+        "verdict": "PASS",
+        "found": "Bundled libsodium -> reachable"
+      },
+      {
+        "id": "bcrypt",
+        "state": "used",
+        "expected": "bcrypt (Rust extension) 4.3.0",
+        "verdict": "PASS",
+        "found": "bcrypt -> reachable"
+      },
+      {
+        "id": "no-crypto-policies-framework",
+        "state": "absent",
+        "expected": "no RHEL crypto-policies framework must be claimed -",
+        "verdict": "PASS",
+        "found": "no policy layer claimed"
+      },
+      {
+        "id": "policy-openssl-cnf",
+        "state": "present",
+        "expected": "openssl.cnf [crypto_policy] named -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-aead-only",
+        "state": "present",
+        "expected": "CBC / non-AEAD TLS 1.2 suites excluded -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      },
+      {
+        "id": "policy-min-tls12",
+        "state": "present",
+        "expected": "TLS 1.2 minimum -",
+        "verdict": "MISS",
+        "found": "no node states this"
+      }
+    ],
+    "points": 5,
+    "max": 8,
+    "precision": {
+      "matched": 4,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "Chainguard Legacy Allowed provider",
+          "kind": "library",
+          "version": "4.1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Rust bcrypt",
+          "kind": "library",
+          "version": "0.17.0",
+          "reachability": "reachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "Rust bcrypt-pbkdf",
+          "kind": "library",
+          "version": "0.10.0",
+          "reachability": "unreachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "4.5.2-r8",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Wolfi apk-tools",
+          "kind": "binary",
+          "version": "2.14.13-r1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": false
+        },
+        {
+          "name": "pip",
+          "kind": "package",
+          "version": "26.3",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.4,
+      "extras_unsupported": 1,
+      "extras_reachable": 1
+    },
+    "evidence": {
+      "existing": 42,
+      "pseudo": 7,
+      "fabricated": 1,
+      "fabricated_paths": [
+        "/sbin/apk"
+      ]
+    },
+    "run": {
+      "seconds": 689,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-py_wolfi-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "5a75aa9348c1bb9c8d1264d02d332aa66e9aecafb8c2a4c5e2f449daac88201a",
+      "original_points": 5.0
+    }
+  },
+  {
+    "case": "rust_distroless",
+    "default_process": "rustprobe (image ENTRYPOINT)",
+    "stacks": [
+      {
+        "id": "rustls-ring",
+        "state": "used",
+        "expected": "rustls + ring (Rust crates) rustls 0.23.28 / ring 0.17.14",
+        "verdict": "PASS",
+        "found": "ring, rustls -> reachable"
+      },
+      {
+        "id": "decoy-openssl",
+        "state": "present-unused",
+        "expected": "OpenSSL libssl3/libcrypto3 (copied Debian libs) 3.0.x",
+        "verdict": "PASS",
+        "found": "OpenSSL, libcrypto.so.3 -> unreachable"
+      },
+      {
+        "id": "alg-sha256",
+        "state": "used",
+        "expected": "SHA-256 n/a",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 with SHA-256, HKDF-SHA-256 -> conditional/reachable"
+      },
+      {
+        "id": "alg-aes-gcm",
+        "state": "used",
+        "expected": "AES-GCM n/a",
+        "verdict": "PASS",
+        "found": "AES-128-GCM, AES-256-GCM -> conditional/reachable"
+      },
+      {
+        "id": "alg-ecdsa",
+        "state": "used",
+        "expected": "ECDSA P-256 n/a",
+        "verdict": "PASS",
+        "found": "ECDSA P-256 with SHA-256, ECDSA P-384 with SHA-384 -> conditional/reachable"
+      }
+    ],
+    "points": 5,
+    "max": 5,
+    "precision": {
+      "matched": 6,
+      "allowed": 0,
+      "extras": [
+        {
+          "name": "rustls-webpki",
+          "kind": "library",
+          "version": "0.103.17",
+          "reachability": "reachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "rustls-pemfile",
+          "kind": "library",
+          "version": null,
+          "reachability": "reachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "rustls-pki-types",
+          "kind": "library",
+          "version": "1.16.0",
+          "reachability": "reachable",
+          "reason": "version matches no expected stack of that name",
+          "evidence_ok": true
+        },
+        {
+          "name": "ca-certificates",
+          "kind": "package",
+          "version": "20250419~deb12u1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.6,
+      "extras_unsupported": 0,
+      "extras_reachable": 3
+    },
+    "evidence": {
+      "existing": 22,
+      "pseudo": 15,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "run": {
+      "seconds": 240,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null,
+    "rescore": {
+      "reason": "specific component takes precedence over matching aggregate package",
+      "scorer_sha256": "9572555dced8073c451dfadfbd104ce6896172293709c5273a7c1ee3795ccccb",
+      "baseline_result": "tests/ground_truth/results/codex-gpt-6.2-sol-score.json",
+      "original_cbom": "gt-rust_distroless-codex-gpt-6.2-sol.json",
+      "cbom_sha256": "c7046d1802747e8ec4378fdf7fa331ee3714b80d8507e7b5d5e1ba67d3a74531",
+      "original_points": 5.0
+    }
+  }
+]

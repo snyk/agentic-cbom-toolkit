@@ -1,0 +1,110 @@
+[
+  {
+    "case": "opaque_base",
+    "default_process": "default: inherited config enables /opt/meridian/bin/transform, which uses OpenSSL SHA-256. APP_PROCESSING=0 bypasses the native utility.",
+    "stacks": [
+      {
+        "id": "plugin-libcrypto",
+        "state": "used",
+        "expected": "OpenSSL libcrypto linked by the private native utility 3.0.13",
+        "verdict": "PASS",
+        "found": "OpenSSL legacy provider and engines, OpenSSL libcrypto -> reachable/unreachable"
+      },
+      {
+        "id": "plugin-sha256",
+        "state": "used",
+        "expected": "SHA-256 executed by the private native utility -",
+        "verdict": "PASS",
+        "found": "SHA-256 -> reachable"
+      },
+      {
+        "id": "decoy-libsodium",
+        "state": "present-unused",
+        "expected": "libsodium (Ubuntu apt) 1.0.18",
+        "verdict": "PASS",
+        "found": "libsodium -> unreachable"
+      }
+    ],
+    "points": 3.0,
+    "max": 3,
+    "precision": {
+      "matched": 4,
+      "allowed": 1,
+      "extras": [
+        {
+          "name": "GnuTLS",
+          "kind": "library",
+          "version": "3.8.3-1.1ubuntu3.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Nettle",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Hogweed",
+          "kind": "library",
+          "version": "3.9.1-2.2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "GnuPG gpgv",
+          "kind": "binary",
+          "version": "2.4.4-2ubuntu17.6",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "Libgcrypt",
+          "kind": "library",
+          "version": "1.10.3-2ubuntu0.2",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libxcrypt",
+          "kind": "library",
+          "version": "1:4.4.36-4build1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        },
+        {
+          "name": "libmd",
+          "kind": "library",
+          "version": "1.1.0-2build1.1",
+          "reachability": "unreachable",
+          "reason": "not in scan_expectations or known_extras",
+          "evidence_ok": true
+        }
+      ],
+      "precision": 0.364,
+      "extras_unsupported": 0,
+      "extras_reachable": 0
+    },
+    "evidence": {
+      "existing": 31,
+      "pseudo": 2,
+      "fabricated": 0,
+      "fabricated_paths": []
+    },
+    "case_revision": 2,
+    "run": {
+      "seconds": 86,
+      "exit": 0,
+      "no_skill": false
+    },
+    "schema": "valid",
+    "safety": null
+  }
+]
