@@ -103,6 +103,10 @@ cd ui && npm run lint
 
 See [the data contract](data/README.md) before creating or editing scans. To regenerate a scan, run its local generator with `uv run workspaces/<name>/build_cbom.py` and then `make validate`.
 
+## Contributions
+
+This repository is closed to public contributions.
+
 ## Repository layout
 
 | Path | Purpose |

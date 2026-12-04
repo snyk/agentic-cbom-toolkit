@@ -1,0 +1,21 @@
+version: 2.1
+
+orbs:
+  prodsec: snyk/prodsec-orb@1
+
+jobs:
+  security-scans:
+    resource_class: small
+    docker:
+      - image: cimg/go:1.23-node
+    steps:
+      - checkout
+      - prodsec/security_scans:
+          mode: auto
+
+workflows:
+  cicd:
+    jobs:
+      - security-scans:
+          context:
+            - ai-bom
