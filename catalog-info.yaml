@@ -3,6 +3,6 @@ kind: Component
 metadata:
   name: agentic-cbom-toolkit
 spec:
-  type: experiment
+  type: external-tooling
   lifecycle: "-"
-  owner: emerging-tech-strategy_llm
+  owner: agent-security-lab
