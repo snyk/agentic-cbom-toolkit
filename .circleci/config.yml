@@ -19,3 +19,4 @@ workflows:
       - security-scans:
           context:
             - ai-bom
+            - prodsec-orb-runtime
